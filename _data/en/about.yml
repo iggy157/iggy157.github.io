@@ -3,10 +3,10 @@
 
 hero:
   title: "About"
-  tagline: "Student researcher on multi-party dialogue among LLM agents at Kano Laboratory, Shizuoka University"
+  tagline: "I study multi-party dialogue among LLMs"
   sub: >-
-    Interested in how LLM-based agents can reason, persuade,
-    deceive, and coordinate in group conversation.
+    Aiming to bring the natural discussions a single LLM can write into
+    conversations between LLMs.
   meta:
     - label: "Name"
       value: "Yuya Harada"
@@ -32,11 +32,26 @@ sections:
             value: "[yharada@kanolab.net](mailto:yharada@kanolab.net)"
           - label: "Links"
             value: "[ORCID](https://orcid.org/0009-0007-6746-2233) · [Google Scholar](https://scholar.google.com/citations?user=QfWXwTkAAAAJ&hl=en) · [ACL Anthology](https://aclanthology.org/people/yuya-harada/unverified) · [GitHub](https://github.com/iggy157) · [Hugging Face](https://huggingface.co/iggy157)"
-      - heading: "Short Bio"
-        body: >-
-          I am a student researcher at Kano Laboratory, Shizuoka University,
-          working on multi-party dialogue among LLM agents. Using the Werewolf
-          game (AIWolf) as a testbed, I design agents that integrate
-          personality and intention models, improve the quality of multi-agent
-          discussion, and build evaluation frameworks for profiling LLM
-          behavior. I also help organize the International AIWolf Contest.
+      - heading: "Bio"
+        body: |-
+          I study multi-party dialogue among LLMs at Kano Laboratory, Faculty
+          of Informatics, Shizuoka University.
+
+          A single LLM asked to write out a whole discussion produces a natural
+          one, but when several LLM agents actually talk to each other, the
+          discussion does not hold together. I aim to close that gap and, beyond
+          it, to get discussions that only LLMs talking to each other can
+          produce. Using the Werewolf game (AIWolf) among other settings, I
+          work from three perspectives: improving dialogue agents, evaluating
+          generated discussions, and selecting models that suit each agent
+          ([Research](/research/)).
+
+          I am involved in the AIWolf Contest both as an organizer and as a
+          participant. As a local organizer I run the competition server and
+          work on automating the subjective evaluation, and as a participant I
+          enter with my own agents ([Experience](/experience/)). What I have
+          presented is collected by venue under
+          [Conferences](/publications/).
+
+          Outside research, I enjoy music, cooking, and anime
+          ([Hobby](/favorites/)).

@@ -2,14 +2,14 @@
 
 hero:
   title: "Yuya Harada"
-  tagline: "Multi-party dialogue with LLM agents / Kano Laboratory, Shizuoka University"
+  tagline: "Multi-party dialogue among LLMs / Kano Laboratory, Shizuoka University"
   intro: >-
-    This is the portfolio site of Yuya Harada, a student researcher at Kano Laboratory,
-    Shizuoka University, working on multi-party dialogue among LLM agents, with the
-    Werewolf game (AIWolf) as a testbed, as well as organizing the AIWolf Contest.
+    This is the portfolio site of Yuya Harada, Kano Laboratory, Faculty of
+    Informatics, Shizuoka University. It covers my research on multi-party
+    dialogue among LLMs and my activities in the AIWolf Contest.
   sub: >-
-    Building agents with personality and intention models, improving the
-    multi-agent discussion process, and profiling LLM behavior for evaluation.
+    I work on improving dialogue agents, evaluating generated discussions, and
+    selecting models that suit each agent.
   meta:
     - label: "Affiliation"
       value: "Kano Laboratory, Shizuoka University"
@@ -22,17 +22,30 @@ sections:
   - title: "What this site contains"
     two_col: true
     cards:
-      - heading: "Research & Papers"
+      - heading: "Research"
         body: |-
-          Multi-party dialogue among LLM agents: personality-driven hierarchical BDI
-          agents, improving the discussion process, and 6-axis tendency profiling of
-          LLMs for model selection.
+          An overview of my research and its three perspectives: improving
+          dialogue agents, evaluating discussions, and selecting models.
 
-          [Go to Research page →](/research/)
+          [Research →](/research/)
 
-      - heading: "Projects & Work"
+      - heading: "Conferences"
         body: |-
-          Organizing the AIWolf Contest, managing servers, and developing tools related
-          to evaluation and analysis, as well as open-source projects on GitHub.
+          What I did at each conference and workshop and how it turned out,
+          with the papers and slides.
 
-          [Go to Projects page →](/projects/)
+          [Conferences →](/publications/)
+
+      - heading: "Experience"
+        body: |-
+          Organizing and competing in the AIWolf Contest, conference talks, and
+          teaching assistant work.
+
+          [Experience →](/experience/)
+
+      - heading: "Projects"
+        body: |-
+          The playable AIWolf Contest demo, and the agents and evaluation tools
+          I publish on GitHub.
+
+          [Projects →](/projects/)

@@ -3,9 +3,9 @@
 
 hero:
   title: "About"
-  tagline: "静岡大学 狩野研究室で LLMエージェントの多人数対話を研究しています"
+  tagline: "LLM同士の多人数対話を研究しています"
   sub: >-
-    LLMベースのエージェントが集団の会話の中でどのように推論・説得・欺瞞・協調を行えるかに関心があります．
+    1つのLLMなら書ける自然な議論を，LLM同士の会話でも実現することを目指しています．
   meta:
     - label: "名前"
       value: "原田 悠矢"
@@ -31,6 +31,12 @@ sections:
             value: "[yharada@kanolab.net](mailto:yharada@kanolab.net)"
           - label: "リンク"
             value: "[ORCID](https://orcid.org/0009-0007-6746-2233) · [Google Scholar](https://scholar.google.com/citations?user=QfWXwTkAAAAJ&hl=ja) · [ACL Anthology](https://aclanthology.org/people/yuya-harada/unverified) · [GitHub](https://github.com/iggy157) · [Hugging Face](https://huggingface.co/iggy157)"
-      - heading: "概要"
-        body: >-
-          静岡大学 狩野研究室に所属し，LLMエージェントによる多人数対話の研究に取り組んでいます．人狼ゲーム（AIWolf）をテストベッドとして，個性や意図のモデルを統合したエージェントの設計，マルチエージェント議論の質の改善，LLMの行動傾向をプロファイルする評価フレームワークの構築を行っています．国際人狼知能大会の運営にも携わっています．
+      - heading: "自己紹介"
+        body: |-
+          静岡大学 情報学部 狩野研究室で，LLM同士の多人数対話を研究しています．
+
+          1つのLLMに議論を丸ごと書かせると自然な議論になるのに，複数のLLMエージェントに実際に会話させると，議論が噛み合いません．この差を埋め，その先でLLM同士だからこそできる議論を実現することを目指しています．人狼ゲーム（AIWolf）などを題材に，対話エージェントの改善，生成された議論の評価，エージェントに合うモデルの選定という3つの観点から取り組んでいます（[Research](/research/)）．
+
+          人狼知能大会には，運営と参加者の両方の立場で関わっています．運営ではローカルオーガナイザーとして大会サーバの運用や主観評価の自動化を担当し，参加者としては自作のエージェントで出場しています（[Experience](/experience/)）．発表した内容は学会ごとに[Conferences](/publications/)にまとめています．
+
+          研究のほかには，音楽や料理，アニメなどが好きです（[Hobby](/favorites/)）．
