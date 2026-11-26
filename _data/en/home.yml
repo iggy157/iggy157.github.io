@@ -6,50 +6,42 @@ apps:
     img: "/assets/img/about.png"
     alt: "About icon"
     title: "About"
-    sub: "Profile"
 
   - href: "/research/"
     img: "/assets/img/research.png"
     alt: "Research icon"
     title: "Research"
-    sub: "Multi-Agent Dialogue"
 
   - href: "/publications/"
     img: "/assets/img/papers.png"
     alt: "Conferences icon"
     title: "Conferences"
-    sub: "Papers & slides"
 
   - href: "/experience/"
     img: "/assets/img/experience.png"
     alt: "Experience icon"
     title: "Experience"
-    sub: "Contest / Talks / TA"
 
   - href: "/projects/"
     img: "/assets/img/projects.png"
     alt: "Projects icon"
     title: "Projects"
-    sub: "GitHub"
 
   - href: "https://pri-blog.iggy157.workers.dev/"
     img: "/assets/img/blog.png"
     alt: "Blog icon"
     title: "Blog"
-    sub: "External site"
     external: true
 
   - href: "/favorites/"
     img: "/assets/img/hobby.png"
     alt: "Hobby icon"
     title: "Hobby"
-    sub: "Things I like"
 
   - href: "/contact/"
     img: "/assets/img/contact.png"
     alt: "Contact icon"
     title: "Contact"
-    sub: "Get in touch"
 
 dock:
   - href: "https://github.com/iggy157"
