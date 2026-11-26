@@ -15,6 +15,7 @@
         cards:
           - heading : カードの h3（省略可）
             info    : ラベル/値リスト（dl 表示、値は Markdown 可）
+            figure  : "research-overview" で全体像の図（overview のデータ）を body の前に出す
             body    : Markdown 本文（段落・箇条書き・リンク可）
 {%- endcomment -%}
 {%- assign langs = "en,ja" | split: "," -%}
@@ -64,6 +65,9 @@
           </div>
           {%- endfor %}
         </dl>
+        {%- endif %}
+        {%- if card.figure == "research-overview" %}
+        {% include research-overview.html data=d.overview %}
         {%- endif %}
         {%- if card.body %}
         {{ card.body | markdownify }}

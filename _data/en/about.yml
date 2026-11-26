@@ -11,7 +11,7 @@ hero:
     - label: "Name"
       value: "Yuya Harada"
     - label: "Affiliation"
-      value: "Kano Laboratory, Shizuoka University"
+      value: "[Kano Laboratory](https://kanolab.net/), Shizuoka University"
 
 sections:
   - title: "Profile"
@@ -25,11 +25,13 @@ sections:
           - label: "Birthplace"
             value: "Hamamatsu, Shizuoka, Japan"
           - label: "Affiliation"
-            value: "Kano Laboratory, Shizuoka University"
+            value: "[Kano Laboratory](https://kanolab.net/), Shizuoka University"
           - label: "Focus"
             value: "Multi-agent dialogue, LLM agents, NLP (AIWolf)"
           - label: "Email"
             value: "[yharada@kanolab.net](mailto:yharada@kanolab.net)"
+          - label: "Links"
+            value: "[ORCID](https://orcid.org/0009-0007-6746-2233) · [Google Scholar](https://scholar.google.com/citations?user=QfWXwTkAAAAJ&hl=en) · [ACL Anthology](https://aclanthology.org/people/yuya-harada/unverified) · [GitHub](https://github.com/iggy157) · [Hugging Face](https://huggingface.co/iggy157)"
       - heading: "Short Bio"
         body: >-
           I am a student researcher at Kano Laboratory, Shizuoka University,

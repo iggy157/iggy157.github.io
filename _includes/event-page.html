@@ -1,0 +1,66 @@
+{%- comment -%}
+  学会・ワークショップ 1 件分のページ。
+  _data/<lang>/events.yml から、ページの front matter の event（slug）に一致するものを描画する。
+
+  使い方（publications/<slug>/index.html）:  {% include event-page.html %}
+{%- endcomment -%}
+{%- assign langs = "en,ja" | split: "," -%}
+{%- for lang in langs -%}
+{%- assign L = site.data[lang].publications.labels -%}
+{%- assign ev = site.data[lang].events.events | where: "slug", page.event | first %}
+<div class="home" data-lang="{{ lang }}">
+  <p class="event-back"><a href="/publications/">{{ L.back | escape }}</a></p>
+  <header class="hero">
+    <div class="hero-main">
+      <span class="pub-venue">{{ ev.short | escape }}</span>
+      <h1 class="hero-name event-name">{{ ev.name | escape }}</h1>
+      <p class="hero-tagline">{{ ev.date | escape }} · {{ ev.place | escape }}</p>
+      <p class="hero-sub">{{ ev.summary | escape }}</p>
+      {%- if ev.site %}
+      <p class="hero-sub">{{ L.site | escape }}: <a href="{{ ev.site.url }}" target="_blank" rel="noreferrer">{{ ev.site.label | escape }} ↗</a></p>
+      {%- endif %}
+    </div>
+    {%- if ev.photo %}
+    <figure class="event-photo">
+      <a href="{{ ev.photo.src }}" target="_blank" rel="noreferrer"><img src="{{ ev.photo.src }}" alt="{{ ev.photo.alt | escape }}" /></a>
+      {%- if ev.photo.caption %}
+      <figcaption>{{ ev.photo.caption | escape }}</figcaption>
+      {%- endif %}
+    </figure>
+    {%- endif %}
+  </header>
+
+  <section class="section">
+    <div class="section-body">
+      {%- for item in ev.items %}
+      <article class="card event-item">
+        <span class="event-kind">{{ item.kind | escape }}</span>
+        <h3>{{ item.title | escape }}</h3>
+        {%- if item.authors %}
+        <p class="pub-authors">{{ item.authors | escape }}</p>
+        {%- endif %}
+        {%- if item.meta %}
+        <p class="pub-meta">{{ item.meta | escape }}</p>
+        {%- endif %}
+        {{ item.body | markdownify }}
+        {%- if item.links %}
+        <div class="pub-links">
+          <span class="pub-links-label">{{ L.materials | escape }}</span>
+          {%- include pub-links.html links=item.links download=L.download %}
+        </div>
+        {%- endif %}
+        {%- for m in item.mentions %}
+        <a class="pub-mention" href="{{ m.url }}" target="_blank" rel="noreferrer">{{ m.label | escape }} ↗</a>
+        {%- endfor %}
+        {%- if item.slides %}
+        <details class="slide-embed">
+          <summary>{{ L.view_slides | escape }}</summary>
+          <iframe src="{{ item.slides }}" title="{{ item.title | escape }}" loading="lazy"></iframe>
+        </details>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+</div>
+{%- endfor -%}

@@ -7,10 +7,10 @@
   
 
   <title>研究内容 | 原田悠矢 - LLMエージェントの多人数対話</title>
-  <meta name="description" content="原田悠矢（静岡大学 情報学部 狩野研究室）の研究内容。LLMエージェントによる多人数対話を主軸に、人狼知能（AIWolf）をテストベッドとした個性統合エージェントの設計、議論プロセスの改善、LLMの傾向性プロファイリングによる評価を紹介します。" /><link rel="canonical" href="/research/" /><meta property="og:type" content="article" />
+  <meta name="description" content="原田悠矢（静岡大学 情報学部 狩野研究室）の研究内容。LLM同士の多人数対話を対象に、対話エージェントの改善、生成された議論の評価（LLM-as-a-Judge）、エージェント用のモデル選定という3つの観点と、その全体像を紹介します。" /><link rel="canonical" href="http://localhost:4000/research/" /><meta property="og:type" content="article" />
   <meta property="og:title" content="研究内容 | 原田悠矢 - LLMエージェントの多人数対話" />
-  <meta property="og:description" content="原田悠矢（静岡大学 情報学部 狩野研究室）の研究内容。LLMエージェントによる多人数対話を主軸に、人狼知能（AIWolf）をテストベッドとした個性統合エージェントの設計、議論プロセスの改善、LLMの傾向性プロファイリングによる評価を紹介します。" />
-  <meta property="og:url" content="/research/" />
+  <meta property="og:description" content="原田悠矢（静岡大学 情報学部 狩野研究室）の研究内容。LLM同士の多人数対話を対象に、対話エージェントの改善、生成された議論の評価（LLM-as-a-Judge）、エージェント用のモデル選定という3つの観点と、その全体像を紹介します。" />
+  <meta property="og:url" content="http://localhost:4000/research/" />
   <meta property="og:site_name" content="原田悠矢 ポートフォリオ" />
 
   
@@ -69,8 +69,8 @@
   <header class="hero">
     <div class="hero-main">
       <h1 class="hero-name">Research</h1>
-      <p class="hero-tagline">Multi-party dialogue among LLM agents: building, improving, and evaluating conversational agents.</p>
-      <p class="hero-sub">I use the Werewolf game (AIWolf) as a testbed where agents must reason, persuade, deceive, and coordinate through natural language alone.</p>
+      <p class="hero-tagline">Multi-party dialogue among LLMs — improving dialogue agents, evaluating discussions, and selecting models.</p>
+      <p class="hero-sub">I study multi-party dialogue in which several LLM agents talk to each other, using the Werewolf game (AIWolf) among other settings.</p>
     </div>
     <div class="hero-meta">
       <div class="hero-meta-item">
@@ -84,87 +84,231 @@
     </div>
   </header>
   <section class="section">
-    <h2 class="section-title">LLM Agents in Multi-Party Dialogue</h2>
+    <h2 class="section-title">Overview</h2>
     <div class="section-body">
       <article class="card">
-        <p>Large language models are fluent in one-on-one conversation, yet multi-party discussion among LLM agents still shows process-level problems: agents ignore what others said, conform to a dominant opinion, repeat themselves, and fail to keep strategies and personas consistent over a long dialogue. My research tackles these problems from three directions — designing agents, improving the discussion process, and evaluating models and dialogue quality.</p>
+        <h3>Three lines of work, all feeding into better dialogue agents</h3>
+        <div class="ro">
+  <div class="ro-top">
+    <p class="ro-title">Improving dialogue agents</p>
+    <div class="ro-stages">
+      <div class="ro-stage">
+        <div class="ro-eq">
+          <span class="ro-chip">Single LLM</span>
+          <span class="ro-op">＞</span>
+          <span class="ro-chip">Multi-agent</span>
+        </div>
+        <p class="ro-head">Transfer the dialogue quality of a single LLM to multi-agent dialogue</p>
+        <div class="ro-item">
+          <span class="ro-text">1. Few-shot discussion examples</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/jsai2026-aiwolfdial/">AIWolfDial 2026 Spring →</a>
+  <a class="ro-tag" href="/publications/inlg2026-aiwolfdial/">AIWolfDial 2026 →</a>
+</span>
+
+        </div>
+        <div class="ro-item">
+          <span class="ro-text">2. Observing internal representations</span>
+<span class="ro-tags">
+  <span class="ro-tag ro-tag-status">In progress</span>
+</span>
+
+        </div>
+      </div>
+      <span class="ro-arrow ro-arrow-next" aria-hidden="true"></span>
+      <div class="ro-stage">
+        <div class="ro-eq">
+          <span class="ro-chip">Single LLM</span>
+          <span class="ro-op">≒</span>
+          <span class="ro-chip">Multi-agent</span>
+        </div>
+        <p class="ro-head">Multi-agent discussion reaches the level of a discussion written by a single LLM</p>
+      </div>
+      <span class="ro-arrow ro-arrow-next" aria-hidden="true"></span>
+      <div class="ro-stage">
+        <div class="ro-eq">
+          <span class="ro-chip">Single LLM</span>
+          <span class="ro-op">＜</span>
+          <span class="ro-chip">Multi-agent</span>
+        </div>
+        <p class="ro-head">Go beyond a single LLM with added functions and division of roles</p>
+        <div class="ro-item">
+          <span class="ro-text">1. Adding modules</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/inlg2025-aiwolfdial/">AIWolfDial 2025 →</a>
+</span>
+
+        </div>
+        <div class="ro-item">
+          <span class="ro-text">2. Running agents on different programs and models</span>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ro-bottom">
+    <div class="ro-cell ro-cell-trigger">
+      <span class="ro-arrow ro-arrow-up ro-arrow-gray" aria-hidden="true"></span>
+      <div class="ro-box ro-note">
+        <p class="ro-kicker ro-kicker-gray">Starting point</p>
+        <p class="ro-text">Models should already know what natural dialogue looks like.</p>
+        <p class="ro-text">A single LLM can write a natural discussion. Multiple agents cannot.</p>
+        <p class="ro-head">→ Is that knowledge not being used well?</p>
+      </div>
+    </div>
+
+    <div class="ro-cell ro-cell-eval">
+      <span class="ro-arrow ro-arrow-up" aria-hidden="true"></span>
+      <div class="ro-box">
+        <p class="ro-kicker">Evaluating generated discussions</p>
+        <p class="ro-name">LLM-as-a-Judge</p>
+        <div class="ro-item">
+          <span class="ro-text">A judge for the AIWolf Contest</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/inlg2025-aiwolfdial/">AIWolfDial 2025 summary →</a>
+  <a class="ro-tag" href="/publications/inlg2026/">INLG 2026 →</a>
+</span>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ro-cell ro-cell-model">
+      <span class="ro-arrow ro-arrow-up" aria-hidden="true"></span>
+      <div class="ro-box">
+        <p class="ro-kicker">Selecting models for agents</p>
+        <div class="ro-item">
+          <span class="ro-text">A 6-axis tendency benchmark</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/jsai2026/">JSAI 2026 →</a>
+</span>
+
+        </div>
+        <div class="ro-item">
+          <span class="ro-text">What a model prioritizes when instructions conflict</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/sigais2026/">SIG-AIs 2026 →</a>
+</span>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ro-band">
+      <p class="ro-band-title">
+        <span>Model benchmark using AIWolf</span>
+        <span class="ro-band-sub">used for running the contest and developing agents</span>
+<span class="ro-tags">
+  <span class="ro-tag ro-tag-status">In progress</span>
+</span>
+
+      </p>
+      <div class="ro-band-cells">
+        <p class="ro-band-cell">Benchmark of judge models</p>
+        <p class="ro-band-cell">Benchmark of AIWolf agent models</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="ro-foot">Experience from organizing and competing in the contest also feeds back into improving the agents. The tags open the page for each venue.</p>
+</div>
+
+        <p>At the center is <strong>improving dialogue agents</strong>, supported by
+<strong>evaluating generated discussions</strong> and <strong>selecting models for
+agents</strong>. The tags in the figure open the page for the venue where each
+item was presented, with what was done, the results, and the papers
+and slides (the full list is under
+<a href="/publications/">Conferences &amp; Talks</a>).</p>
 
       </article>
     </div>
   </section>
   <section class="section">
-    <h2 class="section-title">Approaches</h2>
+    <h2 class="section-title">Starting Point</h2>
     <div class="section-body">
       <article class="card">
-        <h3>Building: personality-driven agents with a hierarchical BDI model</h3>
-        <p>A design methodology for Werewolf agents that integrates a two-layer
-BDI (Belief–Desire–Intention) architecture with personality theories
-(MBTI and Enneagram). A Macro-BDI layer maintains long-term strategy
-while a Micro-BDI layer makes turn-by-turn tactical decisions, and 24
-personality-derived parameters influence not just surface wording but
-recognition, judgment, and action. Experiments showed a clear
-trade-off between human-likeness and strategic optimality: a 14.1%
-improvement in subjective human-likeness at the cost of a small drop
-in win rate. Published at the 3rd International AIWolfDial Workshop
-(INLG 2025).</p>
+        <p>Ask a single LLM to write out a whole discussion, and it writes a
+natural one (single-LLM generation). But when several LLM agents
+actually talk to each other (multi-agent generation), each utterance
+may be natural while the discussion as a whole does not hold
+together: agents ignore being addressed, repeat the same content, or
+simply go along with the others.</p>
 
-      </article>
-      <article class="card">
-        <h3>Improving: structuring the discussion process with LLM-generated exemplars</h3>
-        <p>Ongoing work on improving the quality of multi-agent discussion
-itself. A single LLM generates good discussion exemplars, which are
-given to each agent as few-shot examples; keeping the exemplars’
-utterance order and metadata (who spoke, at which stage, with which
-non-utterance events) acts as a scaffold that helps agents respond to
-each other, keep introducing new points late in the discussion, and
-avoid repetition — the effect grows as discussions get longer or
-models get smaller. An agent built this way won the subjective
-evaluation in both the nine-player village and speak-anytime tracks
-at the domestic AIWolf competition held with JSAI 2026.</p>
+<p>Still, some things can only be done by LLMs talking to each other:
+participants with different standpoints raise points one model alone
+would not, agents with different specialties can divide roles, and
+settings where each participant knows different things (meetings,
+negotiation, deduction games) become possible.</p>
 
-      </article>
-      <article class="card">
-        <h3>Evaluating: 6-axis tendency profiling for model selection</h3>
-        <p>An evaluation framework that measures behavioral tendencies of LLMs
-on six axes — logical reasoning, strategic diversity, strategic
-quality, persona plasticity, persona robustness, and expressive
-diversity — mapped to the input, thinking, and output stages of a
-dialogue pipeline. Profiling GPT-5.2, Claude Opus 4.5, and Gemini 3
-Pro revealed distributed profiles where different model combinations
-are optimal at different stages, and a cost–performance Pareto
-analysis derives the best assignment under budget constraints.
-Presented at JSAI 2026.</p>
+<p>Models should already know what natural dialogue looks like, so
+perhaps that knowledge is simply not being used well in the
+multi-agent setting. That question is where my research starts. The
+target is multi-agent dialogue in general, and the Werewolf game is
+one of the settings I use.</p>
 
       </article>
     </div>
   </section>
   <section class="section">
-    <h2 class="section-title">AIWolf Contest as a Testbed</h2>
+    <h2 class="section-title">Three Perspectives</h2>
     <div class="section-body">
       <article class="card">
-        <p>The natural language division of the AIWolf contest has agents play a
-full game of Werewolf using only conversation, and evaluates them by
-win rates, human subjective evaluation, LLM-as-a-judge, and log
-analysis. I take part on both sides. As a participant I have entered
-three competitions so far:</p>
+        <h3>Improving dialogue agents</h3>
+        <p>The first goal is to transfer the dialogue quality of single-LLM
+generation to multi-agent generation until the two are on par. Beyond
+that, the goal is for multi-agent dialogue to go beyond a single LLM
+through added functions and division of roles.</p>
 
 <ul>
-  <li><strong>AIWolfDial 2025 Winter</strong> (international, INLG 2025) — entered the
-personality-driven agent, which placed 2nd in subjective evaluation
-in the five-player track</li>
-  <li><strong>AIWolfDial 2026 Spring</strong> (domestic, JSAI 2026) — 1st in
-subjective evaluation in both the nine-player village and
-speak-anytime tracks</li>
-  <li><strong>AIWolfDial 2026 Winter</strong> (international, INLG 2026) — 1st in win
-rate in the five-player track of the first round, with later rounds
-still to come</li>
+  <li><strong>Few-shot discussion examples</strong> — showing agents discussions
+written by a single LLM so that they learn how a discussion
+proceeds (AIWolfDial 2026 Spring, AIWolfDial 2026)</li>
+  <li><strong>Observing internal representations</strong> — examining what differs
+inside the model between single-LLM and multi-agent generation
+(in progress)</li>
+  <li><strong>Adding modules</strong> — an agent design that integrates a hierarchical
+BDI (Belief–Desire–Intention) model and personality so that agents
+speak with intent (AIWolfDial 2025)</li>
+  <li><strong>Running agents on different programs and models</strong> — combining
+what suits each agent and each module</li>
 </ul>
 
-<p>On the organizing side, I serve as a local organizer and co-authored
-the official contest summary. Contest logs keep exposing what current
-LLMs still cannot do in multi-party settings, such as staying
-context-aware as the number of players grows, which feeds directly
-back into my research questions.</p>
+      </article>
+      <article class="card">
+        <h3>Evaluating generated discussions</h3>
+        <p>Checking whether agents have improved needs a way to measure the
+quality of a discussion. The AIWolf Contest uses human subjective
+evaluation, and I work on automating it with <strong>LLM-as-a-Judge</strong>. The
+aim is a judge that serves as the contest’s official evaluation and
+can also be used for contest analysis and my own experiments
+(AIWolfDial 2025 summary paper, INLG 2026).</p>
+
+      </article>
+      <article class="card">
+        <h3>Selecting models for agents</h3>
+        <p>Measurements for choosing a model by the tendencies that suit the
+intended agent, not only by how capable it is.</p>
+
+<ul>
+  <li><strong>A 6-axis tendency benchmark</strong> — measuring behavioral tendencies
+along six axes (logical reasoning, strategic diversity, strategic
+quality, persona plasticity, persona resistance, and expression
+diversity) to choose models for each stage of the dialogue
+pipeline (JSAI 2026)</li>
+  <li><strong>Priorities when instructions conflict</strong> — examining what a model
+prioritizes when it cannot follow every instruction (SIG-AIs 2026)</li>
+</ul>
+
+      </article>
+      <article class="card">
+        <h3>Model benchmark using AIWolf</h3>
+        <p>This spans both evaluation and model selection and is currently in
+progress: comparing models both
+as judges and as agents in AIWolf, and using the results for running
+the contest and developing agents. Experience from organizing and
+competing in the contest also feeds back into the agents (see
+<a href="/experience/">Experience</a> for my contest activities).</p>
 
       </article>
     </div>
@@ -173,8 +317,8 @@ back into my research questions.</p>
   <header class="hero">
     <div class="hero-main">
       <h1 class="hero-name">研究内容</h1>
-      <p class="hero-tagline">LLMエージェントによる多人数対話 ― エージェントの構築・改善・評価。</p>
-      <p class="hero-sub">自然言語のみで推論・説得・欺瞞・協調が要求される人狼ゲーム（AIWolf）を テストベッドとして研究しています。</p>
+      <p class="hero-tagline">LLM同士の多人数対話 ― 対話エージェントの改善・議論の評価・モデル選定。</p>
+      <p class="hero-sub">複数のLLMエージェントが会話する多人数対話を対象に、人狼ゲーム（AIWolf）などを題材として研究しています。</p>
     </div>
     <div class="hero-meta">
       <div class="hero-meta-item">
@@ -188,75 +332,189 @@ back into my research questions.</p>
     </div>
   </header>
   <section class="section">
-    <h2 class="section-title">LLMエージェントの多人数対話</h2>
+    <h2 class="section-title">全体像</h2>
     <div class="section-body">
       <article class="card">
-        <p>大規模言語モデルは1対1の対話では流暢に振る舞えますが、複数のLLMエージェントによる 多人数の議論では、他者の発話を無視する、特定の意見に同調する、同じ内容を繰り返す、 長い対話の中で戦略やペルソナの一貫性を保てない、といったプロセスレベルの問題が 依然として残っています。私の研究は、この問題に「エージェントの構築」 「議論プロセスの改善」「モデルと対話品質の評価」の3方向から取り組むものです。</p>
+        <h3>3つの研究を、対話エージェントの改善につなげる</h3>
+        <div class="ro">
+  <div class="ro-top">
+    <p class="ro-title">対話エージェントの改善</p>
+    <div class="ro-stages">
+      <div class="ro-stage">
+        <div class="ro-eq">
+          <span class="ro-chip">単体生成</span>
+          <span class="ro-op">＞</span>
+          <span class="ro-chip">多体生成</span>
+        </div>
+        <p class="ro-head">単体の対話品質を、多体に移す</p>
+        <div class="ro-item">
+          <span class="ro-text">① 議論例のfew-shot</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/jsai2026-aiwolfdial/">AIWolfDial 2026 Spring →</a>
+  <a class="ro-tag" href="/publications/inlg2026-aiwolfdial/">AIWolfDial 2026 →</a>
+</span>
+
+        </div>
+        <div class="ro-item">
+          <span class="ro-text">② 内部表現の観察</span>
+<span class="ro-tags">
+  <span class="ro-tag ro-tag-status">実験中</span>
+</span>
+
+        </div>
+      </div>
+      <span class="ro-arrow ro-arrow-next" aria-hidden="true"></span>
+      <div class="ro-stage">
+        <div class="ro-eq">
+          <span class="ro-chip">単体生成</span>
+          <span class="ro-op">≒</span>
+          <span class="ro-chip">多体生成</span>
+        </div>
+        <p class="ro-head">単体が書く議論例の水準で、多体の議論が成り立つ</p>
+      </div>
+      <span class="ro-arrow ro-arrow-next" aria-hidden="true"></span>
+      <div class="ro-stage">
+        <div class="ro-eq">
+          <span class="ro-chip">単体生成</span>
+          <span class="ro-op">＜</span>
+          <span class="ro-chip">多体生成</span>
+        </div>
+        <p class="ro-head">機能追加と役割分担で、単体を超える</p>
+        <div class="ro-item">
+          <span class="ro-text">① モジュールを搭載</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/inlg2025-aiwolfdial/">AIWolfDial 2025 →</a>
+</span>
+
+        </div>
+        <div class="ro-item">
+          <span class="ro-text">② 異なるプログラムやモデルで動かす</span>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ro-bottom">
+    <div class="ro-cell ro-cell-trigger">
+      <span class="ro-arrow ro-arrow-up ro-arrow-gray" aria-hidden="true"></span>
+      <div class="ro-box ro-note">
+        <p class="ro-kicker ro-kicker-gray">きっかけ</p>
+        <p class="ro-text">モデルは自然な対話についての知識をもっているはず。</p>
+        <p class="ro-text">単体なら自然な議論例を書ける。多体ではそれができない。</p>
+        <p class="ro-head">→ 知識をうまく使えていない？</p>
+      </div>
+    </div>
+
+    <div class="ro-cell ro-cell-eval">
+      <span class="ro-arrow ro-arrow-up" aria-hidden="true"></span>
+      <div class="ro-box">
+        <p class="ro-kicker">生成された議論の評価</p>
+        <p class="ro-name">LLM-as-a-Judge</p>
+        <div class="ro-item">
+          <span class="ro-text">人狼知能大会用のジャッジ</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/inlg2025-aiwolfdial/">AIWolfDial 2025 概要論文 →</a>
+  <a class="ro-tag" href="/publications/inlg2026/">INLG 2026 →</a>
+</span>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ro-cell ro-cell-model">
+      <span class="ro-arrow ro-arrow-up" aria-hidden="true"></span>
+      <div class="ro-box">
+        <p class="ro-kicker">エージェント用のモデル選定</p>
+        <div class="ro-item">
+          <span class="ro-text">6軸の傾向評価ベンチマーク</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/jsai2026/">JSAI 2026 →</a>
+</span>
+
+        </div>
+        <div class="ro-item">
+          <span class="ro-text">複数の指示が競合したときの優先傾向</span>
+<span class="ro-tags">
+  <a class="ro-tag" href="/publications/sigais2026/">SIG-AIs 2026 →</a>
+</span>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ro-band">
+      <p class="ro-band-title">
+        <span>人狼知能を使ったモデルベンチマーク</span>
+        <span class="ro-band-sub">大会運営とエージェント開発に活用</span>
+<span class="ro-tags">
+  <span class="ro-tag ro-tag-status">実験中</span>
+</span>
+
+      </p>
+      <div class="ro-band-cells">
+        <p class="ro-band-cell">評価用モデルのベンチマーク</p>
+        <p class="ro-band-cell">人狼知能エージェントのベンチマーク</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="ro-foot">大会の運営・出場で得た経験も、エージェントの改善に還元する。タグから、その学会のページを開けます。</p>
+</div>
+
+        <p>中心にあるのは<strong>対話エージェントの改善</strong>で、それを<strong>生成された議論の評価</strong>と
+<strong>エージェント用のモデル選定</strong>の2つが支えています。図の中のタグから、その取り組みを発表した学会のページを開けます。何をして、どんな結果だったかと、論文・発表資料を載せています（一覧は<a href="/publications/">学会・発表の記録</a>）。</p>
 
       </article>
     </div>
   </section>
   <section class="section">
-    <h2 class="section-title">アプローチ</h2>
+    <h2 class="section-title">出発点</h2>
     <div class="section-body">
       <article class="card">
-        <h3>構築：階層型BDIと個性を統合したエージェント設計</h3>
-        <p>2層のBDI（信念・願望・意図）アーキテクチャと性格理論（MBTI・エニアグラム）を
-統合した人狼エージェントの設計手法です。Macro-BDI層が長期戦略を保持し、
-Micro-BDI層がターンごとの戦術判断を行い、性格から導出した24パラメータが
-発話スタイルだけでなく認識・判断・行動にまで影響します。実験では、勝率を
-わずかに犠牲にする代わりに人間らしさの主観評価が14.1%向上するという、
-「人間らしさと戦略的最適性のトレードオフ」を定量的に示しました。
-第3回 International AIWolfDial Workshop（INLG 2025）で発表。</p>
+        <p>1つのLLMに「議論を丸ごと書いて」と頼むと、自然な議論を書けます（単体生成）。ところが、複数のLLMエージェントに実際に会話させると（多体生成）、発話ひとつひとつは自然でも、議論としては噛み合いません。話しかけられても応答しない、同じ内容を繰り返す、周りの意見に同調する、といったことが起こります。</p>
 
-      </article>
-      <article class="card">
-        <h3>改善：LLM生成の議論例による議論プロセスの構造化</h3>
-        <p>多エージェント議論そのものの質を高める研究に現在取り組んでいます。単一のLLMに
-良質な議論例を生成させ、それをfew-shot例として各エージェントに与える際、
-発話の順序とメタデータ（誰が・どの段階で・どんなイベントの中で話したか）を
-保った提示が「足場」として機能し、他者への応答や議論後半での新しい論点の提示、
-繰り返しの回避を促すことを確認しました。この効果は議論が長いほど、モデルが
-小さいほど大きくなります。この方式で構築したエージェントは、JSAI 2026併設の
-国内大会（AIWolfDial 2026 Spring）の主観評価で9人村・いつでも発話の
-両トラック1位となりました。</p>
+<p>それでも、LLM同士でなければできないことがあります。立場の違う参加者から一人では出にくい論点が出ること、専門の違うエージェントで役割を分担できること、参加者ごとに知っている情報が違う場面（会議・交渉・推理ゲーム）を扱えることです。</p>
 
-      </article>
-      <article class="card">
-        <h3>評価：6軸傾向プロファイリングによるモデル選択</h3>
-        <p>LLMの行動傾向を6軸（論理的推理・戦略的多様性・戦略的品質・ペルソナ可塑性・
-ペルソナ耐性・表現多様性）で測定し、対話パイプラインの入力・思考・出力の
-各段階に対応づける評価フレームワークです。GPT-5.2、Claude Opus 4.5、
-Gemini 3 Proをプロファイルした結果、段階ごとに最適なモデルが異なる
-「分散型プロファイル」が明らかになり、コスト・性能のパレート分析により
-予算制約下での最適なモデル割り当てを導出できます。人工知能学会全国大会
-（JSAI 2026）で発表。</p>
+<p>モデルは自然な対話についての知識をもっているはずなのに、多体ではそれをうまく使えていないのではないか。これが研究のきっかけです。対象はマルチエージェント対話全般で、人狼ゲームはその題材のひとつです。</p>
 
       </article>
     </div>
   </section>
   <section class="section">
-    <h2 class="section-title">人狼知能大会</h2>
+    <h2 class="section-title">3つの観点</h2>
     <div class="section-body">
       <article class="card">
-        <p>人狼知能コンテスト自然言語部門は、エージェント同士が会話のみで人狼ゲームを
-プレイし、勝率・人間による主観評価・LLM-as-a-judge・ログ解析によって
-評価される競技です。私は参加者と運営の両方の立場で関わっています。
-参加者としてはこれまでに3大会に出場しました。</p>
+        <h3>対話エージェントの改善</h3>
+        <p>まず単体生成の対話品質を多体生成に移し、両者が並ぶところを目指します。その先で、機能の追加や役割分担によって、多体が単体を超えることを目指します。</p>
 
 <ul>
-  <li><strong>AIWolfDial 2025 Winter</strong>（国際大会・INLG 2025）— 個性統合エージェントで
-出場し、5人村トラックの主観評価で2位</li>
-  <li><strong>AIWolfDial 2026 Spring</strong>（国内大会・人工知能学会）— 主観評価で
-9人村・いつでも発話の両トラック1位</li>
-  <li><strong>AIWolfDial 2026 Winter</strong>（国際大会・INLG 2026）— 1次大会の5人村で
-勝率1位（大会は継続中）</li>
+  <li><strong>議論例のfew-shot</strong> — 単体のLLMが書いた議論例をエージェントに見せて、議論の進め方を学ばせます（AIWolfDial 2026 Spring、AIWolfDial 2026）</li>
+  <li><strong>内部表現の観察</strong> — 単体生成と多体生成で、モデルの内部で何が違うのかを調べています（実験中）</li>
+  <li><strong>モジュールの搭載</strong> — 階層型のBDI（信念・願望・意図）モデルと性格を組み込み、意図にもとづいて発話するエージェントを設計しました（AIWolfDial 2025）</li>
+  <li><strong>異なるプログラムやモデルで動かす</strong> — エージェントごと、モジュールごとに適したものを組み合わせます</li>
 </ul>
 
-<p>運営側としてはローカルオーガナイザーを務め、公式サマリ論文の共著者でも
-あります。コンテストのログからは、プレイヤー数が増えると文脈を追えなく
-なるなど、現在のLLMが多人数対話でまだできないことが見え続けており、
-それがそのまま次の研究課題になっています。</p>
+      </article>
+      <article class="card">
+        <h3>生成された議論の評価</h3>
+        <p>改善できたかどうかを確かめるには、議論の質を測る枠組みが要ります。人狼知能大会では人間による主観評価を行っており、これをLLMで自動化する
+<strong>LLM-as-a-Judge</strong> に取り組んでいます。大会の公式な評価としてだけでなく、大会の分析や自分の実験にも使えるジャッジを目指しています（AIWolfDial 2025 概要論文、INLG 2026）。</p>
+
+      </article>
+      <article class="card">
+        <h3>エージェント用のモデル選定</h3>
+        <p>能力の高さだけでなく、目指すエージェントに合う「傾向」でモデルを選ぶための測定です。</p>
+
+<ul>
+  <li><strong>6軸の傾向評価ベンチマーク</strong> — 論理的推理・戦略的多様性・戦略的品質・ペルソナ可塑性・ペルソナ耐性・表現多様性の6軸でモデルの行動傾向を測り、対話パイプラインの各段階に合うモデルを選びます（JSAI 2026）</li>
+  <li><strong>複数の指示が競合したときの優先傾向</strong> — 指示を全部は守れないとき、モデルが何を優先するかを調べます（SIG-AIs 2026）</li>
+</ul>
+
+      </article>
+      <article class="card">
+        <h3>人狼知能を使ったモデルベンチマーク</h3>
+        <p>評価とモデル選定の両方にまたがる取り組みで、現在実験中です。評価に使うモデルと、エージェントを動かすモデルの両方を人狼知能で比べ、大会運営とエージェント開発に活用します。大会の運営・出場で得た経験も、エージェントの改善に還元しています（大会での活動は<a href="/experience/">活動・経験</a>にまとめています）。</p>
 
       </article>
     </div>

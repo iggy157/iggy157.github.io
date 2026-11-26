@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="xpCX_a_-YL4ySDV200mcZJMXzPFNYfxY-ZSpz4uDc0I" />
+  
+
+  <title>SIG-AIs 2026 | 原田悠矢 - 学会・発表の記録</title>
+  <meta name="description" content="人工知能学会 研究会（SIG-AIs 2026）での発表の記録。性格ペルソナ・語数上限・発話内容の指示が競合したときにLLMが何を優先するかを測るベンチマークの内容と結果、コードやデータへのリンクをまとめています。" /><link rel="canonical" href="http://localhost:4000/publications/sigais2026/" /><meta property="og:type" content="article" />
+  <meta property="og:title" content="SIG-AIs 2026 | 原田悠矢 - 学会・発表の記録" />
+  <meta property="og:description" content="人工知能学会 研究会（SIG-AIs 2026）での発表の記録。性格ペルソナ・語数上限・発話内容の指示が競合したときにLLMが何を優先するかを測るベンチマークの内容と結果、コードやデータへのリンクをまとめています。" />
+  <meta property="og:url" content="http://localhost:4000/publications/sigais2026/" />
+  <meta property="og:site_name" content="原田悠矢 ポートフォリオ" />
+
+  
+
+  <meta name="twitter:card" content="summary" />
+  
+
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/favorites.css" />
+</head>
+<body class="lang-en theme-dark">
+  <div class="status-bar">
+  <div class="status-left">
+    <span id="status-time">9:41</span>
+  </div>
+
+  <div class="status-center">
+    <span data-lang="en">
+      Conferences
+    </span>
+    <span data-lang="ja">
+      学会・発表
+    </span>
+  </div>
+
+  <div class="status-right">
+    <span class="status-icon">📶</span>
+    <span class="status-icon">📡</span>
+    <span class="status-icon battery">
+      <span class="battery-body">
+        <span class="battery-level"></span>
+      </span>
+      <span class="battery-tip"></span>
+    </span>
+
+    <div class="theme-toggle">
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        aria-label="Toggle theme"
+      >
+        ☾
+      </button>
+    </div>
+
+    <div class="lang-toggle">
+      <button type="button" data-lang-switch="en" class="active">EN</button>
+      <button type="button" data-lang-switch="ja">日本語</button>
+    </div>
+  </div>
+</div>
+
+
+  <main class="screen screen-overview">
+    
+<div class="home" data-lang="en">
+  <p class="event-back"><a href="/publications/">← Conferences &amp; Talks</a></p>
+  <header class="hero">
+    <div class="hero-main">
+      <span class="pub-venue">SIG-AIs 2026</span>
+      <h1 class="hero-name event-name">JSAI Special Interest Group meeting (SIG-AIs 2026)</h1>
+      <p class="hero-tagline">December 2026 (upcoming) · JSAI SIG meeting</p>
+      <p class="hero-sub">To be presented: a benchmark that gives a model persona, word-limit, and content instructions together and measures what it prioritizes once it cannot keep them all.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-body">
+      <article class="card event-item">
+        <span class="event-kind">Paper &amp; talk (upcoming)</span>
+        <h3>Benchmarking the Priorities of Persona, Utterance Length, and Content in Dialogue Agents for Cross-LLM Comparison and Optimization</h3>
+        <p class="pub-authors">Yuya Harada, Yoshinobu Kano</p>
+        <p class="pub-meta">JSAI SIG meeting (SIG-AIs), December 2026 (upcoming; paper in Japanese)</p>
+        <p><strong>What we did</strong></p>
+
+<p>Dialogue agents are told at once what personality to show, how many
+words to use, and what content to convey. As the constraints tighten,
+not all three can be kept, yet existing benchmarks measure only what
+a model can follow, not what it favors when it cannot follow
+everything.</p>
+
+<p>We built a benchmark that gives the three instructions together and,
+while tightening the word limit and adding content items, measures
+two things across fifteen open-weight models:</p>
+
+<ul>
+  <li><strong>Robustness under multiple constraints</strong> — how far a model keeps
+all three instructions</li>
+  <li><strong>Preference</strong> — once it cannot, what it keeps and what it drops</li>
+</ul>
+
+<p><strong>Results</strong></p>
+
+<ul>
+  <li>Every model follows each instruction on its own; differences appear
+when the three are given together.</li>
+  <li>The range over which all three are kept differs widely and follows
+model size.</li>
+  <li>What a model favors beyond that range follows the model family, not
+its size: Gemma 4 keeps the word limit and the content and drops
+the personality, Ministral 3 keeps the personality and breaks the
+word limit, and Qwen3.5 drops the content. For most models the
+personality is the first to go.</li>
+  <li>This gives a three-step way to choose a model: filter by
+robustness, choose by the instruction to keep, and decide by speed
+and size.</li>
+</ul>
+
+        <div class="pub-links">
+          <span class="pub-links-label">Materials</span><a class="pub-link" href="https://github.com/iggy157/persona-length-content-bench" target="_blank" rel="noreferrer">Code (GitHub)</a><a class="pub-link" href="https://iggy157.github.io/persona-length-content-bench/" target="_blank" rel="noreferrer">Model selection page</a><a class="pub-link" href="https://huggingface.co/datasets/iggy157/persona-length-content-bench" target="_blank" rel="noreferrer">Data (Hugging Face)</a>
+
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+<div class="home" data-lang="ja">
+  <p class="event-back"><a href="/publications/">← 学会・発表の記録へ</a></p>
+  <header class="hero">
+    <div class="hero-main">
+      <span class="pub-venue">SIG-AIs 2026</span>
+      <h1 class="hero-name event-name">人工知能学会 研究会（SIG-AIs 2026）</h1>
+      <p class="hero-tagline">2026年12月（発表予定） · 人工知能学会 研究会</p>
+      <p class="hero-sub">性格・語数・発話内容の指示を同時に与え、全部は守れなくなったときにモデルが何を優先するかを測るベンチマークを発表する予定です。</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-body">
+      <article class="card event-item">
+        <span class="event-kind">論文・発表（予定）</span>
+        <h3>対話エージェントにおけるペルソナ対文字数・発話内容の優先度比較ベンチマークによるLLM間比較と最適化</h3>
+        <p class="pub-authors">原田悠矢, 狩野芳伸</p>
+        <p class="pub-meta">人工知能学会 研究会（SIG-AIs）, 2026年12月（発表予定）</p>
+        <p><strong>やったこと</strong></p>
+
+<p>対話エージェントには、どんな性格で話すか、何語以内で話すか、何を伝えるかを同時に指示します。条件が厳しくなると全部は守れなくなりますが、既存のベンチマークが測るのは「何を守れるか」で、「守れないとき何を優先するか」は測りません。</p>
+
+<p>そこで、性格ペルソナ・語数上限・発話内容の3つの指示を同時に与え、語数上限を絞り、伝える項目を増やしながら、次の2つを測るベンチマークを作りました。15のオープンモデルで測定しています。</p>
+
+<ul>
+  <li><strong>多制約下の耐性</strong> — どこまで厳しくしても3つの指示を保てるか</li>
+  <li><strong>優先傾向</strong> — 保てなくなったとき、何を残して何を捨てるか</li>
+</ul>
+
+<p><strong>結果</strong></p>
+
+<ul>
+  <li>どのモデルも、指示が1つだけなら守れました。差が出るのは3つを同時に与えたときです。</li>
+  <li>3つを保てる範囲はモデルによって大きく違い、モデルのサイズに沿っていました。</li>
+  <li>保てなくなったときに何を優先するかは、サイズではなくモデルの系統で決まっていました。Gemma 4 は語数と内容を守って性格を捨て、Ministral 3 は性格を残して語数上限を破り、Qwen3.5 は内容を落とします。多くのモデルでは、性格が最初に失われました。</li>
+  <li>耐性で絞り、残したい指示で選び、速度とサイズで決める、という3段階のモデルの選び方を示しました。</li>
+</ul>
+
+        <div class="pub-links">
+          <span class="pub-links-label">資料</span><a class="pub-link" href="https://github.com/iggy157/persona-length-content-bench" target="_blank" rel="noreferrer">コード（GitHub）</a><a class="pub-link" href="https://iggy157.github.io/persona-length-content-bench/" target="_blank" rel="noreferrer">モデル選定ページ</a><a class="pub-link" href="https://huggingface.co/datasets/iggy157/persona-length-content-bench" target="_blank" rel="noreferrer">データ（Hugging Face）</a>
+
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+    <button class="to-top" aria-label="Scroll to top">⌃</button>
+  </main><a
+    href="/#home-screen"
+    class="home-indicator"
+    aria-label="Back to home screen"
+  ><span></span></a>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

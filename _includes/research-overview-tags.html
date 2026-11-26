@@ -1,0 +1,18 @@
+{%- if include.tags %}
+<span class="ro-tags">
+  {%- for t in include.tags %}
+  {%- if t.url %}
+  {%- assign first = t.url | slice: 0 %}
+  {%- if first == "/" %}
+  <a class="ro-tag" href="{{ t.url }}">{{ t.label | escape }} →</a>
+  {%- else %}
+  <a class="ro-tag" href="{{ t.url }}" target="_blank" rel="noreferrer">{{ t.label | escape }} ↗</a>
+  {%- endif %}
+  {%- elsif t.status %}
+  <span class="ro-tag ro-tag-status">{{ t.label | escape }}</span>
+  {%- else %}
+  <span class="ro-tag ro-tag-plain">{{ t.label | escape }}</span>
+  {%- endif %}
+  {%- endfor %}
+</span>
+{%- endif %}

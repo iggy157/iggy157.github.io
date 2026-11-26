@@ -1,0 +1,92 @@
+{%- comment -%}
+  研究ページ（/research/）の全体像の図。
+  中身は _data/<lang>/research.yml の overview で管理する。
+
+  使い方:  {% include research-overview.html data=d.overview %}
+
+  tags の各要素:
+    label  : 表示名
+    url    : 書くとリンクになる（論文・スライドなど）
+    status : true で「実験中」などの状態タグ（リンクなし・点線）
+{%- endcomment -%}
+{%- assign o = include.data -%}
+{%- capture tags_tpl -%}{%- endcapture -%}
+<div class="ro">
+  <div class="ro-top">
+    <p class="ro-title">{{ o.improve.title | escape }}</p>
+    <div class="ro-stages">
+      {%- for st in o.improve.stages %}
+      {%- unless forloop.first %}
+      <span class="ro-arrow ro-arrow-next" aria-hidden="true"></span>
+      {%- endunless %}
+      <div class="ro-stage">
+        <div class="ro-eq">
+          <span class="ro-chip">{{ o.improve.single | escape }}</span>
+          <span class="ro-op">{{ st.op }}</span>
+          <span class="ro-chip">{{ o.improve.multi | escape }}</span>
+        </div>
+        <p class="ro-head">{{ st.head | escape }}</p>
+        {%- for it in st.items %}
+        <div class="ro-item">
+          <span class="ro-text">{{ it.text | escape }}</span>
+          {%- include research-overview-tags.html tags=it.tags %}
+        </div>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <div class="ro-bottom">
+    <div class="ro-cell ro-cell-trigger">
+      <span class="ro-arrow ro-arrow-up ro-arrow-gray" aria-hidden="true"></span>
+      <div class="ro-box ro-note">
+        <p class="ro-kicker ro-kicker-gray">{{ o.trigger.kicker | escape }}</p>
+        {%- for line in o.trigger.lines %}
+        <p class="ro-text">{{ line | escape }}</p>
+        {%- endfor %}
+        <p class="ro-head">{{ o.trigger.head | escape }}</p>
+      </div>
+    </div>
+
+    <div class="ro-cell ro-cell-eval">
+      <span class="ro-arrow ro-arrow-up" aria-hidden="true"></span>
+      <div class="ro-box">
+        <p class="ro-kicker">{{ o.eval.kicker | escape }}</p>
+        <p class="ro-name">{{ o.eval.name | escape }}</p>
+        <div class="ro-item">
+          <span class="ro-text">{{ o.eval.text | escape }}</span>
+          {%- include research-overview-tags.html tags=o.eval.tags %}
+        </div>
+      </div>
+    </div>
+
+    <div class="ro-cell ro-cell-model">
+      <span class="ro-arrow ro-arrow-up" aria-hidden="true"></span>
+      <div class="ro-box">
+        <p class="ro-kicker">{{ o.model.kicker | escape }}</p>
+        {%- for it in o.model.items %}
+        <div class="ro-item">
+          <span class="ro-text">{{ it.text | escape }}</span>
+          {%- include research-overview-tags.html tags=it.tags %}
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="ro-band">
+      <p class="ro-band-title">
+        <span>{{ o.bench.title | escape }}</span>
+        <span class="ro-band-sub">{{ o.bench.sub | escape }}</span>
+        {%- include research-overview-tags.html tags=o.bench.tags %}
+      </p>
+      <div class="ro-band-cells">
+        {%- for c in o.bench.cells %}
+        <p class="ro-band-cell">{{ c | escape }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+
+  <p class="ro-foot">{{ o.foot | escape }}</p>
+</div>

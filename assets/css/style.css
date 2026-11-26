@@ -482,6 +482,292 @@ body.lang-ja [data-lang="en"] {
   font-size: 13px;
 }
 
+/* ===== 研究ページの全体像の図（_includes/research-overview.html） ===== */
+.ro {
+  --ro-accent: #93b4ff;
+  --ro-line: rgba(147, 180, 255, 0.75);
+  --ro-soft: rgba(147, 180, 255, 0.14);
+  --ro-box: rgba(148, 163, 184, 0.08);
+  --ro-border: rgba(148, 163, 184, 0.35);
+  --ro-muted: rgba(148, 163, 184, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body.theme-light .ro {
+  --ro-accent: #2740c8;
+  --ro-line: #2740c8;
+  --ro-soft: #e6eafb;
+  --ro-box: #ffffff;
+  --ro-border: #d3d7e2;
+  --ro-muted: #555a66;
+}
+
+.ro p {
+  margin: 0;
+}
+
+.ro-top {
+  border: 1.5px solid var(--ro-line);
+  border-radius: 14px;
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ro-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ro-accent);
+}
+
+.ro-stages {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.ro-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ro-eq {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.ro-chip {
+  padding: 2px 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 7px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ro-op {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ro-accent);
+}
+
+.ro-head {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ro-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.ro-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ro-tag {
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--ro-soft);
+  color: var(--ro-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.8;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+a.ro-tag:hover {
+  border-color: var(--ro-line);
+  text-decoration: none;
+}
+
+.ro-tag-status {
+  background: transparent;
+  border: 1px dashed var(--ro-muted);
+  color: var(--ro-muted);
+  font-weight: 500;
+}
+
+.ro-arrow {
+  flex: none;
+  align-self: center;
+  width: 26px;
+  height: 16px;
+  background: var(--ro-line);
+  clip-path: polygon(0 30%, 58% 30%, 58% 0, 100% 50%, 58% 100%, 58% 70%, 0 70%);
+}
+
+.ro-arrow-up {
+  width: 16px;
+  height: 18px;
+  clip-path: polygon(50% 0, 100% 45%, 70% 45%, 70% 100%, 30% 100%, 30% 45%, 0 45%);
+}
+
+.ro-arrow-gray {
+  background: var(--ro-muted);
+}
+
+.ro-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 0 12px;
+}
+
+.ro-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ro-cell-trigger {
+  grid-row: 1 / span 2;
+}
+
+.ro-box {
+  flex: 1;
+  background: var(--ro-box);
+  border: 1px solid var(--ro-border);
+  border-radius: 10px;
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ro-cell-eval .ro-box,
+.ro-cell-model .ro-box {
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding-bottom: 16px;
+}
+
+.ro-note {
+  background: transparent;
+  border: 1.5px dashed var(--ro-muted);
+}
+
+.ro-kicker {
+  font-weight: 700;
+  color: var(--ro-accent);
+}
+
+.ro-kicker-gray {
+  color: var(--ro-muted);
+}
+
+.ro-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ro-band {
+  grid-column: 2 / span 2;
+  margin-top: -6px;
+  background: var(--ro-soft);
+  border: 1.5px solid var(--ro-line);
+  border-radius: 10px;
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ro-band-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  font-weight: 700;
+  color: var(--ro-accent);
+}
+
+.ro-band-sub {
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.ro-band-cells {
+  display: flex;
+  gap: 12px;
+}
+
+.ro-band-cell {
+  flex: 1;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--ro-box);
+  border: 1px solid var(--ro-border);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ro-foot {
+  font-size: 12px;
+  color: var(--ro-muted);
+}
+
+@media (max-width: 720px) {
+  .ro-stages {
+    flex-direction: column;
+  }
+
+  .ro-arrow-next {
+    transform: rotate(90deg);
+    margin: 2px 0;
+  }
+
+  .ro-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 10px;
+  }
+
+  .ro-cell-trigger {
+    grid-row: auto;
+  }
+
+  .ro-band {
+    grid-column: auto;
+  }
+
+  .ro-cell-eval .ro-box,
+  .ro-cell-model .ro-box {
+    border-bottom: 1px solid var(--ro-border);
+    border-radius: 10px;
+    padding-bottom: 14px;
+  }
+
+  .ro-band {
+    margin-top: 0;
+  }
+
+  .ro-band-cells {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
 /* ===== Publications list ===== */
 .pub-list {
   margin: 0;
@@ -526,6 +812,170 @@ body.lang-ja [data-lang="en"] {
 .pub-meta {
   font-size: 11px;
   opacity: 0.65;
+}
+
+/* 論文を直接開けるリンク（ACL Anthology / J-STAGE / PDF など） */
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.pub-links-label {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-right: 2px;
+}
+
+.pub-link {
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  font-size: 11px;
+  line-height: 1.7;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.pub-link:hover {
+  border-color: rgba(96, 165, 250, 0.7);
+  background: rgba(96, 165, 250, 0.12);
+}
+
+/* メディア掲載など、論文に言及している外部記事 */
+.pub-mention {
+  align-self: flex-start;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+.pub-mention:hover {
+  opacity: 1;
+}
+
+.pub-link-dl,
+.pub-link-page {
+  border-style: dashed;
+}
+
+/* ===== 学会・ワークショップのカードと個別ページ ===== */
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.event-card:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.event-card h3,
+.event-item h3 {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.event-card p {
+  margin: 0;
+}
+
+.event-summary {
+  flex: 1;
+}
+
+.event-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.event-kind {
+  align-self: flex-start;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  font-size: 11px;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.event-more {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #93c5fd;
+}
+
+body.theme-light .event-more {
+  color: #2563eb;
+}
+
+.event-back {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+
+.event-name {
+  margin-top: 8px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.event-photo {
+  margin: 0;
+  align-self: center;
+}
+
+.event-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.event-photo figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.event-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-item .pub-authors,
+.event-item .pub-meta {
+  margin: 0;
+}
+
+.slide-embed {
+  margin-top: 10px;
+}
+
+.slide-embed summary {
+  cursor: pointer;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.slide-embed iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 10px;
+  background: #fff;
 }
 
 /* ===== Home indicator (back to home screen) ===== */

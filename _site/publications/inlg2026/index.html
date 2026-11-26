@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="xpCX_a_-YL4ySDV200mcZJMXzPFNYfxY-ZSpz4uDc0I" />
+  
+
+  <title>INLG 2026 | 原田悠矢 - 学会・発表の記録</title>
+  <meta name="description" content="INLG 2026（本会議）の論文の記録。人狼知能大会 2026春季 国内大会の結果報告と評価、LLM-as-a-Judge による主観評価の自動化についてまとめています。" /><link rel="canonical" href="http://localhost:4000/publications/inlg2026/" /><meta property="og:type" content="article" />
+  <meta property="og:title" content="INLG 2026 | 原田悠矢 - 学会・発表の記録" />
+  <meta property="og:description" content="INLG 2026（本会議）の論文の記録。人狼知能大会 2026春季 国内大会の結果報告と評価、LLM-as-a-Judge による主観評価の自動化についてまとめています。" />
+  <meta property="og:url" content="http://localhost:4000/publications/inlg2026/" />
+  <meta property="og:site_name" content="原田悠矢 ポートフォリオ" />
+
+  
+
+  <meta name="twitter:card" content="summary" />
+  
+
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/favorites.css" />
+</head>
+<body class="lang-en theme-dark">
+  <div class="status-bar">
+  <div class="status-left">
+    <span id="status-time">9:41</span>
+  </div>
+
+  <div class="status-center">
+    <span data-lang="en">
+      Conferences
+    </span>
+    <span data-lang="ja">
+      学会・発表
+    </span>
+  </div>
+
+  <div class="status-right">
+    <span class="status-icon">📶</span>
+    <span class="status-icon">📡</span>
+    <span class="status-icon battery">
+      <span class="battery-body">
+        <span class="battery-level"></span>
+      </span>
+      <span class="battery-tip"></span>
+    </span>
+
+    <div class="theme-toggle">
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        aria-label="Toggle theme"
+      >
+        ☾
+      </button>
+    </div>
+
+    <div class="lang-toggle">
+      <button type="button" data-lang-switch="en" class="active">EN</button>
+      <button type="button" data-lang-switch="ja">日本語</button>
+    </div>
+  </div>
+</div>
+
+
+  <main class="screen screen-overview">
+    
+<div class="home" data-lang="en">
+  <p class="event-back"><a href="/publications/">← Conferences &amp; Talks</a></p>
+  <header class="hero">
+    <div class="hero-main">
+      <span class="pub-venue">INLG 2026</span>
+      <h1 class="hero-name event-name">International Natural Language Generation Conference (INLG 2026)</h1>
+      <p class="hero-tagline">October 2026 · Utrecht, the Netherlands</p>
+      <p class="hero-sub">Second author of a paper reporting and evaluating the results of the AIWolf 2026 Spring Domestic Contest, where I was in charge of automating the contest&#39;s subjective evaluation with LLMs.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-body">
+      <article class="card event-item">
+        <span class="event-kind">Paper (co-author)</span>
+        <h3>Revealing Current Performance of LLMs in Multi-Agent and Long Logical Context by Automatically Playing the Werewolf Game</h3>
+        <p class="pub-authors">Yoshinobu Kano, Yuya Harada, Yuto Sahashi, Daisuke Katagami, Kei Harada, Michimasa Inaba, Takeshi Ito, Hirotaka Osawa, Takashi Otsuki, Fujio Toriumi</p>
+        <p class="pub-meta">INLG 2026 (main conference)</p>
+        <p><strong>What we did</strong></p>
+
+<p>This paper reports and evaluates the results of the AIWolfDial 2026
+Domestic Contest, in which LLM-driven agents automatically play the
+Werewolf game. Nineteen teams took part across three tracks
+(five-player, nine-player, and anytime-speak), and the results are
+presented through win rates, human subjective evaluation,
+LLM-as-a-Judge, and log analysis.</p>
+
+<p>As a member of the organizing team, I was mainly responsible for
+implementing the LLM-as-a-Judge that automates the human subjective
+evaluation: the judge receives the whole log of a game (without the
+result row), ranks the agents for each criterion, and the scores of
+five models are averaged.</p>
+
+<p><strong>Results</strong></p>
+
+<ul>
+  <li><strong>What the contest showed</strong> — LLMs converse fluently and can do
+basic reasoning, but challenges specific to multi-party settings
+remain: dialogue that ignores context, no response to direct
+mentions, mismatches between what agents say and what they do, and
+conformity to others.</li>
+  <li><strong>Designs that scored well</strong> — teams that separated action logic
+from speech generation, or that used script-based few-shot
+prompting, achieved higher evaluation scores.</li>
+  <li><strong>LLM-as-a-Judge</strong> — on scores averaged over the criteria,
+correlation with human evaluation was 0.83 in the five-player
+track, 0.95 in the nine-player track, and 0.86 in the
+anytime-speak track; some individual criteria in the five-player
+track correlate less well.</li>
+</ul>
+
+      </article>
+      <article class="card event-item">
+        <span class="event-kind">Related</span>
+        <h3>Workshop talk at the same conference</h3>
+        <p>At the co-located AIWolfDial 2026 workshop I presented our work on
+few-shot discussion examples; see the
+<a href="/publications/inlg2026-aiwolfdial/">INLG 2026 AIWolfDial 2026 page</a>.</p>
+
+      </article>
+    </div>
+  </section>
+</div>
+<div class="home" data-lang="ja">
+  <p class="event-back"><a href="/publications/">← 学会・発表の記録へ</a></p>
+  <header class="hero">
+    <div class="hero-main">
+      <span class="pub-venue">INLG 2026</span>
+      <h1 class="hero-name event-name">International Natural Language Generation Conference（INLG 2026）</h1>
+      <p class="hero-tagline">2026年10月 · オランダ・ユトレヒト</p>
+      <p class="hero-sub">人狼知能大会 2026春季 国内大会の結果を報告・評価した論文に、第二著者として携わりました。大会の主観評価をLLMで自動化する部分を担当しています。</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-body">
+      <article class="card event-item">
+        <span class="event-kind">論文（共著）</span>
+        <h3>Revealing Current Performance of LLMs in Multi-Agent and Long Logical Context by Automatically Playing the Werewolf Game</h3>
+        <p class="pub-authors">Yoshinobu Kano, Yuya Harada, Yuto Sahashi, Daisuke Katagami, Kei Harada, Michimasa Inaba, Takeshi Ito, Hirotaka Osawa, Takashi Otsuki, Fujio Toriumi</p>
+        <p class="pub-meta">INLG 2026（本会議）</p>
+        <p><strong>やったこと</strong></p>
+
+<p>LLMエージェントが人狼ゲームを自動でプレイする大会「AIWolfDial 2026 国内大会」の結果を報告し、評価した論文です。19チームが参加し、5人村・9人村・いつでも発話の3トラックで、勝率、人間による主観評価、LLM-as-a-Judge、ログ分析から結果をまとめています。</p>
+
+<p>私は運営メンバーとして、人間による主観評価をLLMで自動化する LLM-as-a-Judge の実装を主に担当しました。1対局のログ全体（勝敗の行を除く）を渡し、評価基準ごとにエージェントを順位づけさせ、5つのモデルの評価を平均します。</p>
+
+<p><strong>結果</strong></p>
+
+<ul>
+  <li><strong>大会から見えたこと</strong> — LLMは流暢に会話し、基本的な推論もできます。一方で、文脈に沿わない対話、名指しされても応答しない、発言と行動の食い違い、周りへの同調といった、多人数ならではの課題が残っていました。</li>
+  <li><strong>評価の高かった設計</strong> — 行動の決定と発話の生成を分ける二層の構成や、台本を使ったfew-shotプロンプトを採用したチームが高い評価を得ていました。</li>
+  <li><strong>LLM-as-a-Judge</strong> — 評価基準を平均したスコアでは、人間の評価との相関は5人村で 0.83、9人村で 0.95、いつでも発話で 0.86 でした。5人村では基準によって相関が下がるものもあります。</li>
+</ul>
+
+      </article>
+      <article class="card event-item">
+        <span class="event-kind">関連</span>
+        <h3>同じ会期のワークショップでの発表</h3>
+        <p>併設の AIWolfDial 2026 ワークショップでは、議論例のfew-shotについて発表しました。内容は<a href="/publications/inlg2026-aiwolfdial/">INLG 2026 AIWolfDial 2026 のページ</a>にまとめています。</p>
+
+      </article>
+    </div>
+  </section>
+</div>
+
+    <button class="to-top" aria-label="Scroll to top">⌃</button>
+  </main><a
+    href="/#home-screen"
+    class="home-indicator"
+    aria-label="Back to home screen"
+  ><span></span></a>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

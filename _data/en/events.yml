@@ -1,0 +1,399 @@
+# 学会・ワークショップごとの記録（英語）。もう一方の言語は _data/ja/events.yml
+#
+# /publications/ のカード一覧と、/publications/<slug>/ の各ページがここから作られる。
+# 学会を追加するとき:
+#   1. 両言語のこのファイルに events を 1 ブロック足す（新しいものを上に）
+#   2. publications/<slug>/index.html を既存のものからコピーして event: を書き換える
+#
+# events の各要素:
+#   slug    : URL に使う名前（publications/<slug>/）
+#   short   : カードや論文一覧に出す短い名前
+#   name    : 正式な名前
+#   date / place
+#   summary : カードに出す 1〜2 文
+#   site    : 学会・大会の公式ページ（label / url）
+#   photo   : 会場の写真（src / alt / caption）。assets/img/events/ に置く。ページ上部に出る
+#   items   : その学会でやったこと
+#     kind    : 種類のラベル（論文・発表 / 大会結果 / 運営 など）
+#     paper   : true で論文一覧にも載る
+#     title / authors / meta
+#     body    : Markdown。何をして、どんな結果だったか
+#     links   : label / url。assets/slides/ などサイト内の PDF にはダウンロードも付く
+#     slides  : サイト内のスライド PDF。ページ内で開けるビューアが付く
+#     mentions: メディア掲載など（label / url）
+# 査読中の論文・卒業研究など未公開の内容は、公開されるまでここに書かない。
+
+events:
+  - slug: "sigais2026"
+    short: "SIG-AIs 2026"
+    name: "JSAI Special Interest Group meeting (SIG-AIs 2026)"
+    date: "December 2026 (upcoming)"
+    place: "JSAI SIG meeting"
+    summary: >-
+      To be presented: a benchmark that gives a model persona, word-limit, and
+      content instructions together and measures what it prioritizes once it
+      cannot keep them all.
+    items:
+      - kind: "Paper & talk (upcoming)"
+        paper: true
+        title: "Benchmarking the Priorities of Persona, Utterance Length, and Content in Dialogue Agents for Cross-LLM Comparison and Optimization"
+        authors: "Yuya Harada, Yoshinobu Kano"
+        meta: "JSAI SIG meeting (SIG-AIs), December 2026 (upcoming; paper in Japanese)"
+        body: |-
+          **What we did**
+
+          Dialogue agents are told at once what personality to show, how many
+          words to use, and what content to convey. As the constraints tighten,
+          not all three can be kept, yet existing benchmarks measure only what
+          a model can follow, not what it favors when it cannot follow
+          everything.
+
+          We built a benchmark that gives the three instructions together and,
+          while tightening the word limit and adding content items, measures
+          two things across fifteen open-weight models:
+
+          - **Robustness under multiple constraints** — how far a model keeps
+            all three instructions
+          - **Preference** — once it cannot, what it keeps and what it drops
+
+          **Results**
+
+          - Every model follows each instruction on its own; differences appear
+            when the three are given together.
+          - The range over which all three are kept differs widely and follows
+            model size.
+          - What a model favors beyond that range follows the model family, not
+            its size: Gemma 4 keeps the word limit and the content and drops
+            the personality, Ministral 3 keeps the personality and breaks the
+            word limit, and Qwen3.5 drops the content. For most models the
+            personality is the first to go.
+          - This gives a three-step way to choose a model: filter by
+            robustness, choose by the instruction to keep, and decide by speed
+            and size.
+        links:
+          - label: "Code (GitHub)"
+            url: "https://github.com/iggy157/persona-length-content-bench"
+          - label: "Model selection page"
+            url: "https://iggy157.github.io/persona-length-content-bench/"
+          - label: "Data (Hugging Face)"
+            url: "https://huggingface.co/datasets/iggy157/persona-length-content-bench"
+
+  - slug: "inlg2026-aiwolfdial"
+    photo:
+      src: "/assets/img/events/inlg2026-aiwolfdial.jpg"
+      alt: "Presenting at the AIWolfDial 2026 workshop, with a slide on how utterance quality and suspicion are evaluated on the screen."
+      caption: "Presenting at the workshop in Utrecht"
+    short: "INLG 2026 AIWolfDial 2026"
+    name: "The 4th International AIWolfDial Workshop (held with INLG 2026)"
+    date: "October 2026"
+    place: "Utrecht, the Netherlands"
+    summary: >-
+      Presented a method that shows agents role-matched discussion examples
+      written by a single LLM. I also competed in the international contest
+      and helped organize it.
+    site:
+      label: "International Contest 2026 / AIWolfDial 2026 Workshop"
+      url: "https://aiwolfdial.github.io/aiwolf-nlp/page/inlg_2026/"
+    items:
+      - kind: "Paper & talk"
+        paper: true
+        title: "Improving Dialogues in LLM-Based AIWolf Agents With Few-Shot Discussion Examples"
+        authors: "Yuya Harada, Yoshinobu Kano"
+        meta: "The 4th International AIWolfDial Workshop, 2026 (held with INLG 2026)"
+        body: |-
+          **What we did**
+
+          When LLM agents talk to each other, each utterance is natural, yet
+          discussions stall, earlier remarks and questions are ignored, agents
+          agree too readily, and role-appropriate behavior is lacking. A single
+          LLM writing a whole dialogue, on the other hand, produces a natural
+          conversation.
+
+          So we had a single LLM write an entire five-player game (roles, daily
+          talk, votes, and divinations) and placed such games in each agent's
+          context at the start of play: not isolated utterances, but the flow
+          of a full discussion. Instead of showing everyone the same examples,
+          each agent sees examples in which its own role is the protagonist
+          (4 roles × 5 situations).
+
+          **Results**
+
+          - **Across competitions** — compared with the domestic contest, where
+            we used the same examples for all roles, the LLM-judged utterance
+            quality score rose from 0.384 to 0.584 and 0.555 in the
+            international contest with role-specific examples, and the agents
+            were chosen less often for exile and divination. The competitions
+            also differed in LLMs and opponents, so this alone cannot isolate
+            the effect of the examples.
+          - **Controlled experiment** — in self-play varying only the examples
+            (3 models × 5 conditions × 10 games), utterance quality was 0.262
+            with role-matched examples, 0.243 with examples for another role,
+            and 0.234 with none. Role-matched examples also made agents less
+            suspected by other players.
+          - **Limitation** — all five examples for the Possessed included a
+            false Seer claim, but agents made one in only 14.7% of cases. A
+            demonstrated strategy is not necessarily chosen when it is needed.
+        slides: "/assets/slides/inlg2026-aiwolfdial-few-shot-discussion-examples.pdf"
+        links:
+          - label: "Slides"
+            url: "/assets/slides/inlg2026-aiwolfdial-few-shot-discussion-examples.pdf"
+
+      - kind: "Contest result"
+        title: "Competed in the International Contest 2026"
+        body: |-
+          Entered with an agent built with the method above: 1st in win rate in
+          the five-player track of the first round.
+
+      - kind: "Organizing"
+        title: "Local organizer"
+        body: |-
+          Managed and operated the competition server, communicated with
+          participating teams, and analyzed results and logs. See
+          [Experience](/experience/) for the organizing work as a whole.
+
+  - slug: "inlg2026"
+    short: "INLG 2026"
+    name: "International Natural Language Generation Conference (INLG 2026)"
+    date: "October 2026"
+    place: "Utrecht, the Netherlands"
+    summary: >-
+      Second author of a paper reporting and evaluating the results of the
+      AIWolf 2026 Spring Domestic Contest, where I was in charge of automating
+      the contest's subjective evaluation with LLMs.
+    items:
+      - kind: "Paper (co-author)"
+        paper: true
+        title: "Revealing Current Performance of LLMs in Multi-Agent and Long Logical Context by Automatically Playing the Werewolf Game"
+        authors: >-
+          Yoshinobu Kano, Yuya Harada, Yuto Sahashi, Daisuke Katagami, Kei Harada, Michimasa Inaba,
+          Takeshi Ito, Hirotaka Osawa, Takashi Otsuki, Fujio Toriumi
+        meta: "INLG 2026 (main conference)"
+        body: |-
+          **What we did**
+
+          This paper reports and evaluates the results of the AIWolfDial 2026
+          Domestic Contest, in which LLM-driven agents automatically play the
+          Werewolf game. Nineteen teams took part across three tracks
+          (five-player, nine-player, and anytime-speak), and the results are
+          presented through win rates, human subjective evaluation,
+          LLM-as-a-Judge, and log analysis.
+
+          As a member of the organizing team, I was mainly responsible for
+          implementing the LLM-as-a-Judge that automates the human subjective
+          evaluation: the judge receives the whole log of a game (without the
+          result row), ranks the agents for each criterion, and the scores of
+          five models are averaged.
+
+          **Results**
+
+          - **What the contest showed** — LLMs converse fluently and can do
+            basic reasoning, but challenges specific to multi-party settings
+            remain: dialogue that ignores context, no response to direct
+            mentions, mismatches between what agents say and what they do, and
+            conformity to others.
+          - **Designs that scored well** — teams that separated action logic
+            from speech generation, or that used script-based few-shot
+            prompting, achieved higher evaluation scores.
+          - **LLM-as-a-Judge** — on scores averaged over the criteria,
+            correlation with human evaluation was 0.83 in the five-player
+            track, 0.95 in the nine-player track, and 0.86 in the
+            anytime-speak track; some individual criteria in the five-player
+            track correlate less well.
+
+      - kind: "Related"
+        title: "Workshop talk at the same conference"
+        body: |-
+          At the co-located AIWolfDial 2026 workshop I presented our work on
+          few-shot discussion examples; see the
+          [INLG 2026 AIWolfDial 2026 page](/publications/inlg2026-aiwolfdial/).
+
+  - slug: "jsai2026-aiwolfdial"
+    photo:
+      src: "/assets/img/events/jsai2026-aiwolfdial.jpg"
+      alt: "Presenting in the AIWolf session at JSAI 2026, with a slide on moving from prompt instructions to learning from ten scripts on the screen."
+      caption: "Presenting at the JSAI 2026 venue"
+    short: "AIWolfDial 2026 Spring"
+    name: "AIWolf Contest 2026 Spring Domestic Contest (results presented at JSAI 2026)"
+    date: "June 2026"
+    place: "JSAI 2026"
+    summary: >-
+      Competed with a Werewolf agent that reads ten game scripts written by an
+      LLM, and presented its design. I also helped organize the contest.
+    site:
+      label: "2026 Spring Domestic Contest, Natural Language Division"
+      url: "https://aiwolfdial.github.io/aiwolf-nlp/page/aiwolfdial_2026springjp/"
+    items:
+      - kind: "Talk"
+        title: "yharada: 10-shot aiwolf agent — a Werewolf agent that reads scripts written by an LLM"
+        authors: "Yuya Harada"
+        body: |-
+          **What I did**
+
+          Agents built by instructing behavior through the prompt tended to
+          repeat the previous utterance, follow instructions too rigidly to
+          speak flexibly, and never move on to a new topic. Instead of
+          instructing behavior, I showed the agent ten game scripts written by
+          a single LLM so that it could learn how a discussion proceeds, how
+          topics shift, and how varied utterances can be (few-shot discussion
+          examples).
+
+          Different models were used for writing the scripts and for speaking
+          in the game: a model strong in human-likeness and character wrote the
+          scripts, and a lower-cost model strong in situation analysis and rule
+          following read them and spoke. This choice was based on
+          [LLM tendency profiling](/publications/jsai2026/), presented at the
+          same conference.
+
+          **Results**
+
+          - Naturalness, character, and topic shifts of the utterances improved.
+          - 1st in subjective evaluation in both the nine-player and
+            speak-anytime tracks of the contest.
+          - The scripts were shared by all roles, however, and win rate did not
+            improve, which led to the
+            [next study](/publications/inlg2026-aiwolfdial/) on role-specific
+            discussion examples.
+        slides: "/assets/slides/jsai2026-aiwolfdial-agent.pdf"
+        links:
+          - label: "Slides (Japanese)"
+            url: "/assets/slides/jsai2026-aiwolfdial-agent.pdf"
+
+      - kind: "Organizing"
+        title: "Local organizer"
+        body: |-
+          Managed and operated the competition server, communicated with
+          participating teams, analyzed results and logs, and ran a live
+          demonstration of the Werewolf game at the venue.
+
+  - slug: "jsai2026"
+    short: "JSAI 2026"
+    name: "The 40th Annual Conference of the Japanese Society for Artificial Intelligence"
+    date: "June 2026"
+    place: "JSAI Annual Conference"
+    summary: >-
+      Presented an evaluation framework that measures LLM behavioral tendencies
+      along six axes to choose models for each stage of a dialogue.
+    items:
+      - kind: "Paper & talk"
+        paper: true
+        title: "Tendency Profiling: A 6-Axis Evaluation Framework for Multi-Agent Dialogue Systems"
+        authors: "Yuya Harada, Yoshinobu Kano"
+        meta: "The 40th Annual Conference of JSAI, 2026 (1J4-GS-10k-01)"
+        body: |-
+          **What we did**
+
+          To choose models by their tendencies and not only by capability, we
+          built a framework that measures LLM behavioral tendencies along six
+          axes: logical reasoning, strategic diversity, strategic quality,
+          persona plasticity, persona resistance, and expression diversity. The
+          axes map onto the input, thinking, and output stages of a dialogue
+          pipeline, so a suitable model can be chosen for each stage. We
+          profiled GPT-5.2, Claude Opus 4.5, and Gemini 3 Pro, tracking cost as
+          well.
+
+          **Results**
+
+          - **Strengths are spread across stages** — GPT-5.2 led on input
+            (logical reasoning), Gemini 3 Pro on all three thinking axes, and
+            Claude Opus 4.5 on output (persona resistance); no single model was
+            best at every stage.
+          - **Robustness to conflicting instructions differs** — under
+            instructions that contradict the persona, persona retention fell to
+            0.4–0.5 for two models, while only Claude Opus 4.5 kept 0.89.
+          - **Cost and performance** — using GPT at every stage gave a fit of
+            73.9%; GPT for input with Claude for thinking and output reached
+            80.0% at about twice the cost. An even more expensive combination
+            reached 81.5%, a small further gain.
+          - **Comparison with an existing approach** — against evaluating logs
+            of actual discussions, the top model matched on four of the six
+            axes.
+        slides: "/assets/slides/jsai2026-tendency-profiling.pdf"
+        links:
+          - label: "J-STAGE"
+            url: "https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1J4GS10k01/_article/-char/en"
+          - label: "PDF"
+            url: "https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1J4GS10k01/_pdf/-char/en"
+          - label: "DOI"
+            url: "https://doi.org/10.11517/pjsai.JSAI2026.0_1J4GS10k01"
+          - label: "Conference program"
+            url: "https://pub.confit.atlas.jp/ja/event/jsai2026/presentation/1J4-GS-10k-01"
+          - label: "Slides (Japanese)"
+            url: "/assets/slides/jsai2026-tendency-profiling.pdf"
+        mentions:
+          - label: "Featured in RAKSUL TechBlog: JSAI2026 Conference Report"
+            url: "https://techblog.raksul.com/entry/2026/07/15/14945776032046699803"
+
+  - slug: "inlg2025-aiwolfdial"
+    short: "INLG 2025 AIWolfDial 2025"
+    name: "The 3rd International AIWolfDial Workshop (held with INLG 2025)"
+    date: "October 2025"
+    place: "Hanoi, Vietnam"
+    summary: >-
+      Presented a Werewolf agent that integrates a hierarchical BDI model and
+      personality. I also competed in the international contest, helped
+      organize it, and co-authored the contest summary paper.
+    site:
+      label: "International Contest 2025 / AIWolfDial 2025 Workshop"
+      url: "https://aiwolfdial.github.io/aiwolf-nlp/page/inlg_2025/"
+    items:
+      - kind: "Paper & talk"
+        paper: true
+        title: "Intent-driven AIWolf Agents with Hierarchical BDI Model and Personality"
+        authors: "Yuya Harada, Yoshinobu Kano"
+        meta: "The 3rd International AIWolfDial Workshop, 2025 (ACL Anthology: 2025.aiwolfdial-1.3)"
+        body: |-
+          **What we did**
+
+          Aiming for Werewolf agents that speak with intent, we proposed a
+          design that integrates a two-layer BDI (Belief–Desire–Intention)
+          model with personality theories (MBTI and Enneagram). The Macro-BDI
+          layer holds the long-term strategy and the Micro-BDI layer makes
+          turn-level tactical decisions. Twenty-four parameters derived from
+          personality shape not only speaking style but also perception,
+          judgment, and action.
+
+          **Results**
+
+          - Subjective human-likeness improved by 14.1%.
+          - Win rate dropped slightly in exchange, quantifying a trade-off
+            between human-likeness and strategic optimality.
+        slides: "/assets/slides/inlg2025-aiwolfdial-bdi-personality.pdf"
+        links:
+          - label: "ACL Anthology"
+            url: "https://aclanthology.org/2025.aiwolfdial-1.3/"
+          - label: "PDF"
+            url: "https://aclanthology.org/2025.aiwolfdial-1.3.pdf"
+          - label: "Google Scholar"
+            url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=QfWXwTkAAAAJ&citation_for_view=QfWXwTkAAAAJ:u5HHmVD_uO8C"
+          - label: "Slides"
+            url: "/assets/slides/inlg2025-aiwolfdial-bdi-personality.pdf"
+
+      - kind: "Paper (co-author)"
+        paper: true
+        title: "AIWolfDial 2025: Summary of Natural Language Division of 7th International AIWolf Contest"
+        authors: >-
+          Yoshinobu Kano, Neo Watanabe, Yuya Harada, Yuto Sahashi, Claus Aranha, Daisuke Katagami,
+          Kei Harada, Michimasa Inaba, Takeshi Ito, Hirotaka Osawa, Takashi Otsuki, Fujio Toriumi
+        meta: "The 3rd International AIWolfDial Workshop, 2025 (ACL Anthology: 2025.aiwolfdial-1.1)"
+        body: |-
+          The official summary paper of the natural language division of the
+          7th International AIWolf Contest, which I co-authored as a member of
+          the organizing team.
+        links:
+          - label: "ACL Anthology"
+            url: "https://aclanthology.org/2025.aiwolfdial-1.1/"
+          - label: "PDF"
+            url: "https://aclanthology.org/2025.aiwolfdial-1.1.pdf"
+
+      - kind: "Contest result"
+        title: "Competed in the International Contest 2025"
+        body: |-
+          Entered with the BDI-and-personality agent above: 2nd in subjective
+          evaluation in the five-player track.
+
+      - kind: "Organizing"
+        title: "Local organizer"
+        body: |-
+          Managed and operated the competition server, communicated with
+          participating teams, prepared and ran the workshop, and analyzed
+          results and logs.

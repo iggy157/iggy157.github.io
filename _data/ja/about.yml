@@ -11,7 +11,7 @@ hero:
     - label: "名前"
       value: "原田 悠矢"
     - label: "所属"
-      value: "静岡大学 情報学部 狩野研究室"
+      value: "静岡大学 情報学部 [狩野研究室](https://kanolab.net/)"
 
 sections:
   - title: "プロフィール"
@@ -25,11 +25,13 @@ sections:
           - label: "出身"
             value: "日本 静岡県 浜松市"
           - label: "所属"
-            value: "静岡大学 情報学部 狩野研究室"
+            value: "静岡大学 情報学部 [狩野研究室](https://kanolab.net/)"
           - label: "研究分野"
             value: "マルチエージェント対話、LLMエージェント、自然言語処理（AIWolf）"
           - label: "メール"
             value: "[yharada@kanolab.net](mailto:yharada@kanolab.net)"
+          - label: "リンク"
+            value: "[ORCID](https://orcid.org/0009-0007-6746-2233) · [Google Scholar](https://scholar.google.com/citations?user=QfWXwTkAAAAJ&hl=ja) · [ACL Anthology](https://aclanthology.org/people/yuya-harada/unverified) · [GitHub](https://github.com/iggy157) · [Hugging Face](https://huggingface.co/iggy157)"
       - heading: "概要"
         body: >-
           静岡大学 狩野研究室に所属し、LLMエージェントによる多人数対話の研究に

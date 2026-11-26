@@ -1,20 +1,23 @@
 ---
 layout: base
-title: "論文一覧 | 原田悠矢 - 自然言語処理・人狼知能"
-description: "原田悠矢の論文・発表一覧。自然言語処理（NLP）、人狼知能（AIWolf）、対話システムに関する論文・予稿・発表スライドなどの業績を掲載しています。"
-status_label_en: "Papers"
-status_label_ja: "論文"
+title: "学会・発表の記録 | 原田悠矢 - 論文・発表資料"
+description: "原田悠矢の学会・ワークショップごとの記録。INLG・JSAI・AIWolfDial での発表について、何をしてどんな結果だったかをまとめ、対応する論文や発表スライドを閲覧・ダウンロードできます。"
+status_label_en: "Conferences"
+status_label_ja: "学会・発表"
 main_class: "screen screen-overview"
 html_lang: "ja"
 ---
 
 {%- comment -%}
-  論文リストは _data/en/publications.yml と _data/ja/publications.yml で管理。
-  追加・削除は YAML だけ編集すればよい（この HTML を触る必要はない）。
+  中身は _data/<lang>/events.yml、見出し類は _data/<lang>/publications.yml で管理。
+  上段: 学会・ワークショップごとのカード（各ページ publications/<slug>/ へ）
+  下段: 論文一覧（events の items のうち paper: true のもの）
 {%- endcomment -%}
 {%- assign langs = "en,ja" | split: "," -%}
 {%- for lang in langs -%}
-{%- assign d = site.data[lang].publications %}
+{%- assign d = site.data[lang].publications -%}
+{%- assign L = d.labels -%}
+{%- assign events = site.data[lang].events.events %}
 <div class="home" data-lang="{{ lang }}">
   <header class="hero">
     <div class="hero-main">
@@ -29,19 +32,49 @@ html_lang: "ja"
   </header>
 
   <section class="section">
-    <h2 class="section-title">{{ d.section_title | escape }}</h2>
+    <h2 class="section-title">{{ d.events_title | escape }}</h2>
+    <div class="section-body two-col">
+      {%- for ev in events %}
+      <a class="card event-card" href="/publications/{{ ev.slug }}/">
+        <span class="pub-venue">{{ ev.short | escape }}</span>
+        <h3>{{ ev.name | escape }}</h3>
+        <p class="pub-meta">{{ ev.date | escape }} · {{ ev.place | escape }}</p>
+        <p class="event-summary">{{ ev.summary | escape }}</p>
+        <span class="event-kinds">
+          {%- for item in ev.items %}
+          <span class="event-kind">{{ item.kind | escape }}</span>
+          {%- endfor %}
+        </span>
+        <span class="event-more">{{ L.more | escape }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">{{ d.papers_title | escape }}</h2>
     <div class="section-body">
       <article class="card">
         <ul class="pub-list">
-          {%- for pub in d.papers %}
+          {%- for ev in events %}
+          {%- for pub in ev.items %}
+          {%- if pub.paper %}
           <li class="pub-item">
-            <span class="pub-venue">{{ pub.venue | escape }}</span>
-            <a class="pub-title" href="{{ pub.url }}" target="_blank" rel="noreferrer">
-              {{- pub.title | escape -}}
-            </a>
+            <span class="pub-venue">{{ ev.short | escape }}</span>
+            <span class="pub-title">{{ pub.title | escape }}</span>
             <span class="pub-authors">{{ pub.authors | escape }}</span>
             <span class="pub-meta">{{ pub.meta | escape }}</span>
+            <span class="pub-links">
+              <span class="pub-links-label">Links</span>
+              {%- include pub-links.html links=pub.links %}
+              <a class="pub-link pub-link-page" href="/publications/{{ ev.slug }}/">{{ L.event_page | escape }}</a>
+            </span>
+            {%- for m in pub.mentions %}
+            <a class="pub-mention" href="{{ m.url }}" target="_blank" rel="noreferrer">{{ m.label | escape }} ↗</a>
+            {%- endfor %}
           </li>
+          {%- endif %}
+          {%- endfor %}
           {%- endfor %}
         </ul>
       </article>

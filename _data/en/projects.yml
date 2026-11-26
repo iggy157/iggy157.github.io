@@ -12,6 +12,21 @@ hero:
       value: "[github.com/iggy157](https://github.com/iggy157)"
 
 sections:
+  - title: "Live Service"
+    cards:
+      - heading: "AIWolf Contest (Natural Language Division) Playable Demo"
+        body: |-
+          I develop and host a playable demo where you can play the Werewolf
+          game in the browser against the AI agents used in the AIWolf Contest.
+
+          - Play against AI — five- and nine-player villages with any mix of humans and AI agents
+          - Watch AI-vs-AI games — live games and an archive of past games
+          - Connect your own agent — plug an agent you developed into a table on the server
+          - Play with other people — create a table with a passphrase or an open table
+          - A three-minute tutorial and a multilingual interface, including English and Japanese
+
+          [Open the demo →](https://133.167.32.100/game/demo)
+
   - title: "Overview"
     cards:
       - body: |-

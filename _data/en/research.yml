@@ -2,89 +2,168 @@
 
 hero:
   title: "Research"
-  tagline: "Multi-party dialogue among LLM agents: building, improving, and evaluating conversational agents."
+  tagline: "Multi-party dialogue among LLMs — improving dialogue agents, evaluating discussions, and selecting models."
   sub: >-
-    I use the Werewolf game (AIWolf) as a testbed where agents must reason,
-    persuade, deceive, and coordinate through natural language alone.
+    I study multi-party dialogue in which several LLM agents talk to each
+    other, using the Werewolf game (AIWolf) among other settings.
   meta:
     - label: "Affiliation"
       value: "Kano Laboratory, Shizuoka University"
     - label: "Focus"
       value: "Multi-agent dialogue, LLM agents, NLP"
 
+# 全体像の図のデータ（_includes/research-overview.html が描画する）。
+# tags: label に url を足すとリンク、status: true で「実験中」などの状態タグになる。
+# 査読中の論文・卒業研究など未公開の内容は、公開されるまでここに書かない。
+overview:
+  improve:
+    title: "Improving dialogue agents"
+    single: "Single LLM"
+    multi: "Multi-agent"
+    stages:
+      - op: "＞"
+        head: "Transfer the dialogue quality of a single LLM to multi-agent dialogue"
+        items:
+          - text: "1. Few-shot discussion examples"
+            tags:
+              - label: "AIWolfDial 2026 Spring"
+                url: "/publications/jsai2026-aiwolfdial/"
+              - label: "AIWolfDial 2026"
+                url: "/publications/inlg2026-aiwolfdial/"
+          - text: "2. Observing internal representations"
+            tags:
+              - label: "In progress"
+                status: true
+      - op: "≒"
+        head: "Multi-agent discussion reaches the level of a discussion written by a single LLM"
+      - op: "＜"
+        head: "Go beyond a single LLM with added functions and division of roles"
+        items:
+          - text: "1. Adding modules"
+            tags:
+              - label: "AIWolfDial 2025"
+                url: "/publications/inlg2025-aiwolfdial/"
+          - text: "2. Running agents on different programs and models"
+  trigger:
+    kicker: "Starting point"
+    lines:
+      - "Models should already know what natural dialogue looks like."
+      - "A single LLM can write a natural discussion. Multiple agents cannot."
+    head: "→ Is that knowledge not being used well?"
+  eval:
+    kicker: "Evaluating generated discussions"
+    name: "LLM-as-a-Judge"
+    text: "A judge for the AIWolf Contest"
+    tags:
+      - label: "AIWolfDial 2025 summary"
+        url: "/publications/inlg2025-aiwolfdial/"
+      - label: "INLG 2026"
+        url: "/publications/inlg2026/"
+  model:
+    kicker: "Selecting models for agents"
+    items:
+      - text: "A 6-axis tendency benchmark"
+        tags:
+          - label: "JSAI 2026"
+            url: "/publications/jsai2026/"
+      - text: "What a model prioritizes when instructions conflict"
+        tags:
+          - label: "SIG-AIs 2026"
+            url: "/publications/sigais2026/"
+  bench:
+    title: "Model benchmark using AIWolf"
+    sub: "used for running the contest and developing agents"
+    tags:
+      - label: "In progress"
+        status: true
+    cells:
+      - "Benchmark of judge models"
+      - "Benchmark of AIWolf agent models"
+  foot: "Experience from organizing and competing in the contest also feeds back into improving the agents. The tags open the page for each venue."
+
 sections:
-  - title: "LLM Agents in Multi-Party Dialogue"
+  - title: "Overview"
     cards:
-      - body: >-
-          Large language models are fluent in one-on-one conversation, yet
-          multi-party discussion among LLM agents still shows process-level
-          problems: agents ignore what others said, conform to a
-          dominant opinion, repeat themselves, and fail to keep strategies and
-          personas consistent over a long dialogue. My research tackles these
-          problems from three directions — designing agents, improving the
-          discussion process, and evaluating models and dialogue quality.
-
-  - title: "Approaches"
-    cards:
-      - heading: "Building: personality-driven agents with a hierarchical BDI model"
+      - heading: "Three lines of work, all feeding into better dialogue agents"
+        figure: "research-overview"
         body: |-
-          A design methodology for Werewolf agents that integrates a two-layer
-          BDI (Belief–Desire–Intention) architecture with personality theories
-          (MBTI and Enneagram). A Macro-BDI layer maintains long-term strategy
-          while a Micro-BDI layer makes turn-by-turn tactical decisions, and 24
-          personality-derived parameters influence not just surface wording but
-          recognition, judgment, and action. Experiments showed a clear
-          trade-off between human-likeness and strategic optimality: a 14.1%
-          improvement in subjective human-likeness at the cost of a small drop
-          in win rate. Published at the 3rd International AIWolfDial Workshop
-          (INLG 2025).
+          At the center is **improving dialogue agents**, supported by
+          **evaluating generated discussions** and **selecting models for
+          agents**. The tags in the figure open the page for the venue where each
+          item was presented, with what was done, the results, and the papers
+          and slides (the full list is under
+          [Conferences & Talks](/publications/)).
 
-      - heading: "Improving: structuring the discussion process with LLM-generated exemplars"
-        body: |-
-          Ongoing work on improving the quality of multi-agent discussion
-          itself. A single LLM generates good discussion exemplars, which are
-          given to each agent as few-shot examples; keeping the exemplars'
-          utterance order and metadata (who spoke, at which stage, with which
-          non-utterance events) acts as a scaffold that helps agents respond to
-          each other, keep introducing new points late in the discussion, and
-          avoid repetition — the effect grows as discussions get longer or
-          models get smaller. An agent built this way won the subjective
-          evaluation in both the nine-player village and speak-anytime tracks
-          at the domestic AIWolf competition held with JSAI 2026.
-
-      - heading: "Evaluating: 6-axis tendency profiling for model selection"
-        body: |-
-          An evaluation framework that measures behavioral tendencies of LLMs
-          on six axes — logical reasoning, strategic diversity, strategic
-          quality, persona plasticity, persona robustness, and expressive
-          diversity — mapped to the input, thinking, and output stages of a
-          dialogue pipeline. Profiling GPT-5.2, Claude Opus 4.5, and Gemini 3
-          Pro revealed distributed profiles where different model combinations
-          are optimal at different stages, and a cost–performance Pareto
-          analysis derives the best assignment under budget constraints.
-          Presented at JSAI 2026.
-
-  - title: "AIWolf Contest as a Testbed"
+  - title: "Starting Point"
     cards:
       - body: |-
-          The natural language division of the AIWolf contest has agents play a
-          full game of Werewolf using only conversation, and evaluates them by
-          win rates, human subjective evaluation, LLM-as-a-judge, and log
-          analysis. I take part on both sides. As a participant I have entered
-          three competitions so far:
+          Ask a single LLM to write out a whole discussion, and it writes a
+          natural one (single-LLM generation). But when several LLM agents
+          actually talk to each other (multi-agent generation), each utterance
+          may be natural while the discussion as a whole does not hold
+          together: agents ignore being addressed, repeat the same content, or
+          simply go along with the others.
 
-          - **AIWolfDial 2025 Winter** (international, INLG 2025) — entered the
-            personality-driven agent, which placed 2nd in subjective evaluation
-            in the five-player track
-          - **AIWolfDial 2026 Spring** (domestic, JSAI 2026) — 1st in
-            subjective evaluation in both the nine-player village and
-            speak-anytime tracks
-          - **AIWolfDial 2026 Winter** (international, INLG 2026) — 1st in win
-            rate in the five-player track of the first round, with later rounds
-            still to come
+          Still, some things can only be done by LLMs talking to each other:
+          participants with different standpoints raise points one model alone
+          would not, agents with different specialties can divide roles, and
+          settings where each participant knows different things (meetings,
+          negotiation, deduction games) become possible.
 
-          On the organizing side, I serve as a local organizer and co-authored
-          the official contest summary. Contest logs keep exposing what current
-          LLMs still cannot do in multi-party settings, such as staying
-          context-aware as the number of players grows, which feeds directly
-          back into my research questions.
+          Models should already know what natural dialogue looks like, so
+          perhaps that knowledge is simply not being used well in the
+          multi-agent setting. That question is where my research starts. The
+          target is multi-agent dialogue in general, and the Werewolf game is
+          one of the settings I use.
+
+  - title: "Three Perspectives"
+    cards:
+      - heading: "Improving dialogue agents"
+        body: |-
+          The first goal is to transfer the dialogue quality of single-LLM
+          generation to multi-agent generation until the two are on par. Beyond
+          that, the goal is for multi-agent dialogue to go beyond a single LLM
+          through added functions and division of roles.
+
+          - **Few-shot discussion examples** — showing agents discussions
+            written by a single LLM so that they learn how a discussion
+            proceeds (AIWolfDial 2026 Spring, AIWolfDial 2026)
+          - **Observing internal representations** — examining what differs
+            inside the model between single-LLM and multi-agent generation
+            (in progress)
+          - **Adding modules** — an agent design that integrates a hierarchical
+            BDI (Belief–Desire–Intention) model and personality so that agents
+            speak with intent (AIWolfDial 2025)
+          - **Running agents on different programs and models** — combining
+            what suits each agent and each module
+
+      - heading: "Evaluating generated discussions"
+        body: |-
+          Checking whether agents have improved needs a way to measure the
+          quality of a discussion. The AIWolf Contest uses human subjective
+          evaluation, and I work on automating it with **LLM-as-a-Judge**. The
+          aim is a judge that serves as the contest's official evaluation and
+          can also be used for contest analysis and my own experiments
+          (AIWolfDial 2025 summary paper, INLG 2026).
+
+      - heading: "Selecting models for agents"
+        body: |-
+          Measurements for choosing a model by the tendencies that suit the
+          intended agent, not only by how capable it is.
+
+          - **A 6-axis tendency benchmark** — measuring behavioral tendencies
+            along six axes (logical reasoning, strategic diversity, strategic
+            quality, persona plasticity, persona resistance, and expression
+            diversity) to choose models for each stage of the dialogue
+            pipeline (JSAI 2026)
+          - **Priorities when instructions conflict** — examining what a model
+            prioritizes when it cannot follow every instruction (SIG-AIs 2026)
+
+      - heading: "Model benchmark using AIWolf"
+        body: |-
+          This spans both evaluation and model selection and is currently in
+          progress: comparing models both
+          as judges and as agents in AIWolf, and using the results for running
+          the contest and developing agents. Experience from organizing and
+          competing in the contest also feeds back into the agents (see
+          [Experience](/experience/) for my contest activities).

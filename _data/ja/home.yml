@@ -17,9 +17,9 @@ apps:
 
   - href: "/publications/"
     img: "/assets/img/papers.png"
-    alt: "Papers icon"
-    title: "Papers"
-    sub: "Publications"
+    alt: "Conferences icon"
+    title: "Conferences"
+    sub: "学会・発表の記録"
 
   - href: "/experience/"
     img: "/assets/img/experience.png"
@@ -71,8 +71,8 @@ dock:
     title: "AIWolf"
     external: true
 
-  - href: "https://iggy157.github.io/recipe_memo/index.html"
-    img: "/assets/img/recipe.png"
-    alt: "Recipe icon"
-    title: "Recipes"
+  - href: "https://133.167.32.100/game/demo"
+    img: "/assets/img/demo.png"
+    alt: "AIWolf demo icon"
+    title: "Demo"
     external: true

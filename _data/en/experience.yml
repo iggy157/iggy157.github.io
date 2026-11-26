@@ -2,24 +2,31 @@
 
 hero:
   title: "Experience"
-  tagline: "Contest organizing, conference presentations, and teaching."
+  tagline: "Contest organizing and participation, conference presentations, and teaching."
   sub: >-
-    Organizing the international AI Wolf Contest, presenting at conferences
+    Organizing and competing in the AIWolf Contest, presenting at conferences
     and workshops, and teaching NLP and programming as a teaching assistant.
   meta:
     - label: "Roles"
       value: "Local Organizer, AI Wolf Contest / Teaching Assistant"
 
 sections:
-  - title: "AI Wolf Contest"
+  - title: "Organizing the AIWolf Contest"
     cards:
-      - heading: "Local Organizer"
+      - heading: "Contests"
         body: |-
-          I serve as a local organizer for the international AI Wolf Contest
-          (natural language division), including AIWolfDial 2025 held with INLG
-          2025, and co-authored the official contest summary paper. My
-          responsibilities include:
+          As a local organizer of the AIWolf Contest (natural language
+          division), I have helped run the following three contests.
 
+          - [**International Contest 2025 / AIWolfDial 2025 Workshop**](https://aiwolfdial.github.io/aiwolf-nlp/page/inlg_2025/) —
+            held with INLG 2025 (October 2025, Hanoi, Vietnam)
+          - [**2026 Spring Domestic Contest**](https://aiwolfdial.github.io/aiwolf-nlp/page/aiwolfdial_2026springjp/) —
+            results presented at JSAI 2026 (June 2026)
+          - [**International Contest 2026 / AIWolfDial 2026 Workshop**](https://aiwolfdial.github.io/aiwolf-nlp/page/inlg_2026/) —
+            held with INLG 2026 (October 2026, Utrecht, the Netherlands)
+
+      - heading: "What I do"
+        body: |-
           - Managing and operating the competition server
           - Communicating with participants
           - Preparing and running the workshop
@@ -28,17 +35,37 @@ sections:
           - Running live demonstrations of the Werewolf game at the AIWolfDial
             workshops held with NLP2026 (the Annual Meeting of the Association
             for Natural Language Processing) and JSAI 2026
+          - Co-authoring the official contest summary paper (AIWolfDial 2025)
+
+  - title: "Contest Results"
+    cards:
+      - body: |-
+          I also enter the contests as a participant with my own agents.
+
+          - **International Contest 2025** (INLG 2025) — 2nd in subjective
+            evaluation in the five-player track
+          - **2026 Spring Domestic Contest** (JSAI 2026) — 1st in subjective
+            evaluation in both the nine-player and speak-anytime tracks
+          - **International Contest 2026** (INLG 2026) — 1st in win rate in
+            the five-player track of the first round
 
   - title: "Talks & Presentations"
     cards:
       - body: |-
+          - **4th International AIWolfDial Workshop (INLG 2026)** — presented
+            our paper on improving dialogues in LLM-based AIWolf agents with
+            few-shot discussion examples
+            ([details and materials →](/publications/inlg2026-aiwolfdial/))
+          - **JSAI 2026** — presented our work on LLM tendency profiling, a
+            6-axis evaluation framework for multi-agent dialogue systems
+            ([details and materials →](/publications/jsai2026/))
+          - **AIWolfDial workshop at JSAI 2026** — presented the design of my
+            competition agent
+            ([details and materials →](/publications/jsai2026-aiwolfdial/))
           - **3rd International AIWolfDial Workshop (INLG 2025)** — presented
             our paper on intent-driven AIWolf agents with a hierarchical BDI
             model and personality
-          - **JSAI 2026** — presented our work on LLM tendency profiling, a
-            6-axis evaluation framework for multi-agent dialogue systems
-          - **AIWolfDial workshop at JSAI 2026** — presented the design of my
-            competition agent
+            ([details and materials →](/publications/inlg2025-aiwolfdial/))
 
   - title: "Teaching"
     cards:

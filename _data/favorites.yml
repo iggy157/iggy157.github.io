@@ -225,8 +225,10 @@
       emoji: 🎤
 
     - name: 料理
-      sub: Cooking
+      sub: Cooking — recipe memo
+      url: https://iggy157.github.io/recipe_memo/index.html
       emoji: 🍳
+      keywords: レシピ recipe recipes
 
     - name: チェス
       sub: Chess

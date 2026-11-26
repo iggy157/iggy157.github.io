@@ -1,0 +1,13 @@
+{%- comment -%}
+  論文・資料へのリンクのチップ列。
+  使い方:  {% include pub-links.html links=item.links download=L.download %}
+  サイト内の PDF（/ で始まり .pdf で終わる）には、download を渡すとダウンロード用のチップも付く。
+{%- endcomment -%}
+{%- for link in include.links %}
+{%- assign first = link.url | slice: 0 -%}
+{%- assign ext = link.url | slice: -4, 4 -%}
+<a class="pub-link" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label | escape }}</a>
+{%- if include.download and first == "/" and ext == ".pdf" %}
+<a class="pub-link pub-link-dl" href="{{ link.url }}" download>↓ {{ include.download | escape }}</a>
+{%- endif %}
+{%- endfor %}
