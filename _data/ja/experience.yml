@@ -4,8 +4,7 @@ hero:
   title: "活動・経験"
   tagline: "コンテスト運営・出場・学会発表・TA。"
   sub: >-
-    人狼知能コンテストの運営と出場、学会・ワークショップでの発表、
-    TAとしてのNLP・プログラミング教育を行っています。
+    人狼知能コンテストの運営と出場、学会・ワークショップでの発表、TAとしてのNLP・プログラミング教育を行っています。
   meta:
     - label: "役割"
       value: "Local Organizer, AI Wolf Contest / ティーチング・アシスタント"
@@ -19,8 +18,7 @@ sections:
 
           - [**国際大会2025 / AIWolfDial 2025 ワークショップ**](https://aiwolfdial.github.io/aiwolf-nlp/page/inlg_2025/) —
             INLG 2025 併設（2025年10月、ベトナム・ハノイ）
-          - [**2026春季 国内大会**](https://aiwolfdial.github.io/aiwolf-nlp/page/aiwolfdial_2026springjp/) —
-            人工知能学会全国大会（JSAI 2026）で結果発表（2026年6月）
+          - [**2026春季 国内大会**](https://aiwolfdial.github.io/aiwolf-nlp/page/aiwolfdial_2026springjp/) —人工知能学会全国大会（JSAI 2026）で結果発表（2026年6月）
           - [**国際大会2026 / AIWolfDial 2026 ワークショップ**](https://aiwolfdial.github.io/aiwolf-nlp/page/inlg_2026/) —
             INLG 2026 併設（2026年10月、オランダ・ユトレヒト）
 
@@ -31,8 +29,7 @@ sections:
           - ワークショップの準備・当日の運営
           - 対戦結果やログの分析（勝率・人間による主観評価・LLM-as-a-judge）
           - 評価や運営に関連するツール・コードの開発
-          - NLP2026（言語処理学会年次大会）・JSAI2026（人工知能学会全国大会）併設の
-            AIWolfDialワークショップでの人狼ゲームデモの実演
+          - NLP2026（言語処理学会年次大会）・JSAI2026（人工知能学会全国大会）併設のAIWolfDialワークショップでの人狼ゲームデモの実演
           - 公式サマリ論文の共著（AIWolfDial 2025）
 
   - title: "人狼知能コンテストの参加結果"
@@ -41,19 +38,16 @@ sections:
           参加者としても、自作のエージェントで出場しています。
 
           - **国際大会2025**（INLG 2025）— 5人村トラックの主観評価で2位
-          - **2026春季 国内大会**（JSAI 2026）— 主観評価で
-            9人村・いつでも発話の両トラック1位
+          - **2026春季 国内大会**（JSAI 2026）— 主観評価で9人村・いつでも発話の両トラック1位
           - **国際大会2026**（INLG 2026）— 1次大会の5人村で勝率1位
 
   - title: "発表"
     cards:
       - body: |-
-          - **第4回 International AIWolfDial Workshop（INLG 2026）** —
-            議論例のfew-shot提示によるLLM人狼エージェントの対話改善に関する論文発表（[内容と資料 →](/publications/inlg2026-aiwolfdial/)）
+          - **第4回 International AIWolfDial Workshop（INLG 2026）** —議論例のfew-shot提示によるLLM人狼エージェントの対話改善に関する論文発表（[内容と資料 →](/publications/inlg2026-aiwolfdial/)）
           - **JSAI 2026（人工知能学会全国大会）** — LLM傾向性プロファイリング（マルチエージェント対話のための6軸評価フレームワーク）の発表（[内容と資料 →](/publications/jsai2026/)）
           - **JSAI 2026 併設 AIWolfDial ワークショップ** — 自作コンテストエージェントの設計に関する発表（[内容と資料 →](/publications/jsai2026-aiwolfdial/)）
-          - **第3回 International AIWolfDial Workshop（INLG 2025）** —
-            階層型BDIモデルと個性を統合した人狼エージェントに関する論文発表（[内容と資料 →](/publications/inlg2025-aiwolfdial/)）
+          - **第3回 International AIWolfDial Workshop（INLG 2025）** —階層型BDIモデルと個性を統合した人狼エージェントに関する論文発表（[内容と資料 →](/publications/inlg2025-aiwolfdial/)）
 
   - title: "教育"
     cards:

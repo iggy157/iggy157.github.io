@@ -46,6 +46,51 @@ a:hover {
   text-decoration: underline;
 }
 
+/* ===== 改行の位置 =====
+   日本語は放っておくと単語や文節の途中で折り返される。
+   見出しや短い文は文節の切れ目で折り返し、行の長さもそろえる。
+   本文は最後の行に 1〜2 文字だけ残るのを避ける。
+   （対応していないブラウザでは従来どおりの折り返しになる） */
+h1,
+h2,
+h3,
+.hero-tagline,
+.hero-intro,
+.hero-sub,
+.hero-meta-item .value,
+.lock-owner,
+.event-summary,
+.pub-title,
+.pub-meta,
+.info-list dd,
+.ro-title,
+.ro-head,
+.ro-text,
+.ro-band-title,
+.ro-band-cell,
+.ro-foot,
+.event-photo figcaption,
+.fav-card__name,
+.fav-header__sub {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+p,
+li {
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+/* 2 行を超える説明文は、行をそろえるより幅いっぱいに使う */
+.hero-intro,
+.hero-sub,
+.event-summary,
+.ro-text,
+.ro-foot {
+  text-wrap: pretty;
+}
+
 /* ===== Language visibility ===== */
 body.lang-en [data-lang="ja"],
 body.lang-ja [data-lang="en"] {

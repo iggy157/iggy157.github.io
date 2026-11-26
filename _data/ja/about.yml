@@ -33,5 +33,4 @@ sections:
             value: "[ORCID](https://orcid.org/0009-0007-6746-2233) · [Google Scholar](https://scholar.google.com/citations?user=QfWXwTkAAAAJ&hl=ja) · [ACL Anthology](https://aclanthology.org/people/yuya-harada/unverified) · [GitHub](https://github.com/iggy157) · [Hugging Face](https://huggingface.co/iggy157)"
       - heading: "概要"
         body: >-
-          静岡大学 狩野研究室に所属し、LLMエージェントによる多人数対話の研究に取り組んでいます。人狼ゲーム（AIWolf）をテストベッドとして、個性や意図のモデルを統合したエージェントの設計、多エージェント議論の質の改善、
-          LLMの行動傾向をプロファイルする評価フレームワークの構築を行っています。国際人狼知能コンテストの運営にも携わっています。
+          静岡大学 狩野研究室に所属し、LLMエージェントによる多人数対話の研究に取り組んでいます。人狼ゲーム（AIWolf）をテストベッドとして、個性や意図のモデルを統合したエージェントの設計、多エージェント議論の質の改善、LLMの行動傾向をプロファイルする評価フレームワークの構築を行っています。国際人狼知能コンテストの運営にも携わっています。
