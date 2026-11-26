@@ -8,7 +8,7 @@ hero:
     and workshops, and teaching NLP and programming as a teaching assistant.
   meta:
     - label: "Roles"
-      value: "Local Organizer, AI Wolf Contest / Teaching Assistant"
+      value: "Local Organizer, AIWolf Contest / Teaching Assistant"
 
 sections:
   - title: "Organizing the AIWolf Contest"
@@ -30,10 +30,10 @@ sections:
           - Managing and operating the competition server
           - Communicating with participants
           - Preparing and running the workshop
-          - Analyzing competition results and logs (win rates, human subjective evaluation, and LLM-as-a-judge)
+          - Analyzing competition results and logs (win rates, human subjective evaluation, and LLM-as-a-Judge)
           - Developing tools and code related to the contest
           - Running live demonstrations of the Werewolf game at the AIWolfDial
-            workshops held with NLP2026 (the Annual Meeting of the Association
+            workshops held with NLP 2026 (the Annual Meeting of the Association
             for Natural Language Processing) and JSAI 2026
           - Co-authoring the official contest summary paper (AIWolfDial 2025)
 
@@ -45,7 +45,7 @@ sections:
           - **International Contest 2025** (INLG 2025) — 2nd in subjective
             evaluation in the five-player track
           - **2026 Spring Domestic Contest** (JSAI 2026) — 1st in subjective
-            evaluation in both the nine-player and speak-anytime tracks
+            evaluation in both the nine-player and anytime-speak tracks
           - **International Contest 2026** (INLG 2026) — 1st in win rate in
             the five-player track of the first round
 

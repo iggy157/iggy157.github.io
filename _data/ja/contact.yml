@@ -1,7 +1,7 @@
 # /contact/ の日本語コンテンツ。英語は _data/en/contact.yml
 
 hero:
-  title: "連絡先"
+  title: "Contact"
   tagline: "AIWolf・NLP・共同研究などのお問い合わせはお気軽にどうぞ"
   sub: "現時点では，メールでのご連絡がもっとも確実です．"
 

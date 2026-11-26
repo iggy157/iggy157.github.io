@@ -32,9 +32,9 @@ sections:
       - body: |-
           My public repositories mainly cover:
 
-          - AIWolf contest agents — personality / BDI models and few-shot
+          - AIWolf Contest agents — personality / BDI models and few-shot
             exemplar prompting
-          - Evaluation tools — LLM-as-a-judge and LLM tendency profiling
+          - Evaluation tools — LLM-as-a-Judge and LLM tendency profiling
           - Contest infrastructure — game servers, real-time systems, and
             demo applications
 

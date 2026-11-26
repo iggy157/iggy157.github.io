@@ -2,11 +2,11 @@
 
 hero:
   title: "Yuya Harada"
-  tagline: "Multi-party dialogue with LLM agents / Kano Lab, Shizuoka University"
+  tagline: "Multi-party dialogue with LLM agents / Kano Laboratory, Shizuoka University"
   intro: >-
     This is the portfolio site of Yuya Harada, a student researcher at Kano Laboratory,
     Shizuoka University, working on multi-party dialogue among LLM agents, with the
-    Werewolf game (AIWolf) as a testbed, as well as organizing the AI Wolf Contest.
+    Werewolf game (AIWolf) as a testbed, as well as organizing the AIWolf Contest.
   sub: >-
     Building agents with personality and intention models, improving the
     multi-agent discussion process, and profiling LLM behavior for evaluation.
@@ -32,7 +32,7 @@ sections:
 
       - heading: "Projects & Work"
         body: |-
-          Organizing the AI Wolf Contest, managing servers, and developing tools related
+          Organizing the AIWolf Contest, managing servers, and developing tools related
           to evaluation and analysis, as well as open-source projects on GitHub.
 
           [Go to Projects page →](/projects/)

@@ -2,7 +2,7 @@
 # 中身（学会ごとの記録と論文）は _data/en/events.yml で管理する。
 
 hero:
-  title: "Conferences & Talks"
+  title: "Conferences"
   tagline: "What I did at each conference and workshop, and how it turned out"
   sub: "Each page lets you view and download the corresponding papers and slides."
 
@@ -11,7 +11,7 @@ papers_title: "Papers"
 labels:
   more: "Read more →"
   event_page: "Event page →"
-  back: "← Conferences & Talks"
+  back: "← Conferences"
   site: "Official page"
   materials: "Materials"
   download: "Download"

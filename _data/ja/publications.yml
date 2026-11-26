@@ -2,7 +2,7 @@
 # 中身（学会ごとの記録と論文）は _data/ja/events.yml で管理する。
 
 hero:
-  title: "学会・発表の記録"
+  title: "Conferences"
   tagline: "学会・ワークショップごとの取り組みと結果"
   sub: "各ページから，対応する論文や発表資料を閲覧・ダウンロードできます．"
 
@@ -11,7 +11,7 @@ papers_title: "論文一覧"
 labels:
   more: "詳しく見る →"
   event_page: "この学会のページ →"
-  back: "← 学会・発表の記録へ"
+  back: "← Conferences"
   site: "公式ページ"
   materials: "資料"
   download: "ダウンロード"

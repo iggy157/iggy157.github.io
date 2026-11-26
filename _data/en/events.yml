@@ -248,7 +248,7 @@ events:
 
           - Naturalness, character, and topic shifts of the utterances improved.
           - 1st in subjective evaluation in both the nine-player and
-            speak-anytime tracks of the contest.
+            anytime-speak tracks of the contest.
           - The scripts were shared by all roles, however, and win rate did not
             improve, which led to the
             [next study](/publications/inlg2026-aiwolfdial/) on role-specific
