@@ -47,47 +47,26 @@ a:hover {
 }
 
 /* ===== 改行の位置 =====
-   日本語は放っておくと単語や文節の途中で折り返される。
-   見出しや短い文は文節の切れ目で折り返し、行の長さもそろえる。
-   本文は最後の行に 1〜2 文字だけ残るのを避ける。
-   （対応していないブラウザでは従来どおりの折り返しになる） */
+   文章は行の端まで使い切ってから折り返す（行の長さをそろえるための早めの改行はしない）。
+   見出しのような短い文だけ、単語の途中で切れないよう文節の切れ目で折り返す。
+   本文は、最後の行に 1〜2 文字だけ残るのを避ける。 */
 h1,
 h2,
 h3,
 .hero-tagline,
-.hero-intro,
-.hero-sub,
-.hero-meta-item .value,
-.lock-owner,
-.event-summary,
 .pub-title,
-.pub-meta,
-.info-list dd,
 .ro-title,
 .ro-head,
-.ro-text,
 .ro-band-title,
 .ro-band-cell,
-.ro-foot,
-.event-photo figcaption,
-.fav-card__name,
-.fav-header__sub {
+.fav-card__name {
   word-break: auto-phrase;
-  text-wrap: balance;
 }
 
 p,
-li {
+li,
+dd {
   line-break: strict;
-  text-wrap: pretty;
-}
-
-/* 2 行を超える説明文は、行をそろえるより幅いっぱいに使う */
-.hero-intro,
-.hero-sub,
-.event-summary,
-.ro-text,
-.ro-foot {
   text-wrap: pretty;
 }
 
@@ -200,6 +179,19 @@ body.lang-ja [data-lang="en"] {
   height: 100%;
   border-radius: 2px;
   background: var(--text);
+}
+
+/* 実際の端末の状態を反映できたとき（main.js） */
+.battery.is-charging .battery-level {
+  background: #34c759;
+}
+
+.battery.is-low .battery-level {
+  background: #ff3b30;
+}
+
+body.is-offline .status-icon.net {
+  opacity: 0.25;
 }
 
 .battery-tip {
@@ -421,8 +413,14 @@ body.lang-ja [data-lang="en"] {
   border-bottom: 1px solid var(--line);
 }
 
-.hero-main > * {
-  max-width: 44em;
+/* 右側に載せるもの（所属や写真）がないページでは、見出しを横幅いっぱいに使う */
+.hero-main:only-child {
+  grid-column: 1 / -1;
+}
+
+.hero-intro,
+.hero-sub {
+  max-width: 48em;
 }
 
 .hero-name {
@@ -555,11 +553,28 @@ body.lang-ja [data-lang="en"] {
 }
 
 /* ===== 研究ページの全体像の図（_includes/research-overview.html） ===== */
+/* 図は PC でもスマホでも同じ横長の形で見せる。
+   画面が狭いときは縮めずに、横にスワイプして見る。 */
+.ro-scroll {
+  margin: 6px 0 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.ro-hint {
+  display: none;
+  margin: -12px 0 16px;
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: center;
+}
+
 .ro {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 6px 0 20px;
+  min-width: 860px;
   font-size: 13px;
   line-height: 1.55;
 }
@@ -1126,38 +1141,14 @@ body.lang-ja [data-lang="en"] {
     grid-template-columns: 80px minmax(0, 1fr);
   }
 
-  /* 全体像の図は縦に積む */
-  .ro-stages {
-    flex-direction: column;
+  /* 全体像の図はカードの端まで広げて、横スクロールできることを示す */
+  .ro-scroll {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 0 20px 6px;
   }
 
-  .ro-arrow-next {
-    transform: rotate(90deg);
-    margin: 2px 0;
-  }
-
-  .ro-bottom {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    gap: 10px;
-  }
-
-  .ro-cell-trigger {
-    grid-row: auto;
-  }
-
-  .ro-band {
-    grid-column: auto;
-  }
-
-  .ro-cell-eval .ro-box,
-  .ro-cell-model .ro-box {
-    border-bottom: 1px solid var(--line);
-    border-radius: 14px;
-  }
-
-  .ro-band-cells {
-    flex-direction: column;
-    gap: 6px;
+  .ro-hint {
+    display: block;
   }
 }

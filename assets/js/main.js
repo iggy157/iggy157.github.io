@@ -236,3 +236,39 @@ document.querySelectorAll('.card a[href^="http"]').forEach((a) => {
     }, { passive: false });
   });
 })();
+
+// ===== ステータスバーに端末の実際の状態を反映する =====
+// 取得できるブラウザでだけ動く。取得できない場合は飾りの表示のまま。
+// 値はこのページの表示に使うだけで、どこにも送らない。
+
+// バッテリー残量と充電中かどうか（Chrome / Edge / Android の Chrome）
+(function initBattery() {
+  const icon = document.querySelector('.status-icon.battery');
+  const level = document.querySelector('.battery-level');
+  if (!icon || !level || typeof navigator.getBattery !== 'function') return;
+
+  navigator.getBattery().then((battery) => {
+    const update = () => {
+      const percent = Math.round(battery.level * 100);
+      level.style.width = `${Math.max(8, percent)}%`;
+      icon.classList.toggle('is-charging', battery.charging);
+      icon.classList.toggle('is-low', !battery.charging && percent <= 20);
+      icon.title = `${percent}%`;
+    };
+    update();
+    battery.addEventListener('levelchange', update);
+    battery.addEventListener('chargingchange', update);
+  }).catch(() => {
+    // 取得を拒否された場合は飾りのまま
+  });
+})();
+
+// オフラインのときは電波・Wi-Fi のアイコンを薄くする（全ブラウザ）
+(function initOnlineState() {
+  const update = () => {
+    document.body.classList.toggle('is-offline', navigator.onLine === false);
+  };
+  update();
+  window.addEventListener('online', update);
+  window.addEventListener('offline', update);
+})();

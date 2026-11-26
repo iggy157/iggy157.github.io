@@ -80,6 +80,7 @@ overview:
       - "Benchmark of judge models"
       - "Benchmark of AIWolf agent models"
   foot: "Experience from organizing and competing in the contest also feeds back into improving the agents. The tags open the page for each venue."
+  swipe_hint: "← Swipe sideways to see the whole figure →"
 
 sections:
   - title: "Overview"

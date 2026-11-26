@@ -10,7 +10,7 @@
     status : true で「実験中」などの状態タグ（リンクなし・点線）
 {%- endcomment -%}
 {%- assign o = include.data -%}
-{%- capture tags_tpl -%}{%- endcapture -%}
+<div class="ro-scroll" tabindex="0" role="group" aria-label="{{ o.improve.title | escape }}">
 <div class="ro">
   <div class="ro-top">
     <p class="ro-title">{{ o.improve.title | escape }}</p>
@@ -90,3 +90,7 @@
 
   <p class="ro-foot">{{ o.foot | escape }}</p>
 </div>
+</div>
+{%- if o.swipe_hint %}
+<p class="ro-hint">{{ o.swipe_hint | escape }}</p>
+{%- endif %}
