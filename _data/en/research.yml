@@ -2,7 +2,7 @@
 
 hero:
   title: "Research"
-  tagline: "Multi-party dialogue among LLMs — improving dialogue agents, evaluating discussions, and selecting models."
+  tagline: "Multi-party dialogue among LLMs — improving dialogue agents, evaluating discussions, and selecting models"
   sub: >-
     I study multi-party dialogue in which several LLM agents talk to each
     other, using the Werewolf game (AIWolf) among other settings.

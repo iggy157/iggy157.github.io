@@ -2,8 +2,8 @@
 
 hero:
   title: "連絡先"
-  tagline: "AIWolf や NLP、共同研究などに関するお問い合わせはお気軽にどうぞ。"
-  sub: "現時点では、メールでのご連絡がもっとも確実です。"
+  tagline: "AIWolf・NLP・共同研究などのお問い合わせはお気軽にどうぞ"
+  sub: "現時点では，メールでのご連絡がもっとも確実です．"
 
 sections:
   - title: "メール"
@@ -12,7 +12,7 @@ sections:
       - body: |-
           [yharada@kanolab.net](mailto:yharada@kanolab.net)
 
-          件名と簡単な用件を書いていただけるとスムーズに対応できます。
+          件名と簡単な用件を書いていただけるとスムーズに対応できます．
           {: .muted}
 
       - heading: "Links"

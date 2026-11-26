@@ -3,7 +3,7 @@
 
 hero:
   title: "Projects"
-  tagline: "Open-source work and experimental agents for AIWolf."
+  tagline: "Open-source work and experimental agents for AIWolf"
   sub: >-
     Most of my code is available on GitHub, including AIWolf-related projects
     and utilities for analysis and evaluation.

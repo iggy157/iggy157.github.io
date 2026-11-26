@@ -7,9 +7,9 @@
   
 
   <title>AIWolfDial 2026 Spring | 原田悠矢 - 学会・発表の記録</title>
-  <meta name="description" content="人狼知能大会 2026春季 国内大会（JSAI 2026）の記録。LLMに対局の台本を読ませる人狼エージェントの設計と結果、発表スライドをまとめています。" /><link rel="canonical" href="http://localhost:4000/publications/jsai2026-aiwolfdial/" /><meta property="og:type" content="article" />
+  <meta name="description" content="人狼知能大会 2026春季 国内大会（JSAI 2026）の記録．LLMに対局の台本を読ませる人狼エージェントの設計と結果，発表スライドをまとめています．" /><link rel="canonical" href="http://localhost:4000/publications/jsai2026-aiwolfdial/" /><meta property="og:type" content="article" />
   <meta property="og:title" content="AIWolfDial 2026 Spring | 原田悠矢 - 学会・発表の記録" />
-  <meta property="og:description" content="人狼知能大会 2026春季 国内大会（JSAI 2026）の記録。LLMに対局の台本を読ませる人狼エージェントの設計と結果、発表スライドをまとめています。" />
+  <meta property="og:description" content="人狼知能大会 2026春季 国内大会（JSAI 2026）の記録．LLMに対局の台本を読ませる人狼エージェントの設計と結果，発表スライドをまとめています．" />
   <meta property="og:url" content="http://localhost:4000/publications/jsai2026-aiwolfdial/" />
   <meta property="og:site_name" content="原田悠矢 ポートフォリオ" />
 
@@ -139,11 +139,11 @@ demonstration of the Werewolf game at the venue.</p>
       <span class="pub-venue">AIWolfDial 2026 Spring</span>
       <h1 class="hero-name event-name">人狼知能大会 2026春季 国内大会（JSAI 2026 にて結果発表）</h1>
       <p class="hero-tagline">2026年6月 · 人工知能学会全国大会（JSAI 2026）</p>
-      <p class="hero-sub">LLMに対局の台本を10本読ませる人狼エージェントで出場し、その設計を発表しました。運営にも携わりました。</p>
+      <p class="hero-sub">LLMに対局の台本を10本読ませる人狼エージェントで出場し，その設計を発表しました．運営にも携わりました．</p>
       <p class="hero-sub">公式ページ: <a href="https://aiwolfdial.github.io/aiwolf-nlp/page/aiwolfdial_2026springjp/" target="_blank" rel="noreferrer">2026春季 国内大会 自然言語処理部門 ↗</a></p>
     </div>
     <figure class="event-photo">
-      <a href="/assets/img/events/jsai2026-aiwolfdial.jpg" target="_blank" rel="noreferrer"><img src="/assets/img/events/jsai2026-aiwolfdial.jpg" alt="JSAI 2026 の人狼知能のセッションで発表している様子。スクリーンには「プロンプト強制の限界 → 台本10-shotによる学習へ」のスライドが映っている。" /></a>
+      <a href="/assets/img/events/jsai2026-aiwolfdial.jpg" target="_blank" rel="noreferrer"><img src="/assets/img/events/jsai2026-aiwolfdial.jpg" alt="JSAI 2026 の人狼知能のセッションで発表している様子．スクリーンには「プロンプト強制の限界 → 台本10-shotによる学習へ」のスライドが映っている．" /></a>
       <figcaption>JSAI 2026 会場での発表</figcaption>
     </figure>
   </header>
@@ -156,16 +156,16 @@ demonstration of the Werewolf game at the venue.</p>
         <p class="pub-authors">原田悠矢</p>
         <p><strong>やったこと</strong></p>
 
-<p>プロンプトで「こう振る舞え」と指示して作ったエージェントは、直前の発言を繰り返す、指示に従いすぎて柔軟に話せない、話題が移らない、という問題がありました。そこで、振る舞いを指示する代わりに、1つのLLMが書いた対局の台本を10本見せ、議論の運び方・話題の移り方・発言の多様さを学ばせました（議論例のfew-shot）。</p>
+<p>プロンプトで「こう振る舞え」と指示して作ったエージェントは，直前の発言を繰り返す，指示に従いすぎて柔軟に話せない，話題が移らない，という問題がありました．そこで，振る舞いを指示する代わりに，1つのLLMが書いた対局の台本を10本見せ，議論の運び方・話題の移り方・発言の多様さを学ばせました（議論例のfew-shot）．</p>
 
-<p>台本の生成と実際の発話では、モデルを使い分けています。人間らしさやキャラクター性の高いモデルに台本を書かせ、状況分析やルール遵守に強くコストの低いモデルに読ませて発話させました。この使い分けは、同じ大会で発表した<a href="/publications/jsai2026/">LLM傾向性プロファイリング</a>にもとづいています。</p>
+<p>台本の生成と実際の発話では，モデルを使い分けています．人間らしさやキャラクター性の高いモデルに台本を書かせ，状況分析やルール遵守に強くコストの低いモデルに読ませて発話させました．この使い分けは，同じ大会で発表した<a href="/publications/jsai2026/">LLM傾向性プロファイリング</a>にもとづいています．</p>
 
 <p><strong>結果</strong></p>
 
 <ul>
-  <li>発話の自然さ・キャラクター性・話題の移り方が改善しました。</li>
-  <li>大会の主観評価では、9人村・いつでも発話の両トラックで1位をいただきました。</li>
-  <li>一方で、台本は全役職共通で、勝率の改善には至りませんでした。これが、役職別の議論例を使う<a href="/publications/inlg2026-aiwolfdial/">次の研究</a>につながっています。</li>
+  <li>発話の自然さ・キャラクター性・話題の移り方が改善しました．</li>
+  <li>大会の主観評価では，9人村・いつでも発話の両トラックで1位をいただきました．</li>
+  <li>一方で，台本は全役職共通で，勝率の改善には至りませんでした．これが，役職別の議論例を使う<a href="/publications/inlg2026-aiwolfdial/">次の研究</a>につながっています．</li>
 </ul>
 
         <div class="pub-links">
@@ -181,7 +181,7 @@ demonstration of the Werewolf game at the venue.</p>
       <article class="card event-item">
         <span class="event-kind">運営</span>
         <h3>ローカルオーガナイザー</h3>
-        <p>大会サーバの管理・運用、参加チームとの連絡、対戦結果やログの分析、会場での人狼ゲームのデモ実演などを担当しました。</p>
+        <p>大会サーバの管理・運用，参加チームとの連絡，対戦結果やログの分析，会場での人狼ゲームのデモ実演などを担当しました．</p>
 
       </article>
     </div>
