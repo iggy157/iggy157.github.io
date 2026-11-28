@@ -47,35 +47,9 @@ a:hover {
 }
 
 /* ===== 改行の位置 =====
-   文章は行の端まで使い切ってから折り返す（行の長さをそろえるための早めの改行はしない）。
-   見出しのような短い文だけ、単語の途中で切れないよう文節の切れ目で折り返す。
-   本文は、最後の行に 1〜2 文字だけ残るのを避ける。 */
-h1,
-h2,
-h3,
-.hero-tagline,
-.pub-title,
-.ro-title,
-.ro-head,
-.ro-band-title,
-.ro-band-cell,
-.fav-card__name {
-  word-break: auto-phrase;
-}
-
-p,
-li,
-dd {
-  line-break: strict;
-  text-wrap: pretty;
-}
-
-/* 日本語の本文は両端揃えにして、行の右端をそろえる（最後の行は左寄せのまま）。
-   英語は単語間が不自然に空くので左揃えのままにする。 */
-:where([data-lang="ja"]) :is(p, li),
-:where(p, li):where([data-lang="ja"]) {
-  text-align: justify;
-}
+   ブラウザ標準の折り返しに任せる（左揃えで、行の端まで使い切ってから折り返す）。
+   text-wrap: pretty / balance、line-break: strict、word-break: auto-phrase は
+   行の途中で早めに折り返して右側に空きを作るので使わない。 */
 
 /* ===== Language visibility ===== */
 body.lang-en [data-lang="ja"],
