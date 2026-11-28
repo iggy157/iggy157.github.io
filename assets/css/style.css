@@ -70,6 +70,13 @@ dd {
   text-wrap: pretty;
 }
 
+/* 日本語の本文は両端揃えにして、行の右端をそろえる（最後の行は左寄せのまま）。
+   英語は単語間が不自然に空くので左揃えのままにする。 */
+:where([data-lang="ja"]) :is(p, li),
+:where(p, li):where([data-lang="ja"]) {
+  text-align: justify;
+}
+
 /* ===== Language visibility ===== */
 body.lang-en [data-lang="ja"],
 body.lang-ja [data-lang="en"] {
