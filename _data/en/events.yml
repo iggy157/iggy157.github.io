@@ -167,7 +167,10 @@ events:
         authors: >-
           Yoshinobu Kano, Yuya Harada, Yuto Sahashi, Daisuke Katagami, Kei Harada, Michimasa Inaba,
           Takeshi Ito, Hirotaka Osawa, Takashi Otsuki, Fujio Toriumi
-        meta: "INLG 2026 (main conference)"
+        meta: "The 19th International Natural Language Generation Conference (INLG 2026), Long Papers"
+        links:
+          - label: "PDF (ACL Anthology)"
+            url: "https://aclanthology.org/2026.inlg-long.54.pdf"
         body: |-
           **What we did**
 
