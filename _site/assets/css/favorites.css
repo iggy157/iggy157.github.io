@@ -389,10 +389,6 @@
   max-width: 100%;
 }
 
-.fav-card--img .fav-card__sub {
-  padding-right: 64px;
-}
-
 .fav-card--img .fav-card__bar {
   display: none;
 }

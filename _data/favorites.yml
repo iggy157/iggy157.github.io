@@ -13,14 +13,9 @@
 #  ── items（カード）────────────────────────
 #  name     : 必須。カードの見出し
 #  sub      : 2行目の小さい文字（アーティスト名・英訳など）
-#  url      : 書くとリンクカードになる。省略すると絵文字カード
+#  url      : 書くとリンクカードになる。省略するとリンクなしのカード
 #  image    : カード上部に出す画像のパス（/assets/img/hobby/ 以下）。
 #             省略すると画像なしのカード
-#  emoji    : カード右上のアイコン。url と併用すると
-#             リンクカードのまま絵文字を出せる
-#  badge    : リンクの種類。省略時は URL から自動判定
-#             /playlist/ → playlist, open.spotify.com → spotify,
-#             tabelog.com → tabelog, それ以外 → official
 #  keywords : 検索用の追加語。name / sub / カテゴリの tags は
 #             自動で検索対象に入るので、別名だけ書けばよい
 #             （例: ネコ に「猫」、僕のヒーローアカデミア に「ヒロアカ」）
@@ -260,32 +255,26 @@
       sub: Basketball
       url: "https://www.nba.com/"
       image: /assets/img/hobby/love/nba.jpg
-      emoji: 🏀
 
     - name: ダウンタウン
       sub: Downtown
       url: "https://downtownplus.com/"
       image: /assets/img/hobby/love/downtown.jpg
-      emoji: 🎤
 
     - name: 料理
       sub: Cooking — recipe memo
       url: "https://iggy157.github.io/recipe_memo/index.html"
       image: /assets/img/hobby/love/cooking.jpg
-      emoji: 🍳
       keywords: レシピ recipe recipes
 
     - name: 牛肉
       sub: Beef
       image: /assets/img/hobby/love/beef.jpg
-      emoji: 🥩
 
     - name: 洋服
       sub: Fashion
       url: "https://my-items.iggy157.workers.dev/"
       image: /assets/img/hobby/love/fashion.jpg
-      emoji: 👔
-      badge: my items
       keywords: clothes closet
 
 
