@@ -61,7 +61,7 @@ main_class: "screen favorites-page"
            data-fav-row data-search="{{ search }}"
            id="fav-{{ cat.id }}-{{ forloop.index }}" style="--accent:var(--fav-{{ cat.id }})">
           {%- if item.image %}
-          <img class="fav-card__img" src="{{ item.image | relative_url }}" alt="" loading="lazy" decoding="async">
+          <img class="fav-card__img" src="{{ item.image | relative_url }}" alt="" width="640" height="400" loading="lazy" decoding="async">
           {%- endif %}
           <div class="fav-card__body">
             <div class="fav-card__name fav-name">{{ item.name | escape }}</div>
@@ -74,7 +74,7 @@ main_class: "screen favorites-page"
         <div class="fav-card{% if item.image %} fav-card--img{% endif %}" data-fav-row data-search="{{ search }}"
              id="fav-{{ cat.id }}-{{ forloop.index }}" style="--accent:var(--fav-{{ cat.id }})">
           {%- if item.image %}
-          <img class="fav-card__img" src="{{ item.image | relative_url }}" alt="" loading="lazy" decoding="async">
+          <img class="fav-card__img" src="{{ item.image | relative_url }}" alt="" width="640" height="400" loading="lazy" decoding="async">
           {%- endif %}
           <div class="fav-card__body">
             <div class="fav-card__name fav-name">{{ item.name | escape }}</div>
