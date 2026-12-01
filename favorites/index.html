@@ -63,9 +63,12 @@ main_class: "screen favorites-page"
         {%- else %}{% assign badge = "official" %}{% endif %}
 
         <a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer"
-           class="fav-card fav-card--link{% if item.emoji %} fav-card--emoji-link{% endif %}"
+           class="fav-card fav-card--link{% if item.emoji %} fav-card--emoji-link{% endif %}{% if item.image %} fav-card--img{% endif %}"
            data-fav-row data-search="{{ search }}"
            id="fav-{{ cat.id }}-{{ forloop.index }}" style="--accent:var(--fav-{{ cat.id }})">
+          {%- if item.image %}
+          <img class="fav-card__img" src="{{ item.image | relative_url }}" alt="" loading="lazy" decoding="async">
+          {%- endif %}
           {%- if item.emoji %}
           <span class="fav-card__emoji">{{ item.emoji }}</span>
           {%- endif %}
@@ -78,8 +81,11 @@ main_class: "screen favorites-page"
         </a>
       {%- else %}
 
-        <div class="fav-card" data-fav-row data-search="{{ search }}"
+        <div class="fav-card{% if item.image %} fav-card--img{% endif %}" data-fav-row data-search="{{ search }}"
              id="fav-{{ cat.id }}-{{ forloop.index }}" style="--accent:var(--fav-{{ cat.id }})">
+          {%- if item.image %}
+          <img class="fav-card__img" src="{{ item.image | relative_url }}" alt="" loading="lazy" decoding="async">
+          {%- endif %}
           <span class="fav-card__emoji">{{ item.emoji }}</span>
           <div class="fav-card__body">
             <div class="fav-card__name fav-name">{{ item.name | escape }}</div>

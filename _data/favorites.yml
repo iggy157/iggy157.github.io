@@ -14,6 +14,8 @@
 #  name     : 必須。カードの見出し
 #  sub      : 2行目の小さい文字（アーティスト名・英訳など）
 #  url      : 書くとリンクカードになる。省略すると絵文字カード
+#  image    : カード上部に出す画像のパス（/assets/img/hobby/ 以下）。
+#             省略すると画像なしのカード
 #  emoji    : カード右上のアイコン。url と併用すると
 #             リンクカードのまま絵文字を出せる
 #  badge    : リンクの種類。省略時は URL から自動判定
@@ -32,64 +34,67 @@
 
 
 # ──────────────────────────────────────────────────────────────
-#  Music   (13 items)
+#  Music   (11 items)
 # ──────────────────────────────────────────────────────────────
 - id: music
   label: Music
   icon: "♫"
   tags: music 音楽
   items:
-    - name: Florence Road
-      sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/0zzKEeF2bAVKrWeKc9CyJV?si=EHXKRiHRSCqnjVjTTt2qkA
-
     - name: Hannah Grae
       sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/06vyPLBCJLDF8EGgQJEEhV?si=kOEMYmwGTAaZMUcx9M8k3A
+      url: "https://open.spotify.com/intl-ja/artist/06vyPLBCJLDF8EGgQJEEhV?si=kOEMYmwGTAaZMUcx9M8k3A"
+      image: /assets/img/hobby/music/hannah-grae.jpg
+
+    - name: Florence Road
+      sub: mixlist
+      url: "https://open.spotify.com/intl-ja/artist/0zzKEeF2bAVKrWeKc9CyJV?si=EHXKRiHRSCqnjVjTTt2qkA"
+      image: /assets/img/hobby/music/florence-road.jpg
 
     - name: Hannya
       sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/6hFoHM39PZxkJ0eKfaeeqh?si=kFgUNkGIRa22XqaB7ZB2LQ
-
-    - name: NORIKIYO
-      sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/4mNrY8D5uTNbiCBtnh3YmL?si=16UFmbX2RVWawpr8WJJdig
+      url: "https://open.spotify.com/intl-ja/artist/6hFoHM39PZxkJ0eKfaeeqh?si=kFgUNkGIRa22XqaB7ZB2LQ"
+      image: /assets/img/hobby/music/hannya.jpg
 
     - name: Grace Vanderwaal
       sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/3YdT8QvV4QvY4DfVJhxdcZ?si=LjLMJ6IkQPSC3EcCWjyMpA
-
-    - name: Red Eye
-      sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/4yu1crXDHBTb27yiM5otx5?si=-XlvlFXWT7e66FybKAO7bA
-
-    - name: Gracie Abrams
-      sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/4tuJ0bMpJh08umKkEXKUI5?si=XyF1mJppRhSGLQWf-ix0vw
-
-    - name: BANKS
-      sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/2xe8IXgCTpwHE3eA9hTs4n?si=qL42EtwgQDaBObskso5RsA
-
-    - name: SEEDA
-      sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/3L1EmlKEdboomQtlRj4XtY?si=GKDbl5lyR2mHYebbfdC9Kg
-
-    - name: Maisie Peters
-      sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/2RVvqRBon9NgaGXKfywDSs?si=zr3QHGSzQlyUAwA_LjcFqw
+      url: "https://open.spotify.com/intl-ja/artist/3YdT8QvV4QvY4DfVJhxdcZ?si=LjLMJ6IkQPSC3EcCWjyMpA"
+      image: /assets/img/hobby/music/grace-vanderwaal.jpg
 
     - name: Reichi
       sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/5BQWK2wChHTnJKqmgR9D3D?si=Per5SzuSReOaahj3NiycIQ
+      url: "https://open.spotify.com/intl-ja/artist/5BQWK2wChHTnJKqmgR9D3D?si=Per5SzuSReOaahj3NiycIQ"
+      image: /assets/img/hobby/music/reichi.jpg
+
+    - name: Maisie Peters
+      sub: mixlist
+      url: "https://open.spotify.com/intl-ja/artist/2RVvqRBon9NgaGXKfywDSs?si=zr3QHGSzQlyUAwA_LjcFqw"
+      image: /assets/img/hobby/music/maisie-peters.jpg
+
+    - name: NORIKIYO
+      sub: mixlist
+      url: "https://open.spotify.com/intl-ja/artist/4mNrY8D5uTNbiCBtnh3YmL?si=16UFmbX2RVWawpr8WJJdig"
+      image: /assets/img/hobby/music/norikiyo.jpg
+
+    - name: Red Eye
+      sub: mixlist
+      url: "https://open.spotify.com/intl-ja/artist/4yu1crXDHBTb27yiM5otx5?si=-XlvlFXWT7e66FybKAO7bA"
+      image: /assets/img/hobby/music/red-eye.jpg
+
+    - name: Gracie Abrams
+      sub: mixlist
+      url: "https://open.spotify.com/intl-ja/artist/4tuJ0bMpJh08umKkEXKUI5?si=XyF1mJppRhSGLQWf-ix0vw"
+      image: /assets/img/hobby/music/gracie-abrams.jpg
 
     - name: Olivia Rodrigo
       sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/1McMsnEElThX1knmY4oliG?si=zdCcACcRSW2fw30YTkH6pg
+      url: "https://open.spotify.com/intl-ja/artist/1McMsnEElThX1knmY4oliG?si=zdCcACcRSW2fw30YTkH6pg"
+      image: /assets/img/hobby/music/olivia-rodrigo.jpg
 
-    - name: THE MUSMUS
+    - name: SEEDA
       sub: mixlist
-      url: https://open.spotify.com/intl-ja/artist/4JUOXjwIHe5onpDudEuWXU?si=jBrkhUelTWG46MQHwUmi3g
+      url: "https://open.spotify.com/intl-ja/artist/3L1EmlKEdboomQtlRj4XtY?si=GKDbl5lyR2mHYebbfdC9Kg"
+      image: /assets/img/hobby/music/seeda.jpg
 
 
 # ──────────────────────────────────────────────────────────────
@@ -102,114 +107,149 @@
   items:
     - name: Lazy Sunday Morning
       sub: Maison Margiela Replica
-      url: https://www.maisonmargiela-fragrances.com/
+      url: "https://www.maisonmargiela-fragrances.com/"
+      image: /assets/img/hobby/fragrance/lazy-sunday-morning.jpg
 
     - name: Sakura Cherry Blossom
       sub: Jo Malone London
-      url: https://www.jomalone.jp/
+      url: "https://www.jomalone.jp/"
+      image: /assets/img/hobby/fragrance/jo-malone.jpg
 
-    - name: Wood Sage & Sea Salt
+    - name: "Wood Sage & Sea Salt"
       sub: Jo Malone London
-      url: https://www.jomalone.jp/
+      url: "https://www.jomalone.jp/"
+      image: /assets/img/hobby/fragrance/jo-malone.jpg
 
     - name: Warm Cotton
       sub: Clean Reserve
-      url: https://www.cleanbeauty.com/
+      url: "https://www.cleanbeauty.com/"
+      image: /assets/img/hobby/fragrance/warm-cotton.jpg
 
 
 # ──────────────────────────────────────────────────────────────
-#  Anime   (17 items)
+#  Anime   (21 items)
 # ──────────────────────────────────────────────────────────────
 - id: anime
   label: Anime
   icon: "▶"
   tags: anime アニメ
   items:
+    - name: タコピーの原罪
+      sub: Takopi's Original Sin
+      url: "https://www.tbs.co.jp/anime/takopi_project/"
+      image: /assets/img/hobby/anime/takopi.jpg
 
     - name: 銀魂
       sub: Gintama
-      url: https://www.anime-gintama.com/
+      url: "https://www.anime-gintama.com/"
+      image: /assets/img/hobby/anime/gintama.jpg
 
     - name: 進撃の巨人
       sub: Attack on Titan
-      url: https://shingeki.tv/
-
-    - name: タコピーの原罪
-      sub: Takopi's Original Sin
-      url: https://www.tbs.co.jp/anime/takopi_project/
+      url: "https://shingeki.tv/"
+      image: /assets/img/hobby/anime/shingeki.jpg
 
     - name: トムとジェリー
       sub: Tom and Jerry
-      url: https://warnerbros.co.jp/franchise/tomandjerry/
+      url: "https://www.youtube.com/@WBKids"
+      image: /assets/img/hobby/anime/tom-and-jerry.jpg
+
+    - name: BLEACH
+      sub: Bleach
+      url: "https://bleach-anime.com/"
+      image: /assets/img/hobby/anime/bleach.jpg
+      keywords: ブリーチ 千年血戦篇
 
     - name: 僕のヒーローアカデミア
       sub: My Hero Academia
-      url: https://heroaca.com/
+      url: "https://heroaca.com/"
+      image: /assets/img/hobby/anime/heroaca.jpg
       keywords: ヒロアカ
 
     - name: ジョジョの奇妙な冒険
       sub: JoJo's Bizarre Adventure
-      url: https://jojo-animation.com/
+      url: "https://jojo-animation.com/"
+      image: /assets/img/hobby/anime/jojo.jpg
+
+    - name: 無職転生
+      sub: Mushoku Tensei
+      url: "https://mushokutensei.jp/"
+      image: /assets/img/hobby/anime/mushoku-tensei.jpg
+      keywords: 異世界行ったら本気だす
 
     - name: Dr.STONE
       sub: Dr. Stone
-      url: https://dr-stone.jp/
+      url: "https://dr-stone.jp/"
+      image: /assets/img/hobby/anime/dr-stone.jpg
       keywords: ドクターストーン
 
     - name: メダリスト
       sub: Medalist
-      url: https://medalist-pr.com/
+      url: "https://medalist-pr.com/"
+      image: /assets/img/hobby/anime/medalist.jpg
 
     - name: 呪術廻戦
       sub: Jujutsu Kaisen
-      url: https://jujutsukaisen.jp/
+      url: "https://jujutsukaisen.jp/"
+      image: /assets/img/hobby/anime/jujutsu.jpg
 
     - name: 葬送のフリーレン
       sub: Frieren
-      url: https://frieren-anime.jp/
+      url: "https://frieren-anime.jp/"
+      image: /assets/img/hobby/anime/frieren.jpg
 
     - name: クレヨンしんちゃん
       sub: Crayon Shin-chan
-      url: https://www.shinchan-app.jp/
+      url: "https://www.shinchan-app.jp/"
+      image: /assets/img/hobby/anime/shinchan.jpg
 
-    - name: Re:ゼロから始める異世界生活
-      sub: Re:Zero - Starting Life in Another World
-      url: https://re-zero-anime.jp/tv/
+    - name: "Re:ゼロから始める異世界生活"
+      sub: "Re:Zero - Starting Life in Another World"
+      url: "https://re-zero-anime.jp/tv/"
+      image: /assets/img/hobby/anime/rezero.jpg
 
-    - name: ハイキュー!!
-      sub: Haikyu!!
-      url: https://haikyu.jp/
+    - name: "ハイキュー!!"
+      sub: "Haikyu!!"
+      url: "https://haikyu.jp/"
+      image: /assets/img/hobby/anime/haikyu.jpg
 
     - name: ワンパンマン
       sub: One Punch Man
-      url: https://onepunchman-anime.net/
+      url: "https://onepunchman-anime.net/"
+      image: /assets/img/hobby/anime/onepunchman.jpg
 
-    - name: SPY×FAMILY
+    - name: "SPY×FAMILY"
       sub: Spy Family
-      url: https://spy-family.net/
+      url: "https://spy-family.net/"
+      image: /assets/img/hobby/anime/spy-family.jpg
       keywords: スパイファミリー
 
     - name: チェンソーマン
       sub: Chainsaw Man
-      url: https://chainsawman.dog/
+      url: "https://chainsawman.dog/"
+      image: /assets/img/hobby/anime/chainsawman.jpg
 
     - name: チ。
       sub: Chi.
-      url: https://chi-anime.com/
+      url: "https://anime-chi.jp/"
+      image: /assets/img/hobby/anime/chi.jpg
       keywords: 地動説
 
     - name: シャングリラ・フロンティア
       sub: Shangri-La Frontier
-      url: https://anime.shangrilafrontier.com/
+      url: "https://anime.shangrilafrontier.com/"
+      image: /assets/img/hobby/anime/shangrila-frontier.jpg
       keywords: シャングリラフロンティア
 
     - name: SLAM DUNK
       sub: Slam Dunk
-      url: https://slamdunk-movie.jp/
+      url: "https://slamdunk-movie.jp/"
+      image: /assets/img/hobby/anime/slamdunk.jpg
       keywords: スラムダンク
 
+
 # ──────────────────────────────────────────────────────────────
-#  Love   (6 items)
+#  Love   (5 items)
 # ──────────────────────────────────────────────────────────────
 - id: Love
   label: Love
@@ -218,94 +258,117 @@
   items:
     - name: NBA
       sub: Basketball
+      url: "https://www.nba.com/"
+      image: /assets/img/hobby/love/nba.jpg
       emoji: 🏀
 
     - name: ダウンタウン
       sub: Downtown
+      url: "https://downtownplus.com/"
+      image: /assets/img/hobby/love/downtown.jpg
       emoji: 🎤
 
     - name: 料理
       sub: Cooking — recipe memo
-      url: https://iggy157.github.io/recipe_memo/index.html
+      url: "https://iggy157.github.io/recipe_memo/index.html"
+      image: /assets/img/hobby/love/cooking.jpg
       emoji: 🍳
       keywords: レシピ recipe recipes
 
-    - name: チェス
-      sub: Chess
-      emoji: ♟
-
     - name: 牛肉
       sub: Beef
+      image: /assets/img/hobby/love/beef.jpg
       emoji: 🥩
 
     - name: 洋服
       sub: Fashion
+      url: "https://my-items.iggy157.workers.dev/"
+      image: /assets/img/hobby/love/fashion.jpg
       emoji: 👔
-      url: https://my-items.iggy157.workers.dev/
       badge: my items
       keywords: clothes closet
 
 
 # ──────────────────────────────────────────────────────────────
-#  Spot   (13 items)
+#  Restaurants   (15 items)
 # ──────────────────────────────────────────────────────────────
 - id: spot
-  label: Spot
+  label: Restaurants
   icon: "◆"
-  tags: spot 店
+  tags: restaurant restaurants spot 店 飲食店 ごはん
   items:
-    - name: 焼肉 ふじひろ
-      sub: Yakiniku Fujihiro
-      url: https://tabelog.com/shizuoka/A2202/A220201/22030608/
-    
     - name: 天ぷら よこい
       sub: Tempura Yokoi
-      url: https://tabelog.com/aichi/A2301/A230114/23006034/
+      url: "https://tabelog.com/aichi/A2301/A230114/23006034/"
+      image: /assets/img/hobby/spot/yokoi.jpg
 
-    - name: とんかつ あきら
-      sub: Tonkatsu Akira
-      url: https://tabelog.com/tokyo/A1303/A130301/13300273/
-
-    - name: 但馬屋 心斎橋
-      sub: Tajimaya Shinsaibashi
-      url: https://tabelog.com/osaka/A2701/A270201/27067045/
+    - name: 焼肉 ふじひろ
+      sub: Yakiniku Fujihiro
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22030608/"
+      image: /assets/img/hobby/spot/fujihiro.jpg
 
     - name: フォルテッシモアッシュ
       sub: Fortissimo H
-      url: https://tabelog.com/aichi/A2301/A230106/23004369/
+      url: "https://tabelog.com/aichi/A2301/A230106/23004369/"
+      image: /assets/img/hobby/spot/fortissimo-h.jpg
+
+    - name: VANSAN
+      sub: Italian Kitchen VANSAN
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22036686/"
+      image: /assets/img/hobby/spot/vansan.jpg
+      keywords: バンサン ザザシティ浜松
+
+    - name: とんかつ あきら
+      sub: Tonkatsu Akira
+      url: "https://tabelog.com/tokyo/A1303/A130301/13300273/"
+      image: /assets/img/hobby/spot/akira.jpg
+
+    - name: 但馬屋 心斎橋
+      sub: Tajimaya Shinsaibashi
+      url: "https://tabelog.com/osaka/A2701/A270201/27067045/"
+      image: /assets/img/hobby/spot/tajimaya.jpg
 
     - name: アボンドンス
       sub: Abondance
-      url: https://tabelog.com/shizuoka/A2202/A220201/22003393/
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22003393/"
+      image: /assets/img/hobby/spot/abondance.jpg
 
     - name: キルフェボン
       sub: Quil Fait Bon
-      url: https://tabelog.com/shizuoka/A2202/A220201/22002195/
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22002195/"
+      image: /assets/img/hobby/spot/quil-fait-bon.jpg
 
     - name: 備長扇屋
       sub: Binchou Ougiya
-      url: https://tabelog.com/shizuoka/A2202/A220201/22001903/
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22001903/"
+      image: /assets/img/hobby/spot/ougiya.jpg
 
     - name: 焼肉ハウス 扇寿
       sub: Yakiniku House Senju
-      url: https://tabelog.com/shizuoka/A2202/A220201/22001830/
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22001830/"
+      image: /assets/img/hobby/spot/senju.jpg
 
     - name: pizzeria ciro
       sub: Pizzeria Ciro
-      url: https://tabelog.com/shizuoka/A2202/A220201/22040516/
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22040516/"
+      image: /assets/img/hobby/spot/ciro.jpg
 
     - name: 串カツ田中
       sub: Kushikatsu Tanaka
-      url: https://tabelog.com/shizuoka/A2202/A220201/22035298/
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22035298/"
+      image: /assets/img/hobby/spot/kushikatsu-tanaka.jpg
 
     - name: えびどて食堂
       sub: Ebidote Shokudo
-      url: https://tabelog.com/aichi/A2301/A230101/23046022/
+      url: "https://tabelog.com/aichi/A2301/A230101/23046022/"
+      image: /assets/img/hobby/spot/ebidote.jpg
 
     - name: 炭焼鰻 はじめ
       sub: Sumiyaki Unagi Hajime
-      url: https://tabelog.com/shizuoka/A2202/A220201/22030160/
+      url: "https://tabelog.com/shizuoka/A2202/A220201/22030160/"
+      image: /assets/img/hobby/spot/hajime.jpg
 
     - name: 鉄板処 めぐろ
       sub: Teppan Meguro
-      url: https://tabelog.com/tokyo/A1301/A130103/13213025/
+      url: "https://tabelog.com/tokyo/A1301/A130103/13213025/"
+      image: /assets/img/hobby/spot/meguro.jpg

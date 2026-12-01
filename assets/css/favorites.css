@@ -359,3 +359,50 @@
     transform: translateY(0);
   }
 }
+
+/* ══════════════════════════════════════════════
+   IMAGE CARD（_data/favorites.yml で image を指定したカード）
+   画像を上に、名前とバッジを下に置く
+   ══════════════════════════════════════════════ */
+.fav-card--img {
+  padding: 0 0 16px;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.fav-card__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 30%;
+  background: var(--fill);
+  margin-bottom: 14px;
+}
+
+.fav-card--img .fav-card__body {
+  flex: 0 0 auto;
+  padding: 0 16px;
+}
+
+.fav-card--img .fav-card__name {
+  max-width: 100%;
+}
+
+.fav-card--img .fav-card__sub {
+  padding-right: 64px;
+}
+
+.fav-card--img .fav-card__bar {
+  display: none;
+}
+
+.fav-card--img .fav-card__badge {
+  top: auto;
+  bottom: 16px;
+  right: 16px;
+}
+
+.fav-card--img .fav-card__emoji {
+  display: none;
+}
