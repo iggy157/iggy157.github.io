@@ -15,3 +15,6 @@ exclude:
 
 # 将来使いたくなったときのための余白（今は空でOK）
 plugins: []
+
+# Chat ページが呼ぶ API の場所（口調を学習させたモデルのサーバー）
+chat_api: "https://133.167.32.100/game/chatapi"
