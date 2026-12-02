@@ -129,6 +129,9 @@ sitemap: false
     </div>
 
     <div class="chat-panel" id="chat-panel">
+      <label><span data-lang="ja">あなたは</span><span data-lang="en">You are</span>
+        <select id="chat-rel"><option value="訪問者">サイトの訪問者</option><option value="友人">私の友人</option><option value="同期">私の同期</option><option value="先輩">私の先輩</option><option value="後輩">私の後輩</option><option value="先生">私の先生</option><option value="外部">外部の方</option></select>
+      </label>
       <label><span data-lang="ja">媒体</span><span data-lang="en">Medium</span>
         <select id="chat-source"><option>LINE</option><option>Slack</option></select>
       </label>
@@ -153,17 +156,12 @@ sitemap: false
   <div class="chat-start">
     <h1>Chat</h1>
     <p>
-      <span data-lang="ja">私の口調を学習させた言語モデルと会話できます．<br>あなたが私にとって誰なのかを選んで，話しかけてください．</span>
-      <span data-lang="en">Talk with a language model fine-tuned on my own messages.<br>Choose who you are to me, then say something.</span>
+      <span data-lang="ja">このサイトや私について，気軽に質問してください．<br>私の口調を学習させた言語モデルがお答えします．</span>
+      <span data-lang="en">Ask anything about this site or about me.<br>A language model fine-tuned on my own messages will answer.</span>
     </p>
-    <div class="chat-opts">
-      <label><span data-lang="ja">あなたは私の</span><span data-lang="en">You are my</span>
-        <select data-opt="relation"><option>友人</option><option>同期</option><option>先輩</option><option>後輩</option><option>先生</option><option>外部</option></select>
-      </label>
-    </div>
     <p class="chat-start-hint">
-      <span data-lang="ja">Gemma 4 31B を，私の発話 4,452 件で追加学習したモデルです．</span>
-      <span data-lang="en">Gemma 4 31B, fine-tuned on 4,452 of my own messages.</span>
+      <span data-lang="ja">Gemma 4 31B を，私の発話 4,452 件で追加学習したモデルです．<br>「設定」から，私の友人や同期として話すこともできます．</span>
+      <span data-lang="en">Gemma 4 31B, fine-tuned on 4,452 of my own messages.<br>In Settings, you can also talk to it as my friend or labmate.</span>
     </p>
   </div>
 </template>
@@ -185,7 +183,7 @@ sitemap: false
   var tpl = document.getElementById("chat-start-tpl");
 
   var state = { chats: [], current: null };   // current = null は「新しいチャット」の画面
-  var draft = { relation: "友人", source: "LINE", year: 2026 };
+  var draft = { relation: "訪問者", source: "LINE", year: 2026 };
   var draftLocked = false;   // 設定で「確定」を押すと，この新しいチャットの媒体と年は変えられなくなる
   var server = { model: "", names: {} };
   var forced = new URLSearchParams(location.search).get("model");   // 試験用: ?model=gemma でモデルを切り替える
@@ -194,6 +192,7 @@ sitemap: false
   var panel = document.getElementById("chat-panel");
   var selSource = document.getElementById("chat-source");
   var selYear = document.getElementById("chat-year");
+  var selRel = document.getElementById("chat-rel");
   var panelOk = document.getElementById("chat-panel-ok");
   var panelNote = document.getElementById("chat-panel-note");
   var modelName = document.getElementById("chat-model-name");
@@ -203,8 +202,9 @@ sitemap: false
     var c = current();
     var o = c ? c.opts : draft;
     var locked = !!c || draftLocked;
-    selSource.value = o.source; selYear.value = String(o.year);
-    selSource.disabled = selYear.disabled = locked;
+    selSource.value = o.source; selYear.value = String(o.year); selRel.value = o.relation;
+    selRel.disabled = locked;
+    selSource.disabled = selYear.disabled = locked || o.relation === "訪問者";   // 訪問者への案内では媒体と年は使わない
     panelOk.style.display = locked ? "none" : "";
     panelNote.textContent = locked ? "この会話の設定は変えられません．変えるときは新しいチャットを作ってください．"
                                    : "確定すると，この会話では変えられなくなります．";
@@ -230,7 +230,7 @@ sitemap: false
     if (text != null) e.textContent = text;
     return e;
   }
-  function optsLabel(o) { return [o.relation, o.source, o.year]; }
+  function optsLabel(o) { return o.relation === "訪問者" ? ["訪問者"] : [o.relation, o.source, o.year]; }
 
   function renderList() {
     list.textContent = "";
@@ -241,7 +241,7 @@ sitemap: false
       var open = el("button", "chat-item-open");
       open.type = "button";
       open.appendChild(el("span", "chat-item-title", c.title));
-      open.appendChild(el("span", "chat-item-sub", c.opts.relation + " ・ " + c.opts.source + " ・ " + c.opts.year));
+      open.appendChild(el("span", "chat-item-sub", optsLabel(c.opts).join(" ・ ")));
       open.addEventListener("click", function () { state.current = c.id; app.classList.remove("is-side-open"); render(); });
       var del = el("button", "chat-item-del", "×");
       del.type = "button"; del.title = "この会話を消す"; del.setAttribute("aria-label", "この会話を消す");
@@ -351,6 +351,7 @@ sitemap: false
     gear.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) renderPanel();
   });
+  selRel.addEventListener("change", function () { draft.relation = selRel.value; renderPanel(); render(); });
   selSource.addEventListener("change", function () { draft.source = selSource.value; });
   selYear.addEventListener("change", function () { draft.year = Number(selYear.value); });
   panelOk.addEventListener("click", function () { draftLocked = true; closePanel(); });
