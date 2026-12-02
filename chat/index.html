@@ -358,37 +358,31 @@ sitemap: false
   render();
 })();
 
-  // スマホ: キーボードが出ている間は，見えている範囲（visualViewport）に枠を固定して重ねる
+  // スマホ: 画面（キーボードが出ているときは残りの見えている範囲）にちょうど収まる高さにする．
+  // 位置の固定（position: fixed）は親要素の影響でずれるので使わず，高さを縮めてページを送る．
   (function () {
     var app = document.getElementById("chat-app"), vv = window.visualViewport;
     var mq = window.matchMedia("(max-width: 760px)");
-    var ph = document.createElement("div");           // 固定している間，元の場所を空けておく
-    ph.style.display = "none"; app.parentNode.insertBefore(ph, app);
-    var BAR = 62;                                     // Safari がキーボードの上に重ねるバーの分
+    var BAR = 72;                                     // Safari がキーボードの上に重ねるバーの分
     function fit() {
       var log = document.getElementById("chat-log");
-      if (!mq.matches) { release(); app.style.height = ""; return; }
+      if (!mq.matches) { app.style.height = ""; return; }
       var kb = vv && vv.height < window.innerHeight - 120;
       if (kb) {
-        if (ph.style.display === "none") { ph.style.height = app.offsetHeight + "px"; ph.style.display = "block"; }
-        app.style.position = "fixed"; app.style.zIndex = "50"; app.style.margin = "0";
-        app.style.left = (vv.offsetLeft + 4) + "px"; app.style.width = (vv.width - 8) + "px";
-        app.style.top = (vv.offsetTop + 4) + "px";
-        app.style.height = Math.max(220, Math.round(vv.height - 8 - BAR)) + "px";
+        app.style.height = Math.max(220, Math.round(vv.height - 10 - BAR)) + "px";
+        var d = app.getBoundingClientRect().top - (vv.offsetTop || 0) - 6;   // 見えている範囲の上端からのずれ
+        if (Math.abs(d) > 2) window.scrollBy(0, d);
       } else {
-        release();
         var top0 = app.getBoundingClientRect().top + window.scrollY;
         app.style.height = Math.max(360, Math.round(window.innerHeight - Math.min(top0, 160) - 14)) + "px";
       }
       if (log) log.scrollTop = log.scrollHeight;
     }
-    function release() {
-      ph.style.display = "none";
-      ["position", "zIndex", "margin", "left", "width", "top"].forEach(function (k) { app.style[k] = ""; });
-    }
-    if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+    var t = null;
+    function later() { clearTimeout(t); t = setTimeout(fit, 80); }
+    if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", later); }
     window.addEventListener("resize", fit);
-    document.addEventListener("focusin", function () { setTimeout(fit, 60); setTimeout(fit, 400); });
+    document.addEventListener("focusin", function () { setTimeout(fit, 60); setTimeout(fit, 400); setTimeout(fit, 800); });
     document.addEventListener("focusout", function () { setTimeout(fit, 150); });
     fit();
   })();
