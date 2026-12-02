@@ -402,29 +402,38 @@
   render();
 })();
 
-  // スマホ: 画面（キーボードが出ているときは残りの見えている範囲）にちょうど収まる高さにする
+  // スマホ: キーボードが出ている間は，見えている範囲（visualViewport）に枠を固定して重ねる
   (function () {
     var app = document.getElementById("chat-app"), vv = window.visualViewport;
     var mq = window.matchMedia("(max-width: 760px)");
+    var ph = document.createElement("div");           // 固定している間，元の場所を空けておく
+    ph.style.display = "none"; app.parentNode.insertBefore(ph, app);
+    var BAR = 62;                                     // Safari がキーボードの上に重ねるバーの分
     function fit() {
-      if (!mq.matches) { app.style.height = ""; return; }
-      var seen = vv ? vv.height : window.innerHeight;
-      var kb = vv && vv.height < window.innerHeight - 120;      // キーボードが出ている
+      var log = document.getElementById("chat-log");
+      if (!mq.matches) { release(); app.style.height = ""; return; }
+      var kb = vv && vv.height < window.innerHeight - 120;
       if (kb) {
-        app.style.height = Math.max(240, Math.round(seen - 12)) + "px";
-        var top = app.getBoundingClientRect().top + window.scrollY - 6 - (vv.offsetTop || 0);
-        if (Math.abs(window.scrollY - top) > 2) window.scrollTo(0, top);
+        if (ph.style.display === "none") { ph.style.height = app.offsetHeight + "px"; ph.style.display = "block"; }
+        app.style.position = "fixed"; app.style.zIndex = "50"; app.style.margin = "0";
+        app.style.left = (vv.offsetLeft + 4) + "px"; app.style.width = (vv.width - 8) + "px";
+        app.style.top = (vv.offsetTop + 4) + "px";
+        app.style.height = Math.max(220, Math.round(vv.height - 8 - BAR)) + "px";
       } else {
+        release();
         var top0 = app.getBoundingClientRect().top + window.scrollY;
         app.style.height = Math.max(360, Math.round(window.innerHeight - Math.min(top0, 160) - 14)) + "px";
       }
-      var log = document.getElementById("chat-log");
       if (log) log.scrollTop = log.scrollHeight;
     }
-    if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", function () { if (vv.height < window.innerHeight - 120) fit(); }); }
+    function release() {
+      ph.style.display = "none";
+      ["position", "zIndex", "margin", "left", "width", "top"].forEach(function (k) { app.style[k] = ""; });
+    }
+    if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
     window.addEventListener("resize", fit);
-    document.addEventListener("focusin", function () { setTimeout(fit, 60); setTimeout(fit, 350); });
-    document.addEventListener("focusout", function () { setTimeout(fit, 120); });
+    document.addEventListener("focusin", function () { setTimeout(fit, 60); setTimeout(fit, 400); });
+    document.addEventListener("focusout", function () { setTimeout(fit, 150); });
     fit();
   })();
 </script>
