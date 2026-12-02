@@ -38,22 +38,16 @@ apps:
     alt: "Hobby icon"
     title: "Hobby"
 
-  - href: "/chat/"
-    img: "/assets/img/contact.png"
-    alt: "Chat icon"
-    title: "Chat"
-
   - href: "/contact/"
     img: "/assets/img/mail.png"
     alt: "Contact icon"
     title: "Contact"
 
 dock:
-  - href: "https://github.com/iggy157"
-    img: "/assets/img/github.png"
-    alt: "GitHub icon"
-    title: "GitHub"
-    external: true
+  - href: "/chat/"
+    img: "/assets/img/contact.png"
+    alt: "Chat icon"
+    title: "Chat"
 
   - href: "https://bravebird0914.github.io/lontra-blog/"
     img: "/assets/img/lontra.png"
