@@ -38,8 +38,13 @@ apps:
     alt: "Hobby icon"
     title: "Hobby"
 
-  - href: "/contact/"
+  - href: "/chat/"
     img: "/assets/img/contact.png"
+    alt: "Chat icon"
+    title: "Chat"
+
+  - href: "/contact/"
+    img: "/assets/img/mail.png"
     alt: "Contact icon"
     title: "Contact"
 
