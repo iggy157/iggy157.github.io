@@ -68,6 +68,7 @@
   }
   .chat-side { display: flex; flex-direction: column; min-height: 0; background: var(--fill); border-right: 1px solid var(--line); }
   .chat-side-head { padding: 14px 12px 10px; }
+  .chat-side-close { display: none; }
   .chat-new {
     width: 100%; font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
     padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
@@ -143,6 +144,11 @@
     .chat-app { grid-template-columns: minmax(0, 1fr); height: 74vh; position: relative; }
     .chat-side { position: absolute; inset: 0 auto 0 0; width: min(82%, 300px); z-index: 3; transform: translateX(-102%); transition: transform .2s ease; box-shadow: 0 0 0 1px var(--line); }
     .chat-app.is-side-open .chat-side { transform: none; }
+    /* 一覧を開いている間は，右に残った部分を暗くして，そこを押すと閉じる */
+    .chat-app.is-side-open .chat-main::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, .28); }
+    .chat-side-head { display: flex; gap: 8px; align-items: center; }
+    .chat-side-head .chat-new { width: auto; flex: 1 1 auto; }
+    .chat-side-close { display: block; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
     .chat-menu { display: block; }
     .chat-chip.is-extra { display: none; }
     .bubble { max-width: 86%; }
@@ -153,6 +159,7 @@
   <aside class="chat-side">
     <div class="chat-side-head">
       <button type="button" class="chat-new" id="chat-new">＋ <span data-lang="ja">新しいチャット</span><span data-lang="en">New chat</span></button>
+      <button type="button" class="chat-side-close" id="chat-side-close" aria-label="閉じる">×</button>
     </div>
     <div class="chat-list" id="chat-list"></div>
   </aside>
@@ -398,6 +405,11 @@
     server.model = d.default || ""; server.names = d.names || {}; renderPanel();
   }).catch(function () {});
   document.getElementById("chat-menu").addEventListener("click", function () { app.classList.toggle("is-side-open"); });
+  document.getElementById("chat-side-close").addEventListener("click", function () { app.classList.remove("is-side-open"); });
+  // 一覧の外（右に残った部分）を押したら閉じる
+  document.querySelector(".chat-main").addEventListener("click", function (e) {
+    if (app.classList.contains("is-side-open") && !e.target.closest("#chat-menu")) { e.preventDefault(); e.stopPropagation(); app.classList.remove("is-side-open"); }
+  }, true);
 
   load();
   render();
