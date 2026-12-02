@@ -27,8 +27,8 @@ events:
   - slug: "sigais2026"
     short: "SIG-AIs 2026"
     name: "JSAI Special Interest Group meeting (SIG-AIs 2026)"
-    date: "December 2026 (upcoming)"
-    place: "JSAI SIG meeting"
+    date: "December 3, 2026 (upcoming)"
+    place: "Keio University, Hiyoshi Campus"
     summary: >-
       To be presented: a benchmark that gives a model persona, word-limit, and
       content instructions together and measures what it prioritizes once it
@@ -38,7 +38,7 @@ events:
         paper: true
         title: "Benchmarking the Priorities of Persona, Utterance Length, and Content in Dialogue Agents for Cross-LLM Comparison and Optimization"
         authors: "Yuya Harada, Yoshinobu Kano"
-        meta: "JSAI SIG meeting (SIG-AIs), December 2026 (upcoming; paper in Japanese)"
+        meta: "JSAI Technical Report, Type 2 SIG, vol. 2026, no. CSS-003, 04, December 2026 (talk upcoming; paper in Japanese)"
         body: |-
           **What we did**
 
@@ -71,6 +71,10 @@ events:
             robustness, choose by the instruction to keep, and decide by speed
             and size.
         links:
+          - label: "Paper (J-STAGE)"
+            url: "https://doi.org/10.11517/jsaisigtwo.2026.CSS-003_04"
+          - label: "PDF (J-STAGE)"
+            url: "https://www.jstage.jst.go.jp/article/jsaisigtwo/2026/CSS-003/2026_04/_pdf/-char/ja"
           - label: "Code (GitHub)"
             url: "https://github.com/iggy157/persona-length-content-bench"
           - label: "Model selection page"
