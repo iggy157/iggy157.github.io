@@ -407,16 +407,20 @@
   (function () {
     var app = document.getElementById("chat-app"), vv = window.visualViewport;
     var mq = window.matchMedia("(max-width: 760px)");
-    var BAR = 72;                                     // Safari がキーボードの上に重ねるバーの分
+    // Safari のアドレス欄が「浮いた小さなバー」のときは，キーボードの上にバーが重なる分を空ける．
+    // そのときはページの表示域が画面いっぱいに近いので，画面の高さとの比で見分ける（下に帯で出る表示では空けない）．
+    var BAR = (window.innerHeight / (screen.height || window.innerHeight)) > 0.88 ? 72 : 0;
     function fit() {
       var log = document.getElementById("chat-log");
-      if (!mq.matches) { app.style.height = ""; return; }
+      if (!mq.matches) { app.style.height = ""; document.documentElement.style.paddingBottom = ""; return; }
       var kb = vv && vv.height < window.innerHeight - 120;
       if (kb) {
+        document.documentElement.style.paddingBottom = "100vh";   // ページを送れるだけの余地を作る（上端をそろえるため）
         app.style.height = Math.max(220, Math.round(vv.height - 10 - BAR)) + "px";
         var d = app.getBoundingClientRect().top - (vv.offsetTop || 0) - 6;   // 見えている範囲の上端からのずれ
         if (Math.abs(d) > 2) window.scrollBy(0, d);
       } else {
+        document.documentElement.style.paddingBottom = "";
         var top0 = app.getBoundingClientRect().top + window.scrollY;
         app.style.height = Math.max(360, Math.round(window.innerHeight - Math.min(top0, 160) - 14)) + "px";
       }
