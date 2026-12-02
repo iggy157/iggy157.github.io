@@ -185,8 +185,8 @@
   </section>
 </div>
 <p class="chat-foot">
-  <span data-lang="ja">実験中のモデルです．事実と違うことを言うことがあります．会話はこのブラウザにだけ保存されます．</span>
-  <span data-lang="en">Experimental model; it can say things that are not true. Conversations are stored only in this browser.</span>
+  <span data-lang="ja">実験中のモデルです．事実と違うことを言うことがあります．送った内容と返事は，改善のために保存されます．個人情報は書かないでください．</span>
+  <span data-lang="en">Experimental model; it can say things that are not true. Messages and replies are stored to improve it, so please do not include personal information.</span>
 </p>
 
 <template id="chat-start-tpl">
@@ -338,7 +338,7 @@
     input.value = ""; input.style.height = "auto";
     var c = current();
     if (!c) {   // 最初の 1 通で会話を作り，設定を固定する
-      c = { id: String(Date.now()), title: text.slice(0, 24), opts: Object.assign({ model: forced || server.model }, draft), messages: [] };
+      c = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 8), title: text.slice(0, 24), opts: Object.assign({ model: forced || server.model }, draft), messages: [] };
       draftLocked = false;
       state.chats.unshift(c);
       state.current = c.id;
@@ -352,7 +352,7 @@
       var res = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: c.opts.model, source: c.opts.source, relation: c.opts.relation, year: c.opts.year,
+          chat_id: c.id, model: c.opts.model, source: c.opts.source, relation: c.opts.relation, year: c.opts.year,
           messages: c.messages.map(function (m) { return { role: m.role, content: m.content }; })
         })
       });
