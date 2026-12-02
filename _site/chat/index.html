@@ -205,6 +205,8 @@
 </template>
 
 <script>
+  // API の場所．_config.yml の chat_api が空なら同じオリジンの /api を使う
+  var API = "/api";
 (function () {
   var KEY = "chat-preview-v1";
   var MODEL_NAME = { ministral: "Ministral 3 8B", gemma: "Gemma 4 E4B", gemma31: "Gemma 4 31B" };
@@ -345,7 +347,7 @@
     save();
     var typing = bubble("bot typing", "…");
     try {
-      var res = await fetch("/api/chat", {
+      var res = await fetch(API + "/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: c.id, model: c.opts.model, source: c.opts.source, relation: c.opts.relation, year: c.opts.year,
@@ -391,7 +393,7 @@
   document.addEventListener("click", function (e) {
     if (panel.classList.contains("is-open") && !panel.contains(e.target) && !gear.contains(e.target)) closePanel();
   });
-  fetch("/api/models").then(function (r) { return r.json(); }).then(function (d) {
+  fetch(API + "/models").then(function (r) { return r.json(); }).then(function (d) {
     server.model = d.default || ""; server.names = d.names || {}; renderPanel();
   }).catch(function () {});
   document.getElementById("chat-menu").addEventListener("click", function () { app.classList.toggle("is-side-open"); });
