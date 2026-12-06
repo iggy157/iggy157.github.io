@@ -263,6 +263,9 @@ events:
             url: "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=QfWXwTkAAAAJ&citation_for_view=QfWXwTkAAAAJ:u5HHmVD_uO8C"
           - label: "Slides"
             url: "/assets/slides/inlg2025-aiwolfdial-bdi-personality.pdf"
+        mentions:
+          - label: "Tanaka ほか「Beyond What to Say: Proactive Utterance Timing with Inner Thoughts for Werewolf Agents」（第4回 International AIWolfDial Workshop, 2026）で引用していただきました"
+            url: "https://arxiv.org/abs/2610.32107"
 
       - kind: "論文（共著）"
         paper: true
@@ -288,3 +291,6 @@ events:
         title: "ローカルオーガナイザー"
         body: |-
           大会サーバの管理・運用，参加チームとの連絡，ワークショップの準備と当日の運営，対戦結果やログの分析などを担当しました．
+        mentions:
+          - label: "ACL Member Portal の開催案内に，ローカルオーガナイザーとして掲載していただきました"
+            url: "https://www.aclweb.org/portal/content/aiwolf-shared-task-and-3rd-international-workshop-ai-werewolf-and-dialog-system-0"

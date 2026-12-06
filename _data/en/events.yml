@@ -374,6 +374,9 @@ events:
             url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=QfWXwTkAAAAJ&citation_for_view=QfWXwTkAAAAJ:u5HHmVD_uO8C"
           - label: "Slides"
             url: "/assets/slides/inlg2025-aiwolfdial-bdi-personality.pdf"
+        mentions:
+          - label: "Cited in Tanaka et al., “Beyond What to Say: Proactive Utterance Timing with Inner Thoughts for Werewolf Agents” (4th International AIWolfDial Workshop, 2026)"
+            url: "https://arxiv.org/abs/2610.32107"
 
       - kind: "Paper (co-author)"
         paper: true
@@ -404,3 +407,6 @@ events:
           Managed and operated the competition server, communicated with
           participating teams, prepared and ran the workshop, and analyzed
           results and logs.
+        mentions:
+          - label: "Listed as a local organizer in the announcement on the ACL Member Portal"
+            url: "https://www.aclweb.org/portal/content/aiwolf-shared-task-and-3rd-international-workshop-ai-werewolf-and-dialog-system-0"
