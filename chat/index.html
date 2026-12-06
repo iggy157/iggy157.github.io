@@ -69,6 +69,8 @@ sitemap: false
   .chat-chip { font-size: 12px; color: var(--text-2); background: var(--fill); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
 
   .chat-log { flex: 1 1 auto; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 4px; }
+  .chat-down { display: none; margin: 0 16px 8px; padding: 10px 14px; border-radius: 12px; background: var(--fill); color: var(--text-2); font-size: 13px; line-height: 1.6; text-align: center; }
+  .chat-app.is-down .chat-down { display: block; }
   .chat-start { margin: auto; width: 100%; max-width: 460px; text-align: center; }
   .chat-start h1 { margin: 0 0 6px; font-size: clamp(24px, 3.4vw, 30px); font-weight: 700; letter-spacing: -0.01em; }
   .chat-start p { margin: 0 0 18px; font-size: 14px; color: var(--text-2); line-height: 1.7; }
@@ -144,6 +146,11 @@ sitemap: false
     </div>
 
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
+
+    <p class="chat-down" role="status">
+      <span data-lang="ja">現在，チャットは停止しています（言語モデルを動かしていない時間です）．<br>動いている時だけお話しできます．</span>
+      <span data-lang="en">The chat is currently offline (the language model is not running).<br>It is available only while the model is up.</span>
+    </p>
 
     <form class="chat-form" id="chat-form">
       <textarea id="chat-input" rows="1" placeholder="メッセージ" aria-label="メッセージ"></textarea>
@@ -331,8 +338,9 @@ sitemap: false
     } catch (e) {
       typing.remove();
       bubble("note", "モデルにつながりません");
+      checkServer();
     }
-    busy = false; send.disabled = false; input.focus();
+    busy = false; send.disabled = app.classList.contains("is-down"); input.focus();
   }
 
   form.addEventListener("submit", function (e) { e.preventDefault(); submit(); });
@@ -358,9 +366,27 @@ sitemap: false
   document.addEventListener("click", function (e) {
     if (panel.classList.contains("is-open") && !panel.contains(e.target) && !gear.contains(e.target)) closePanel();
   });
-  fetch(API + "/models").then(function (r) { return r.json(); }).then(function (d) {
-    server.model = d.default || ""; server.names = d.names || {}; renderPanel();
-  }).catch(function () {});
+  // モデルが動いているかを確かめる．止まっている間は注記を出して送信を止め，1 分ごとに確かめ直す
+  var downTimer = null;
+  function setDown(down) {
+    app.classList.toggle("is-down", down);
+    input.disabled = down;
+    if (!busy) send.disabled = down;
+    clearTimeout(downTimer);
+    if (down) downTimer = setTimeout(checkServer, 60000);
+  }
+  function checkServer() {
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 8000);
+    fetch(API + "/models", { signal: ctl.signal }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      clearTimeout(t);
+      server.model = d.default || ""; server.names = d.names || {}; renderPanel();
+      setDown(false);
+    }).catch(function () { clearTimeout(t); setDown(true); });
+  }
+  checkServer();
   document.getElementById("chat-menu").addEventListener("click", function () { app.classList.toggle("is-side-open"); });
   document.getElementById("chat-side-close").addEventListener("click", function () { app.classList.remove("is-side-open"); });
   // 一覧を開いている間，右から左へなぞると閉じる（指に合わせて一覧が動く）
