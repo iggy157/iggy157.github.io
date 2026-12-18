@@ -1,0 +1,46 @@
+# News items for the home-screen News page (English). Japanese: _data/ja/news.yml
+# Add new items at the top. date is for display; link is optional.
+
+items:
+  - date: "December 6, 2026"
+    title: "Received the Excellent Poster Award"
+    body: "Received the Excellent Poster Award at the cross-SIG poster session of the JSAI Joint Research Meeting 2026."
+    link: "/publications/sigais2026/"
+    link_label: "SIG-AIs 2026 page"
+
+  - date: "December 3, 2026"
+    title: "Presented at SIG-AIs 2026"
+    body: "Presented the persona / utterance-length / content priority benchmark at Keio University, Hiyoshi Campus."
+    link: "/publications/sigais2026/"
+    link_label: "Talk details"
+
+  - date: "October 2026"
+    title: "Attended INLG 2026 and AIWolfDial 2026"
+    body: "Presented few-shot discussion examples for AIWolf agents in Utrecht, the Netherlands, and also competed in and helped run the international contest."
+    link: "/publications/inlg2026-aiwolfdial/"
+    link_label: "Talk details"
+
+  - date: "July 15, 2026"
+    title: "Featured on the RAKSUL Tech Blog"
+    body: "The tendency-profiling talk was featured in their JSAI 2026 conference report."
+    link: "https://techblog.raksul.com/entry/2026/07/15/14945776032046699803"
+    link_label: "Read the article"
+    external: true
+
+  - date: "June 2026"
+    title: "Presented at JSAI 2026"
+    body: "Presented LLM tendency profiling at the 40th Annual Conference of the Japanese Society for Artificial Intelligence."
+    link: "/publications/jsai2026/"
+    link_label: "Talk details"
+
+  - date: "June 2026"
+    title: "First place in subjective evaluation at AIWolf Contest 2026 Spring"
+    body: "The 10-shot script-based agent placed first in subjective evaluation in both the 9-player and free-talk tracks."
+    link: "/publications/jsai2026-aiwolfdial/"
+    link_label: "Contest record"
+
+  - date: "October 2025"
+    title: "Presented at AIWolfDial 2025"
+    body: "Presented a BDI-and-personality AIWolf agent in Hanoi, Vietnam, placing second in subjective evaluation in the 5-player track."
+    link: "/publications/inlg2025-aiwolfdial/"
+    link_label: "Talk details"

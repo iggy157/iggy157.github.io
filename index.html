@@ -55,6 +55,50 @@ description: "原田悠矢（Yuya Harada）のポートフォリオサイト．�
 {%- endcomment -%}
 <div id="portfolio-pages" class="portfolio-pages" aria-label="Portfolio pages">
   <div class="portfolio-track">
+    <section id="spotify-screen" class="screen screen-profile portfolio-page" aria-label="Spotify">
+      <div class="profile-inner">
+        <article class="profile-copy">
+          <p class="profile-eyebrow">Spotify</p>
+          <h1>Playlist #{{ site.data.spotify.current.number }}</h1>
+          <p class="spotify-week">{{ site.data.spotify.current.date_label }}</p>
+          <div class="spotify-card">
+            <img class="spotify-artwork" src="{{ site.data.spotify.current.artwork }}" alt="{{ site.data.spotify.current.album }} artwork" loading="lazy">
+            <p class="spotify-title">{{ site.data.spotify.current.title }}</p>
+            <p class="spotify-artist">{{ site.data.spotify.current.artist }} · {{ site.data.spotify.current.album }}</p>
+            <p class="spotify-note">
+              <span data-lang="ja">{{ site.data.spotify.current.note_ja }}</span>
+              <span data-lang="en">{{ site.data.spotify.current.note_en }}</span>
+            </p>
+            <iframe class="spotify-embed" title="Spotify Embed: {{ site.data.spotify.current.title }}"
+              src="https://open.spotify.com/embed/track/{{ site.data.spotify.current.track_id }}?utm_source=generator&theme=0"
+              width="100%" height="152" frameborder="0" allowfullscreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+            <p class="spotify-open">
+              <a href="https://open.spotify.com/track/{{ site.data.spotify.current.track_id }}" target="_blank" rel="noreferrer">
+                <span data-lang="ja">Spotifyで開く ↗</span><span data-lang="en">Open in Spotify ↗</span>
+              </a>
+            </p>
+          </div>
+          {%- if site.data.spotify.history.size > 0 %}
+          <section class="profile-timeline spotify-history">
+            <h2>Archive</h2>
+            <ol>
+              {%- for item in site.data.spotify.history %}
+              <li>
+                <time>Playlist #{{ item.number }} · {{ item.date_label }}</time>
+                <p class="profile-paper-title">{{ item.title }}</p>
+                <p class="news-body">{{ item.artist }}</p>
+                <a href="https://open.spotify.com/track/{{ item.track_id }}" target="_blank" rel="noreferrer">Spotify ↗</a>
+              </li>
+              {%- endfor %}
+            </ol>
+          </section>
+          {%- endif %}
+        </article>
+      </div>
+    </section>
+
     <section id="home-screen" class="screen screen-home portfolio-page" aria-label="Home">
       <div class="home-inner">
         <div class="home-header">
@@ -140,9 +184,155 @@ description: "原田悠矢（Yuya Harada）のポートフォリオサイト．�
         {%- endfor %}
       </div>
     </section>
+
+    <section id="news-screen" class="screen screen-profile portfolio-page" aria-label="News">
+      <div class="profile-inner">
+        {%- for lang in langs %}
+        <article class="profile-copy" data-lang="{{ lang }}">
+          <p class="profile-eyebrow">News</p>
+          <h1>{% if lang == "ja" %}お知らせ{% else %}News{% endif %}</h1>
+          <section class="profile-timeline news-list">
+            <ol>
+              {%- for item in site.data[lang].news.items %}
+              <li>
+                <time>{{ item.date }}</time>
+                <p class="profile-paper-title">{{ item.title }}</p>
+                <p class="news-body">{{ item.body }}</p>
+                {%- if item.link %}
+                <a href="{{ item.link }}"{% if item.external %} target="_blank" rel="noreferrer"{% endif %}>{{ item.link_label }}{% if item.external %} ↗{% endif %}</a>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ol>
+          </section>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section id="search-screen" class="screen screen-profile portfolio-page" aria-label="Search">
+      <div class="profile-inner">
+        <article class="profile-copy">
+          <p class="profile-eyebrow">Search</p>
+          <h1><span data-lang="ja">サイト内検索</span><span data-lang="en">Search this site</span></h1>
+          <p class="profile-lead">
+            <span data-lang="ja">論文・発表・資料・リンク・好きなものまで、キーワードで探せます。</span>
+            <span data-lang="en">Search papers, talks, materials, links, and favorites by keyword.</span>
+          </p>
+          <div class="search-box">
+            <input id="site-search-input" type="search" autocomplete="off"
+              placeholder="検索" aria-label="Search">
+          </div>
+          <div class="search-chips" id="site-search-chips"></div>
+          <div class="search-results" id="site-search-results"></div>
+        </article>
+      </div>
+    </section>
   </div>
   <div class="page-pager" role="tablist" aria-label="Page navigation">
-    <button type="button" class="page-dot active" role="tab" aria-selected="true" aria-controls="home-screen" data-page="0"><span class="sr-only">Home</span></button>
-    <button type="button" class="page-dot" role="tab" aria-selected="false" aria-controls="profile-screen" data-page="1"><span class="sr-only">Profile</span></button>
+    <button type="button" class="page-dot" role="tab" aria-selected="false" aria-controls="spotify-screen" data-page="0"><span class="sr-only">Spotify</span></button>
+    <button type="button" class="page-dot active" role="tab" aria-selected="true" aria-controls="home-screen" data-page="1"><span class="sr-only">Home</span></button>
+    <button type="button" class="page-dot" role="tab" aria-selected="false" aria-controls="profile-screen" data-page="2"><span class="sr-only">Profile</span></button>
+    <button type="button" class="page-dot" role="tab" aria-selected="false" aria-controls="news-screen" data-page="3"><span class="sr-only">News</span></button>
+    <button type="button" class="page-dot" role="tab" aria-selected="false" aria-controls="search-screen" data-page="4"><span class="sr-only">Search</span></button>
   </div>
 </div>
+
+<script>
+window.SITE_SEARCH_INDEX = [];
+{%- for lang in langs %}
+{%- for event in site.data[lang].events.events %}
+window.SITE_SEARCH_INDEX.push({
+  lang: {{ lang | jsonify }}, type: {{ event.short | jsonify }},
+  title: {{ event.name | jsonify }},
+  body: {{ event.summary | jsonify }},
+  keywords: {{ event.date | append: " " | append: event.place | jsonify }},
+  url: {{ "/publications/" | append: event.slug | append: "/" | jsonify }}
+});
+{%- for item in event.items %}
+window.SITE_SEARCH_INDEX.push({
+  lang: {{ lang | jsonify }}, type: {{ item.kind | jsonify }},
+  title: {{ item.title | jsonify }},
+  body: {{ item.body | default: "" | strip_html | jsonify }},
+  keywords: {{ event.name | append: " " | append: event.date | jsonify }},
+  url: {{ "/publications/" | append: event.slug | append: "/" | jsonify }}
+});
+{%- for link in item.links %}
+window.SITE_SEARCH_INDEX.push({
+  lang: {{ lang | jsonify }},
+  type: {% if lang == "ja" %}"資料・リンク"{% else %}"Material / link"{% endif %},
+  title: {{ link.label | append: " — " | append: item.title | jsonify }},
+  body: {{ event.name | jsonify }},
+  keywords: {{ link.url | jsonify }},
+  url: {{ link.url | jsonify }}, external: true
+});
+{%- endfor %}
+{%- for m in item.mentions %}
+window.SITE_SEARCH_INDEX.push({
+  lang: {{ lang | jsonify }},
+  type: {% if lang == "ja" %}"掲載"{% else %}"Featured"{% endif %},
+  title: {{ m.label | jsonify }},
+  body: {{ item.title | jsonify }},
+  keywords: {{ event.name | jsonify }},
+  url: {{ m.url | jsonify }}, external: true
+});
+{%- endfor %}
+{%- if item.slides %}
+window.SITE_SEARCH_INDEX.push({
+  lang: {{ lang | jsonify }},
+  type: {% if lang == "ja" %}"スライド (PDF)"{% else %}"Slides (PDF)"{% endif %},
+  title: {{ item.title | jsonify }},
+  body: {{ event.name | jsonify }},
+  keywords: "slides pdf スライド 資料 ダウンロード",
+  url: {{ item.slides | jsonify }}, external: true
+});
+{%- endif %}
+{%- endfor %}
+{%- endfor %}
+{%- for item in site.data[lang].news.items %}
+window.SITE_SEARCH_INDEX.push({
+  lang: {{ lang | jsonify }}, type: "News",
+  title: {{ item.title | jsonify }},
+  body: {{ item.body | jsonify }},
+  keywords: {{ item.date | jsonify }},
+  url: {{ item.link | default: "/#news-screen" | jsonify }},
+  external: {{ item.external | default: false | jsonify }}
+});
+{%- endfor %}
+{%- endfor %}
+window.SITE_SEARCH_INDEX.push({
+  lang: "both", type: "Spotify",
+  title: {{ site.data.spotify.current.title | append: " — " | append: site.data.spotify.current.artist | jsonify }},
+  body: {{ site.data.spotify.current.note_ja | jsonify }},
+  keywords: "spotify playlist music 音楽",
+  url: "/#spotify-screen"
+});
+{%- for cat in site.data.favorites %}
+{%- for item in cat.items %}
+window.SITE_SEARCH_INDEX.push({
+  lang: "both", type: {{ cat.label | jsonify }},
+  title: {{ item.name | jsonify }},
+  body: {{ item.sub | default: "" | jsonify }},
+  keywords: {{ cat.tags | append: " " | append: item.keywords | default: cat.tags | jsonify }},
+  url: {{ item.url | default: "/favorites/" | jsonify }},
+  external: {% if item.url %}true{% else %}false{% endif %}
+});
+{%- endfor %}
+{%- endfor %}
+[
+  ["ja", "ページ", "研究概要", "LLM同士の多人数対話 対話エージェントの改善 議論の評価 モデル選定", "/research/"],
+  ["ja", "ページ", "学会・論文一覧", "発表 論文 学会 ワークショップ", "/publications/"],
+  ["ja", "ページ", "経験・運営", "人狼知能大会 運営 TA ティーチングアシスタント", "/experience/"],
+  ["ja", "ページ", "プロジェクト", "GitHub 人狼知能 体験デモ エージェント", "/projects/"],
+  ["ja", "ページ", "好きなもの", "音楽 アニメ 映画 趣味 Hobby", "/favorites/"],
+  ["ja", "ページ", "連絡先", "メール Contact", "/contact/"],
+  ["en", "Page", "Research", "multi-party dialogue among LLMs dialogue agents evaluation model selection", "/research/"],
+  ["en", "Page", "Conferences", "papers talks workshops", "/publications/"],
+  ["en", "Page", "Experience", "AIWolf contest organizing teaching assistant", "/experience/"],
+  ["en", "Page", "Projects", "GitHub AIWolf demo agents", "/projects/"],
+  ["en", "Page", "Hobby", "music anime favorites", "/favorites/"],
+  ["en", "Page", "Contact", "email", "/contact/"]
+].forEach(function (p) {
+  window.SITE_SEARCH_INDEX.push({ lang: p[0], type: p[1], title: p[2], body: p[3], keywords: "", url: p[4] });
+});
+</script>

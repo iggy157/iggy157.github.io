@@ -1,0 +1,17 @@
+# ホーム画面の Spotify ページ（Playlist #n）。
+# 毎週 current を書き換え、前の曲は history の先頭へ移す。
+# track_id は Spotify の曲 URL（open.spotify.com/track/<ここ>）の末尾。
+# artwork は Spotify のジャケット画像 URL（oEmbed の thumbnail_url）。
+
+current:
+  number: 1
+  date_label: "2026.12.18 –"
+  title: "obsessed"
+  artist: "Olivia Rodrigo"
+  album: "GUTS (spilled)"
+  track_id: "6tNgRQ0K2NYZ0Rb9l9DzL8"
+  artwork: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024063d624ebf8ff67bc3701ee"
+  note_ja: "サビを細かく切って、Candela Gómez「sabes tan bien」と重ねてビートを作った曲。"
+  note_en: "Chopped the chorus and flipped it with Candela Gómez's “sabes tan bien” into a beat."
+
+history: []

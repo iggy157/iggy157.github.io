@@ -30,7 +30,7 @@ events:
     date: "2026年12月3日"
     place: "慶應義塾大学 日吉キャンパス"
     summary: >-
-      性格・語数・発話内容の指示を同時に与え，全部は守れなくなったときにモデルが何を優先するかを測るベンチマークを発表しました．
+      性格・語数・発話内容の指示を同時に与え，全部は守れなくなったときにモデルが何を優先するかを測るベンチマークを発表し，研究会横断ポスターセッションで優秀ポスター賞を受賞しました．
     items:
       - kind: "論文・発表"
         paper: true
@@ -64,6 +64,12 @@ events:
             url: "https://iggy157.github.io/persona-length-content-bench/"
           - label: "データ（Hugging Face）"
             url: "https://huggingface.co/datasets/iggy157/persona-length-content-bench"
+
+      - kind: "表彰"
+        title: "優秀ポスター賞（研究会横断ポスターセッション）"
+        meta: "人工知能学会 合同研究会2026，2026年12月6日"
+        body: |-
+          合同研究会2026の研究会横断ポスターセッションで，優秀ポスター賞を受賞しました．
 
   - slug: "inlg2026-aiwolfdial"
     photo:

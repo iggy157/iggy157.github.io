@@ -1,0 +1,46 @@
+# ホーム画面の News ページに出すお知らせ（日本語）。英語は _data/en/news.yml
+# 新しいものを上に足す。date は表示用、link は任意（external: true で別タブ）。
+
+items:
+  - date: "2026年12月6日"
+    title: "優秀ポスター賞を受賞しました"
+    body: "人工知能学会 合同研究会2026の研究会横断ポスターセッションで、優秀ポスター賞をいただきました。"
+    link: "/publications/sigais2026/"
+    link_label: "SIG-AIs 2026のページへ"
+
+  - date: "2026年12月3日"
+    title: "SIG-AIs 2026で発表しました"
+    body: "慶應義塾大学日吉キャンパスで、ペルソナ・文字数・発話内容の優先度比較ベンチマークについて発表しました。"
+    link: "/publications/sigais2026/"
+    link_label: "発表の詳細へ"
+
+  - date: "2026年10月"
+    title: "INLG 2026・AIWolfDial 2026に参加しました"
+    body: "オランダ・ユトレヒトで、議論例のfew-shotによる人狼エージェントの改善を発表しました。国際大会にも出場し、運営にも携わりました。"
+    link: "/publications/inlg2026-aiwolfdial/"
+    link_label: "発表の詳細へ"
+
+  - date: "2026年7月15日"
+    title: "RAKSUL TechBlogに取り上げていただきました"
+    body: "JSAI2026参加レポートの中で、LLM傾向性プロファイリングの発表を取り上げていただきました。"
+    link: "https://techblog.raksul.com/entry/2026/07/15/14945776032046699803"
+    link_label: "記事を読む"
+    external: true
+
+  - date: "2026年6月"
+    title: "JSAI 2026で発表しました"
+    body: "2026年度 人工知能学会全国大会で、LLM傾向性プロファイリングについて発表しました。"
+    link: "/publications/jsai2026/"
+    link_label: "発表の詳細へ"
+
+  - date: "2026年6月"
+    title: "人狼知能大会2026春季で主観評価1位をいただきました"
+    body: "台本10-shotの人狼エージェントで、9人村・いつでも発話の両トラックで主観評価1位をいただきました。"
+    link: "/publications/jsai2026-aiwolfdial/"
+    link_label: "大会の記録へ"
+
+  - date: "2025年10月"
+    title: "AIWolfDial 2025で発表しました"
+    body: "ベトナム・ハノイで、BDIモデルと性格を統合した人狼エージェントを発表しました。国際大会の5人村トラックでは主観評価2位をいただきました。"
+    link: "/publications/inlg2025-aiwolfdial/"
+    link_label: "発表の詳細へ"

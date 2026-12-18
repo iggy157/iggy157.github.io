@@ -32,7 +32,8 @@ events:
     summary: >-
       A benchmark that gives a model persona, word-limit, and
       content instructions together and measures what it prioritizes once it
-      cannot keep them all.
+      cannot keep them all. The poster received the Excellent Poster Award
+      at the cross-SIG poster session.
     items:
       - kind: "Paper & talk"
         paper: true
@@ -81,6 +82,13 @@ events:
             url: "https://iggy157.github.io/persona-length-content-bench/"
           - label: "Data (Hugging Face)"
             url: "https://huggingface.co/datasets/iggy157/persona-length-content-bench"
+
+      - kind: "Award"
+        title: "Excellent Poster Award (Cross-SIG Poster Session)"
+        meta: "JSAI Joint Research Meeting 2026, December 6, 2026"
+        body: |-
+          Received the Excellent Poster Award at the cross-SIG poster
+          session of the JSAI Joint Research Meeting 2026.
 
   - slug: "inlg2026-aiwolfdial"
     photo:

@@ -131,7 +131,8 @@ langButtons.forEach((btn) => {
 
   const track = root.querySelector('.portfolio-track');
   const dots = Array.from(root.querySelectorAll('.page-dot'));
-  let page = 0;
+  const pageCount = dots.length;
+  let page = 1; // ホームが初期ページ（左に Spotify）
   let unlocked = false;
   let startX = null;
   let startY = 0;
@@ -140,9 +141,9 @@ langButtons.forEach((btn) => {
   let suppressClick = false;
 
   function setPage(next, animate = true) {
-    page = Math.max(0, Math.min(1, next));
+    page = Math.max(0, Math.min(pageCount - 1, next));
     track.style.transition = animate ? '' : 'none';
-    track.style.transform = `translateX(${-page * 50}%)`;
+    track.style.transform = `translateX(${-page * (100 / pageCount)}%)`;
     if (!animate) {
       // 次の切り替えではアニメーションを戻す
       requestAnimationFrame(() => { track.style.transition = ''; });
@@ -180,7 +181,7 @@ langButtons.forEach((btn) => {
   root.addEventListener('pointerdown', (event) => {
     if (!unlocked) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    if (event.target.closest('.page-pager')) return;
+    if (event.target.closest('.page-pager, input, textarea, select')) return;
     startX = event.clientX;
     startY = event.clientY;
     offsetX = 0;
@@ -202,16 +203,21 @@ langButtons.forEach((btn) => {
     root.classList.add('is-dragging');
     const width = root.clientWidth;
     const base = -page * width;
+    const min = -(pageCount - 1) * width;
     let position = base + dx;
     // 端では iPhone のように抵抗をかけて少しだけ引っ張れる
     if (position > 0) position = position * 0.35;
-    if (position < -width) position = -width + (position + width) * 0.35;
+    if (position < min) position = min + (position - min) * 0.35;
     track.style.transform = `translateX(${position}px)`;
   });
 
   function finishDrag() {
     if (startX === null) return;
-    if (dragging && Math.abs(offsetX) > 10) suppressClick = true;
+    if (dragging && Math.abs(offsetX) > 10) {
+      suppressClick = true;
+      // ドラッグ直後のクリックだけを止める（次のタップまで持ち越さない）
+      setTimeout(() => { suppressClick = false; }, 350);
+    }
     if (dragging && Math.abs(offsetX) > Math.min(70, root.clientWidth * 0.18)) {
       setPage(page + (offsetX < 0 ? 1 : -1));
     } else {
@@ -245,18 +251,18 @@ langButtons.forEach((btn) => {
     }
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setPage(1);
+      setPage(page + 1);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setPage(0);
+      setPage(page - 1);
     }
   });
 
   // /#home-screen や /#profile-screen で直接開かれたらロックを飛ばす
-  if (location.hash === '#profile-screen') {
-    setPage(1, false);
-    unlock();
-  } else if (location.hash === '#home-screen') {
+  setPage(page, false);
+  const hashPages = { '#spotify-screen': 0, '#home-screen': 1, '#profile-screen': 2, '#news-screen': 3, '#search-screen': 4 };
+  if (location.hash in hashPages) {
+    setPage(hashPages[location.hash], false);
     unlock();
   }
 })();
@@ -411,4 +417,103 @@ document.querySelectorAll('.card a[href^="http"]').forEach((a) => {
   update();
   window.addEventListener('online', update);
   window.addEventListener('offline', update);
+})();
+
+// ===== Site search (検索ページ) =====
+(function initSiteSearch() {
+  const input = document.getElementById('site-search-input');
+  const resultsEl = document.getElementById('site-search-results');
+  const chipsEl = document.getElementById('site-search-chips');
+  const index = window.SITE_SEARCH_INDEX || [];
+  if (!input || !resultsEl) return;
+
+  function currentLang() {
+    return document.body.classList.contains('lang-ja') ? 'ja' : 'en';
+  }
+  function normalize(text) {
+    return (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function render() {
+    const lang = currentLang();
+    input.placeholder = lang === 'ja' ? 'キーワードで検索' : 'Search by keyword';
+    const query = normalize(input.value);
+    const words = query.split(' ').filter(Boolean);
+    const pool = index.filter((e) => e.lang === lang || e.lang === 'both');
+    let hits;
+    if (!words.length) {
+      hits = pool.filter((e) => e.type === 'News').slice(0, 5);
+    } else {
+      hits = pool
+        .map((e) => {
+          const title = normalize(e.title);
+          const hay = title + ' ' + normalize(e.body) + ' ' + normalize(e.keywords) + ' ' + normalize(e.type);
+          const synonyms = {
+            '表彰': ['表彰', '受賞', '優秀ポスター賞', 'award'],
+            'award': ['award', '表彰', '受賞'],
+            'スライド': ['スライド', 'slides', 'pdf'],
+            'slides': ['slides', 'スライド', 'pdf'],
+            '人狼': ['人狼', 'aiwolf'],
+            'aiwolf': ['aiwolf', '人狼'],
+          };
+          const matches = (w) => (synonyms[w] || [w]).some((v) => hay.includes(v));
+          if (!words.every(matches)) return null;
+          const score = words.reduce((sum, w) => sum + (title.includes(w) ? 3 : 1), 0);
+          return { e, score };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 30)
+        .map((h) => h.e);
+    }
+    resultsEl.innerHTML = '';
+    if (!hits.length) {
+      const p = document.createElement('p');
+      p.className = 'search-empty';
+      p.textContent = lang === 'ja' ? '見つかりませんでした。別のキーワードで試してみてください。' : 'No results. Try another keyword.';
+      resultsEl.appendChild(p);
+      return;
+    }
+    hits.forEach((e) => {
+      const a = document.createElement('a');
+      a.className = 'search-result';
+      a.href = e.url;
+      if (e.external) { a.target = '_blank'; a.rel = 'noreferrer'; }
+      const type = document.createElement('span');
+      type.className = 'search-result-type';
+      type.textContent = e.type;
+      const title = document.createElement('div');
+      title.className = 'search-result-title';
+      title.textContent = e.title + (e.external ? ' ↗' : '');
+      a.append(type, title);
+      if (e.body) {
+        const body = document.createElement('div');
+        body.className = 'search-result-body';
+        body.textContent = e.body.replace(/[#>*`]/g, '');
+        a.appendChild(body);
+      }
+      resultsEl.appendChild(a);
+    });
+  }
+
+  const chips = {
+    ja: ['表彰', '人狼', 'スライド', 'RAKSUL', 'モデル選定'],
+    en: ['award', 'AIWolf', 'slides', 'RAKSUL', 'model selection'],
+  };
+  function renderChips() {
+    chipsEl.innerHTML = '';
+    chips[currentLang()].forEach((word) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = word;
+      b.addEventListener('click', () => { input.value = word; render(); });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  input.addEventListener('input', render);
+  document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
+    btn.addEventListener('click', () => setTimeout(() => { renderChips(); render(); }, 0));
+  });
+  renderChips();
+  render();
 })();
