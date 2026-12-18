@@ -65,10 +65,12 @@ description: "原田悠矢（Yuya Harada）のポートフォリオサイト．�
             <img class="spotify-artwork" src="{{ site.data.spotify.current.artwork }}" alt="{{ site.data.spotify.current.album }} artwork" loading="lazy">
             <p class="spotify-title">{{ site.data.spotify.current.title }}</p>
             <p class="spotify-artist">{{ site.data.spotify.current.artist }} · {{ site.data.spotify.current.album }}</p>
+            {%- if site.data.spotify.current.note_ja %}
             <p class="spotify-note">
               <span data-lang="ja">{{ site.data.spotify.current.note_ja }}</span>
               <span data-lang="en">{{ site.data.spotify.current.note_en }}</span>
             </p>
+            {%- endif %}
             <iframe class="spotify-embed" title="Spotify Embed: {{ site.data.spotify.current.title }}"
               src="https://open.spotify.com/embed/track/{{ site.data.spotify.current.track_id }}?utm_source=generator&theme=0"
               width="100%" height="152" frameborder="0" allowfullscreen
@@ -303,7 +305,7 @@ window.SITE_SEARCH_INDEX.push({
 window.SITE_SEARCH_INDEX.push({
   lang: "both", type: "Spotify",
   title: {{ site.data.spotify.current.title | append: " — " | append: site.data.spotify.current.artist | jsonify }},
-  body: {{ site.data.spotify.current.note_ja | jsonify }},
+  body: {{ site.data.spotify.current.album | jsonify }},
   keywords: "spotify playlist music 音楽",
   url: "/#spotify-screen"
 });
