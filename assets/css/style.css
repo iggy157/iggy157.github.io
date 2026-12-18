@@ -377,6 +377,273 @@ body.is-offline .status-icon.net {
   background: var(--bg);
 }
 
+/* ===== Home-screen profile ===== */
+.screen-profile {
+  background: var(--bg);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.profile-inner {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 54px 22px 88px;
+}
+
+.profile-copy {
+  padding: 32px;
+  border-radius: 26px;
+  background: var(--surface);
+}
+
+.profile-eyebrow {
+  margin: 0 0 8px;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-copy h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 46px);
+  line-height: 1.15;
+}
+
+.profile-lead {
+  margin: 14px 0 22px;
+  color: var(--text-2);
+  font-size: 16px;
+}
+
+.profile-facts {
+  margin: 0;
+}
+
+.profile-facts > div {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile-facts dt {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.profile-facts dd {
+  margin: 0;
+}
+
+.profile-timeline,
+.profile-awards {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-timeline h2,
+.profile-awards h2 {
+  margin: 0 0 16px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.profile-timeline ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-timeline li {
+  position: relative;
+  padding: 0 0 24px 22px;
+  border-left: 1px solid var(--line);
+}
+
+.profile-timeline li::before {
+  position: absolute;
+  top: 4px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text);
+  content: "";
+}
+
+.profile-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.profile-timeline time {
+  display: block;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.profile-event-name,
+.profile-paper-title,
+.profile-awards p {
+  margin: 5px 0 0;
+}
+
+.profile-event-name {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.profile-paper-title {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.profile-timeline a {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.profile-links a {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.profile-links a:hover {
+  text-decoration: none;
+  border-color: var(--text-3);
+}
+
+.profile-awards time {
+  display: block;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* ===== Home / profile paging (iPhone のホーム画面ページ切り替え) ===== */
+/* ロック画面は全面オーバーレイにして、上にスワイプで画面ごと持ち上がる */
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  min-height: 0;
+  touch-action: none;
+  transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
+#lock-screen.is-unlocked {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.portfolio-pages {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  outline: none;
+}
+
+.portfolio-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
+.portfolio-pages.is-dragging .portfolio-track {
+  transition: none;
+}
+
+.portfolio-page {
+  flex: 0 0 50%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  /* 縦スクロールはブラウザに任せ、横ドラッグだけ JS で拾う */
+  touch-action: pan-y;
+}
+
+.portfolio-page.screen-home {
+  overflow: hidden;
+}
+
+.portfolio-page.screen-profile {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.portfolio-page.screen-profile::-webkit-scrollbar {
+  display: none;
+}
+
+/* ページインジケーター（● ○） */
+.page-pager {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+
+.page-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(29, 29, 31, 0.25);
+  cursor: pointer;
+  transition: background 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.page-dot.active {
+  background: rgba(29, 29, 31, 0.85);
+  transform: scale(1.15);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lock-screen,
+  .portfolio-track {
+    transition: none;
+  }
+}
+
 .home {
   width: min(980px, 100%);
   margin: 0 auto;
@@ -1052,6 +1319,19 @@ body.is-offline .status-icon.net {
 
 /* ===== Responsive ===== */
 @media (max-width: 720px) {
+  .profile-inner {
+    padding: 54px 18px 76px;
+  }
+
+  .profile-copy {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .profile-lead {
+    font-size: 16px;
+  }
+
   .home {
     padding: 48px 18px 72px;
   }

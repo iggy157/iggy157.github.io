@@ -49,53 +49,100 @@ description: "原田悠矢（Yuya Harada）のポートフォリオサイト．�
   </div>
 </section>
 
-<!-- ===== Screen 2: Home (Icons) ===== -->
+<!-- ===== App pages: Home and profile ===== -->
 {%- comment -%}
   アイコングリッドと Dock は _data/en/home.yml と _data/ja/home.yml で管理。
 {%- endcomment -%}
-<section id="home-screen" class="screen screen-home">
-  <div class="home-inner">
-    <div class="home-header">
-      <span class="home-title" data-lang="en">Home</span>
-      <span class="home-title" data-lang="ja">ホーム</span>
-    </div>
-
-    {%- assign langs = "en,ja" | split: "," %}
-    {%- for lang in langs %}
-    {%- assign d = site.data[lang].home %}
-    <div class="icon-grid" data-lang="{{ lang }}">
-      {%- for app in d.apps %}
-      <a class="icon-card app-link" href="{{ app.href }}"{% if app.external %} target="_blank" rel="noreferrer"{% endif %}>
-        <div class="icon-image-wrapper">
-          <img src="{{ app.img }}" alt="{{ app.alt }}" class="icon-image">
+<div id="portfolio-pages" class="portfolio-pages" aria-label="Portfolio pages">
+  <div class="portfolio-track">
+    <section id="home-screen" class="screen screen-home portfolio-page" aria-label="Home">
+      <div class="home-inner">
+        <div class="home-header">
+          <span class="home-title" data-lang="en">Home</span>
+          <span class="home-title" data-lang="ja">ホーム</span>
         </div>
-        <div class="icon-title">{{ app.title | escape }}</div>
-      </a>
-      {%- endfor %}
-    </div>
-    {%- endfor %}
 
-    <!-- Dock -->
-    {%- for lang in langs %}
-    {%- assign d = site.data[lang].home %}
-    <div class="dock" data-lang="{{ lang }}">
-      {%- for app in d.dock %}
-      <a class="icon-card small app-link" href="{{ app.href }}"{% if app.external %} target="_blank" rel="noreferrer"{% endif %}>
-        <div class="icon-image-wrapper">
-          <img src="{{ app.img }}" alt="{{ app.alt }}" class="icon-image">
+        {%- assign langs = "en,ja" | split: "," %}
+        {%- for lang in langs %}
+        {%- assign d = site.data[lang].home %}
+        <div class="icon-grid" data-lang="{{ lang }}">
+          {%- for app in d.apps %}
+          <a class="icon-card app-link" href="{{ app.href }}"{% if app.external %} target="_blank" rel="noreferrer"{% endif %}>
+            <div class="icon-image-wrapper">
+              <img src="{{ app.img }}" alt="{{ app.alt }}" class="icon-image">
+            </div>
+            <div class="icon-title">{{ app.title | escape }}</div>
+          </a>
+          {%- endfor %}
         </div>
-        <div class="icon-title">{{ app.title | escape }}</div>
-      </a>
-      {%- endfor %}
-    </div>
-    {%- endfor %}
+        {%- endfor %}
+
+        {%- for lang in langs %}
+        {%- assign d = site.data[lang].home %}
+        <div class="dock" data-lang="{{ lang }}">
+          {%- for app in d.dock %}
+          <a class="icon-card small app-link" href="{{ app.href }}"{% if app.external %} target="_blank" rel="noreferrer"{% endif %}>
+            <div class="icon-image-wrapper">
+              <img src="{{ app.img }}" alt="{{ app.alt }}" class="icon-image">
+            </div>
+            <div class="icon-title">{{ app.title | escape }}</div>
+          </a>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section id="profile-screen" class="screen screen-profile portfolio-page" aria-label="Profile">
+      <div class="profile-inner">
+        {%- for lang in langs %}
+        {%- assign events = site.data[lang].events.events %}
+        <article class="profile-copy" data-lang="{{ lang }}">
+          <p class="profile-eyebrow">{% if lang == "ja" %}自己紹介{% else %}About{% endif %}</p>
+          <h1>{% if lang == "ja" %}原田 悠矢{% else %}Yuya Harada{% endif %}</h1>
+          <p class="profile-lead">{% if lang == "ja" %}静岡大学 情報学部 狩野研究室で、LLM同士の多人数対話を研究しています。{% else %}Student researcher at Kano Laboratory, Shizuoka University, working on multi-party dialogue among LLMs.{% endif %}</p>
+          <dl class="profile-facts">
+            <div><dt>{% if lang == "ja" %}研究分野{% else %}Focus{% endif %}</dt><dd>{% if lang == "ja" %}対話エージェントの改善、生成された議論の評価、エージェント用のモデル選定{% else %}Dialogue agents, evaluating discussions, and model selection for agents.{% endif %}</dd></div>
+          </dl>
+
+          <section class="profile-awards">
+            <h2>{% if lang == "ja" %}表彰歴{% else %}Awards{% endif %}</h2>
+            <time>{% if lang == "ja" %}2026年12月6日{% else %}December 6, 2026{% endif %}</time>
+            <p>{% if lang == "ja" %}人工知能学会 合同研究会2026 研究会横断ポスターセッション「優秀ポスター賞」{% else %}Excellent Poster Award, Cross-SIG Poster Session, JSAI Joint Research Meeting 2026{% endif %}</p>
+          </section>
+
+          <section class="profile-timeline">
+            <h2>{% if lang == "ja" %}学会・論文{% else %}Conferences &amp; Papers{% endif %}</h2>
+            <ol>
+              {%- for event in events %}
+                {%- for item in event.items %}
+                  {%- if item.paper %}
+              <li>
+                <time>{{ event.date }}</time>
+                <p class="profile-event-name">{{ event.name }}</p>
+                <p class="profile-paper-title">{{ item.title }}</p>
+                <a href="/publications/{{ event.slug }}/">{% if lang == "ja" %}詳細を見る{% else %}View details{% endif %}</a>
+              </li>
+                  {%- endif %}
+                {%- endfor %}
+              {%- endfor %}
+            </ol>
+          </section>
+
+          <nav class="profile-links" aria-label="{% if lang == "ja" %}各ページへのリンク{% else %}Site links{% endif %}">
+            <a href="/research/">{% if lang == "ja" %}研究概要{% else %}Research{% endif %}</a>
+            <a href="/publications/">{% if lang == "ja" %}学会・論文一覧{% else %}Conferences{% endif %}</a>
+            <a href="/experience/">{% if lang == "ja" %}経験・運営{% else %}Experience{% endif %}</a>
+            <a href="/about/">{% if lang == "ja" %}About{% else %}About{% endif %}</a>
+            <a href="/contact/">{% if lang == "ja" %}連絡先{% else %}Contact{% endif %}</a>
+          </nav>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
   </div>
-</section>
-
-<!-- ===== Screen 3: Overview / Simple intro ===== -->
-{%- comment -%}
-  中身は _data/en/overview.yml と _data/ja/overview.yml で管理。
-{%- endcomment -%}
-<section id="overview-screen" class="screen screen-overview">
-  {% include content-page.html page="overview" %}
-</section>
+  <div class="page-pager" role="tablist" aria-label="Page navigation">
+    <button type="button" class="page-dot active" role="tab" aria-selected="true" aria-controls="home-screen" data-page="0"><span class="sr-only">Home</span></button>
+    <button type="button" class="page-dot" role="tab" aria-selected="false" aria-controls="profile-screen" data-page="1"><span class="sr-only">Profile</span></button>
+  </div>
+</div>

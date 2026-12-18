@@ -121,6 +121,146 @@ langButtons.forEach((btn) => {
   applyLang(defaultLang);
 })();
 
+// ===== Home/profile page swipe navigation =====
+// iPhone のホーム画面と同じ向き: 左スワイプで 2 ページ目（自己紹介）、
+// 右スワイプでホームへ戻る。ドット（● ○）と左右キーでも切り替わる。
+(function initPortfolioPages() {
+  const root = document.getElementById('portfolio-pages');
+  const lockScreen = document.getElementById('lock-screen');
+  if (!root || !lockScreen) return;
+
+  const track = root.querySelector('.portfolio-track');
+  const dots = Array.from(root.querySelectorAll('.page-dot'));
+  let page = 0;
+  let unlocked = false;
+  let startX = null;
+  let startY = 0;
+  let offsetX = 0;
+  let dragging = false;
+  let suppressClick = false;
+
+  function setPage(next, animate = true) {
+    page = Math.max(0, Math.min(1, next));
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = `translateX(${-page * 50}%)`;
+    if (!animate) {
+      // 次の切り替えではアニメーションを戻す
+      requestAnimationFrame(() => { track.style.transition = ''; });
+    }
+    dots.forEach((dot, index) => {
+      const active = index === page;
+      dot.classList.toggle('active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    lockScreen.classList.add('is-unlocked');
+    root.focus({ preventScroll: true });
+  }
+
+  // ロック画面: 上スワイプで開く（マウスはクリックでも開く）
+  let lockStartY = null;
+  lockScreen.addEventListener('pointerdown', (event) => {
+    lockStartY = event.clientY;
+  });
+  lockScreen.addEventListener('pointerup', (event) => {
+    if (event.pointerType === 'mouse') {
+      unlock();
+    } else if (lockStartY !== null && lockStartY - event.clientY > 36) {
+      unlock();
+    }
+    lockStartY = null;
+  });
+  lockScreen.addEventListener('pointercancel', () => { lockStartY = null; });
+
+  root.tabIndex = -1;
+  root.addEventListener('pointerdown', (event) => {
+    if (!unlocked) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (event.target.closest('.page-pager')) return;
+    startX = event.clientX;
+    startY = event.clientY;
+    offsetX = 0;
+    dragging = false;
+  });
+
+  root.addEventListener('pointermove', (event) => {
+    if (!unlocked || startX === null) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (!dragging && Math.abs(dx) < 8) return;
+    if (!dragging && Math.abs(dy) > Math.abs(dx)) {
+      // 縦スクロールを優先して横ドラッグはやめる
+      startX = null;
+      return;
+    }
+    dragging = true;
+    offsetX = dx;
+    root.classList.add('is-dragging');
+    const width = root.clientWidth;
+    const base = -page * width;
+    let position = base + dx;
+    // 端では iPhone のように抵抗をかけて少しだけ引っ張れる
+    if (position > 0) position = position * 0.35;
+    if (position < -width) position = -width + (position + width) * 0.35;
+    track.style.transform = `translateX(${position}px)`;
+  });
+
+  function finishDrag() {
+    if (startX === null) return;
+    if (dragging && Math.abs(offsetX) > 10) suppressClick = true;
+    if (dragging && Math.abs(offsetX) > Math.min(70, root.clientWidth * 0.18)) {
+      setPage(page + (offsetX < 0 ? 1 : -1));
+    } else {
+      setPage(page);
+    }
+    root.classList.remove('is-dragging');
+    startX = null;
+    dragging = false;
+  }
+
+  root.addEventListener('pointerup', finishDrag);
+  root.addEventListener('pointercancel', finishDrag);
+  // ドラッグ直後のクリックでアイコンやリンクが開かないようにする
+  root.addEventListener('click', (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  dots.forEach((dot) => dot.addEventListener('click', () => setPage(Number(dot.dataset.page))));
+
+  window.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!unlocked) {
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        unlock();
+      }
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setPage(1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setPage(0);
+    }
+  });
+
+  // /#home-screen や /#profile-screen で直接開かれたらロックを飛ばす
+  if (location.hash === '#profile-screen') {
+    setPage(1, false);
+    unlock();
+  } else if (location.hash === '#home-screen') {
+    unlock();
+  }
+})();
+
 // ===== App open animation for icons =====
 document.querySelectorAll('.icon-card.app-link').forEach((icon) => {
   icon.addEventListener('click', (e) => {

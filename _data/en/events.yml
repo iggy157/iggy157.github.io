@@ -27,18 +27,18 @@ events:
   - slug: "sigais2026"
     short: "SIG-AIs 2026"
     name: "JSAI Special Interest Group meeting (SIG-AIs 2026)"
-    date: "December 3, 2026 (upcoming)"
+    date: "December 3, 2026"
     place: "Keio University, Hiyoshi Campus"
     summary: >-
-      To be presented: a benchmark that gives a model persona, word-limit, and
+      A benchmark that gives a model persona, word-limit, and
       content instructions together and measures what it prioritizes once it
       cannot keep them all.
     items:
-      - kind: "Paper & talk (upcoming)"
+      - kind: "Paper & talk"
         paper: true
         title: "Benchmarking the Priorities of Persona, Utterance Length, and Content in Dialogue Agents for Cross-LLM Comparison and Optimization"
         authors: "Yuya Harada, Yoshinobu Kano"
-        meta: "JSAI Technical Report, Type 2 SIG, vol. 2026, no. CSS-003, 04, December 2026 (talk upcoming; paper in Japanese)"
+        meta: "JSAI Technical Report, Type 2 SIG, vol. 2026, no. CSS-003, 04, December 2026 (paper in Japanese)"
         body: |-
           **What we did**
 
