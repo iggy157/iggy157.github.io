@@ -1577,3 +1577,65 @@ body.is-offline .status-icon.net {
 .spotify-history {
   margin-top: 28px;
 }
+
+/* Spotify: カードをスマホの縦画面に収める */
+.spotify-screen .profile-inner {
+  padding-top: 16px;
+}
+
+.spotify-screen .profile-copy {
+  padding: 24px;
+}
+
+.spotify-screen h1 {
+  font-size: clamp(30px, 8vw, 40px);
+}
+
+.spotify-card {
+  padding: 18px;
+}
+
+.spotify-cover {
+  position: relative;
+  display: block;
+  width: min(100%, 44dvh);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+}
+
+.spotify-cover .spotify-artwork {
+  width: 100%;
+}
+
+.spotify-cover-play {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #1ed760;
+  color: #000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+
+.spotify-cover:hover .spotify-cover-play,
+.spotify-cover:focus-visible .spotify-cover-play {
+  transform: scale(1.06);
+}
+
+.spotify-embed-wrap {
+  margin-top: 16px;
+}
+
+.spotify-embed-wrap iframe {
+  border: 0;
+  border-radius: 12px;
+}

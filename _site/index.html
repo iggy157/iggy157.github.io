@@ -103,21 +103,24 @@
 
 <!-- ===== App pages: Home and profile ===== --><div id="portfolio-pages" class="portfolio-pages" aria-label="Portfolio pages">
   <div class="portfolio-track">
-    <section id="spotify-screen" class="screen screen-profile portfolio-page" aria-label="Spotify">
+    <section id="spotify-screen" class="screen screen-profile portfolio-page spotify-screen" aria-label="Spotify">
       <div class="profile-inner">
         <article class="profile-copy">
           <p class="profile-eyebrow">Spotify</p>
           <h1>Playlist #1</h1>
           <p class="spotify-week">2026.12.18 –</p>
           <div class="spotify-card">
-            <img class="spotify-artwork" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024063d624ebf8ff67bc3701ee" alt="GUTS (spilled) artwork" loading="lazy">
+            <button type="button" class="spotify-cover" id="spotify-cover" aria-label="Play obsessed">
+              <img class="spotify-artwork" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024063d624ebf8ff67bc3701ee" alt="GUTS (spilled) artwork" loading="lazy">
+              <span class="spotify-cover-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" style="display:none"/></svg>
+              </span>
+            </button>
             <p class="spotify-title">obsessed</p>
             <p class="spotify-artist">Olivia Rodrigo · GUTS (spilled)</p>
-            <iframe class="spotify-embed" title="Spotify Embed: obsessed"
-              src="https://open.spotify.com/embed/track/6tNgRQ0K2NYZ0Rb9l9DzL8?utm_source=generator&theme=0"
-              width="100%" height="152" frameborder="0" allowfullscreen
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"></iframe>
+            <div class="spotify-embed-wrap" id="spotify-embed-wrap" hidden>
+              <div id="spotify-embed" data-track-id="6tNgRQ0K2NYZ0Rb9l9DzL8"></div>
+            </div>
             <p class="spotify-open">
               <a href="https://open.spotify.com/track/6tNgRQ0K2NYZ0Rb9l9DzL8" target="_blank" rel="noreferrer">
                 <span data-lang="ja">Spotifyで開く ↗</span><span data-lang="en">Open in Spotify ↗</span>

@@ -517,3 +517,57 @@ document.querySelectorAll('.card a[href^="http"]').forEach((a) => {
   renderChips();
   render();
 })();
+
+// ===== Spotify Playlist player (ジャケットをタップで再生) =====
+(function initSpotifyPlayer() {
+  const cover = document.getElementById('spotify-cover');
+  const wrap = document.getElementById('spotify-embed-wrap');
+  const mount = document.getElementById('spotify-embed');
+  if (!cover || !wrap || !mount) return;
+  const trackId = mount.dataset.trackId;
+  let controller = null;
+  let pendingPlay = false;
+
+  function setIcon(playing) {
+    cover.querySelector('.icon-play').style.display = playing ? 'none' : '';
+    cover.querySelector('.icon-pause').style.display = playing ? '' : 'none';
+    cover.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+
+  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+    IFrameAPI.createController(
+      mount,
+      { uri: 'spotify:track:' + trackId, width: '100%', height: 152 },
+      (c) => {
+        controller = c;
+        c.addListener('playback_update', (e) => setIcon(!e.data.isPaused));
+        if (pendingPlay) { pendingPlay = false; c.play(); }
+      }
+    );
+  };
+  const script = document.createElement('script');
+  script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+  script.async = true;
+  document.body.appendChild(script);
+
+  cover.addEventListener('click', () => {
+    wrap.hidden = false;
+    if (controller) {
+      controller.togglePlay();
+    } else {
+      pendingPlay = true;
+      setIcon(true);
+      // API が読めない環境では通常の埋め込みに切り替える
+      setTimeout(() => {
+        if (!controller && !mount.querySelector('iframe')) {
+          const iframe = document.createElement('iframe');
+          iframe.src = 'https://open.spotify.com/embed/track/' + trackId + '?utm_source=generator&theme=0&autoplay=1';
+          iframe.width = '100%';
+          iframe.height = '152';
+          iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+          mount.appendChild(iframe);
+        }
+      }, 2500);
+    }
+  });
+})();
