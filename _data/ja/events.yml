@@ -25,6 +25,10 @@
 
 events:
   - slug: "sigais2026"
+    photo:
+      src: "/assets/img/events/sigais2026.jpg"
+      alt: "SIG-AIs 2026 で口頭発表している様子．スクリーンには15モデルを共通の指示条件で比較する実験のスライドが映っている．"
+      caption: "口頭発表（慶應義塾大学日吉キャンパス）"
     short: "SIG-AIs 2026"
     name: "人工知能学会 第3回 計算創律科学研究会"
     date: "2026年12月3日"

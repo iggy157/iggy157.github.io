@@ -25,6 +25,10 @@
 
 events:
   - slug: "sigais2026"
+    photo:
+      src: "/assets/img/events/sigais2026.jpg"
+      alt: "Presenting at SIG-AIs 2026, with a slide comparing fifteen models under shared instruction conditions on the screen."
+      caption: "Oral presentation (Keio University, Hiyoshi Campus)"
     short: "SIG-AIs 2026"
     name: "JSAI Special Interest Group meeting (SIG-AIs 2026)"
     date: "December 3, 2026"
