@@ -433,6 +433,18 @@
           <section class="profile-timeline news-list">
             <ol>
               <li>
+                <time>December 22, 2026</time>
+                <p class="profile-paper-title">AIWolfDial 2026 proceedings published on ACL Anthology</p>
+                <p class="news-body">Our paper on improving Werewolf agents with few-shot discussion examples is now in the ACL Anthology.</p>
+                <a href="https://aclanthology.org/volumes/2026.aiwolfdial-1/" target="_blank" rel="noreferrer">Read the proceedings ↗</a>
+              </li>
+              <li>
+                <time>December 21, 2026</time>
+                <p class="profile-paper-title">Excellent Poster Award featured on the faculty website</p>
+                <p class="news-body">The Excellent Poster Award at the JSAI Joint Research Meeting 2026 was featured on the Shizuoka University Faculty of Informatics website.</p>
+                <a href="https://www.inf.shizuoka.ac.jp/news/6146/" target="_blank" rel="noreferrer">Read the article ↗</a>
+              </li>
+              <li>
                 <time>December 6, 2026</time>
                 <p class="profile-paper-title">Received the Excellent Poster Award</p>
                 <p class="news-body">Received the Excellent Poster Award at the cross-SIG poster session of the JSAI Joint Research Meeting 2026.</p>
@@ -482,6 +494,18 @@
           <h1>お知らせ</h1>
           <section class="profile-timeline news-list">
             <ol>
+              <li>
+                <time>2026年12月22日</time>
+                <p class="profile-paper-title">AIWolfDial 2026論文集がACL Anthologyに公開されました</p>
+                <p class="news-body">議論例のfew-shotによる人狼エージェントの改善を発表した論文が、ACL Anthologyに掲載されました。</p>
+                <a href="https://aclanthology.org/volumes/2026.aiwolfdial-1/" target="_blank" rel="noreferrer">論文集を読む ↗</a>
+              </li>
+              <li>
+                <time>2026年12月21日</time>
+                <p class="profile-paper-title">優秀ポスター賞の受賞が情報学部サイトに掲載されました</p>
+                <p class="news-body">人工知能学会 合同研究会2026での優秀ポスター賞受賞が、静岡大学 情報学部のサイトで紹介されました。</p>
+                <a href="https://www.inf.shizuoka.ac.jp/news/6146/" target="_blank" rel="noreferrer">記事を読む ↗</a>
+              </li>
               <li>
                 <time>2026年12月6日</time>
                 <p class="profile-paper-title">優秀ポスター賞を受賞しました</p>
@@ -622,6 +646,14 @@ window.SITE_SEARCH_INDEX.push({
   url: "/publications/sigais2026/"
 });
 window.SITE_SEARCH_INDEX.push({
+  lang: "en",
+  type: "Material / link",
+  title: "Shizuoka University award article (Japanese) — Excellent Poster Award (Cross-SIG Poster Session)",
+  body: "JSAI Special Interest Group meeting (SIG-AIs 2026)",
+  keywords: "https://www.inf.shizuoka.ac.jp/news/6146/",
+  url: "https://www.inf.shizuoka.ac.jp/news/6146/", external: true
+});
+window.SITE_SEARCH_INDEX.push({
   lang: "en", type: "INLG 2026 AIWolfDial 2026",
   title: "The 4th International AIWolfDial Workshop (held with INLG 2026)",
   body: "Presented a method that shows agents role-matched discussion examples written by a single LLM. I also competed in the international contest and helped organize it.",
@@ -634,6 +666,14 @@ window.SITE_SEARCH_INDEX.push({
   body: "**What we did**\n\nWhen LLM agents talk to each other, each utterance is natural, yet\ndiscussions stall, earlier remarks and questions are ignored, agents\nagree too readily, and role-appropriate behavior is lacking. A single\nLLM writing a whole dialogue, on the other hand, produces a natural\nconversation.\n\nSo we had a single LLM write an entire five-player game (roles, daily\ntalk, votes, and divinations) and placed such games in each agent's\ncontext at the start of play: not isolated utterances, but the flow\nof a full discussion. Instead of showing everyone the same examples,\neach agent sees examples in which its own role is the protagonist\n(4 roles × 5 situations).\n\n**Results**\n\n- **Across competitions** — compared with the domestic contest, where\n  we used the same examples for all roles, the LLM-judged utterance\n  quality score rose from 0.384 to 0.584 and 0.555 in the\n  international contest with role-specific examples, and the agents\n  were chosen less often for exile and divination. The competitions\n  also differed in LLMs and opponents, so this alone cannot isolate\n  the effect of the examples.\n- **Controlled experiment** — in self-play varying only the examples\n  (3 models × 5 conditions × 10 games), utterance quality was 0.262\n  with role-matched examples, 0.243 with examples for another role,\n  and 0.234 with none. Role-matched examples also made agents less\n  suspected by other players.\n- **Limitation** — all five examples for the Possessed included a\n  false Seer claim, but agents made one in only 14.7% of cases. A\n  demonstrated strategy is not necessarily chosen when it is needed.",
   keywords: "The 4th International AIWolfDial Workshop (held with INLG 2026) October 2026",
   url: "/publications/inlg2026-aiwolfdial/"
+});
+window.SITE_SEARCH_INDEX.push({
+  lang: "en",
+  type: "Material / link",
+  title: "Proceedings (ACL Anthology) — Improving Dialogues in LLM-Based AIWolf Agents With Few-Shot Discussion Examples",
+  body: "The 4th International AIWolfDial Workshop (held with INLG 2026)",
+  keywords: "https://aclanthology.org/volumes/2026.aiwolfdial-1/",
+  url: "https://aclanthology.org/volumes/2026.aiwolfdial-1/", external: true
 });
 window.SITE_SEARCH_INDEX.push({
   lang: "en",
@@ -918,6 +958,22 @@ window.SITE_SEARCH_INDEX.push({
 });
 window.SITE_SEARCH_INDEX.push({
   lang: "en", type: "News",
+  title: "AIWolfDial 2026 proceedings published on ACL Anthology",
+  body: "Our paper on improving Werewolf agents with few-shot discussion examples is now in the ACL Anthology.",
+  keywords: "December 22, 2026",
+  url: "https://aclanthology.org/volumes/2026.aiwolfdial-1/",
+  external: true
+});
+window.SITE_SEARCH_INDEX.push({
+  lang: "en", type: "News",
+  title: "Excellent Poster Award featured on the faculty website",
+  body: "The Excellent Poster Award at the JSAI Joint Research Meeting 2026 was featured on the Shizuoka University Faculty of Informatics website.",
+  keywords: "December 21, 2026",
+  url: "https://www.inf.shizuoka.ac.jp/news/6146/",
+  external: true
+});
+window.SITE_SEARCH_INDEX.push({
+  lang: "en", type: "News",
   title: "Received the Excellent Poster Award",
   body: "Received the Excellent Poster Award at the cross-SIG poster session of the JSAI Joint Research Meeting 2026.",
   keywords: "December 6, 2026",
@@ -1034,6 +1090,14 @@ window.SITE_SEARCH_INDEX.push({
   url: "/publications/sigais2026/"
 });
 window.SITE_SEARCH_INDEX.push({
+  lang: "ja",
+  type: "資料・リンク",
+  title: "静岡大学 情報学部の受賞記事 — 優秀ポスター賞（研究会横断ポスターセッション）",
+  body: "人工知能学会 第3回 計算創律科学研究会",
+  keywords: "https://www.inf.shizuoka.ac.jp/news/6146/",
+  url: "https://www.inf.shizuoka.ac.jp/news/6146/", external: true
+});
+window.SITE_SEARCH_INDEX.push({
   lang: "ja", type: "INLG 2026 AIWolfDial 2026",
   title: "第4回 International AIWolfDial Workshop（INLG 2026 併設）",
   body: "単体のLLMが書いた議論例を，役職に合わせてエージェントに見せる手法を発表しました．国際大会にも出場し，運営にも携わりました．",
@@ -1046,6 +1110,14 @@ window.SITE_SEARCH_INDEX.push({
   body: "**やったこと**\n\nLLMエージェント同士の議論は，発話ひとつひとつは自然でも，議論が停滞する，前の発言や質問が無視される，同調しすぎる，役職らしい振る舞いができない，といった問題があります．一方で，1つのLLMに対話全体を書かせると自然な会話になります．\n\nそこで，1つのLLMに5人村の1ゲーム全体（役職・毎日の会話・投票・占い）を書かせ，それを議論例としてゲーム開始時にエージェントへ見せました．ばらばらの発話ではなく，議論の流れ全体を見せるのがポイントです．さらに，全員に同じ例を見せるのではなく，自分の役職が主役の例（4役職 × 5場面）を見せる方式にしました．\n\n**結果**\n\n- **大会の比較** — 全役職共通の例を使った国内大会に比べ，役職別の例を使った国際大会では，LLMジャッジによる発話品質のスコアが 0.384 から 0.584・0.555 に上がり，追放や占いの対象にもなりにくくなりました．ただし大会どうしでは使ったLLMや対戦相手も違うため，これだけでは例の効果を切り分けられません．\n- **統制した実験** — 例だけを変えた自己対戦（3モデル × 5条件 × 10ゲーム）では，発話品質は「役職に合った例」0.262，「別の役職の例」0.243，「例なし」0.234 の順でした．役職に合った例では，ほかのプレイヤーから疑われにくくもなりました．\n- **限界** — 狂人の例5本すべてに偽の占い師COを入れましたが，実際に偽COをしたのは 14.7% でした．例で示した戦略が，必要な場面で選ばれるとは限りません．",
   keywords: "第4回 International AIWolfDial Workshop（INLG 2026 併設） 2026年10月",
   url: "/publications/inlg2026-aiwolfdial/"
+});
+window.SITE_SEARCH_INDEX.push({
+  lang: "ja",
+  type: "資料・リンク",
+  title: "論文集（ACL Anthology） — Improving Dialogues in LLM-Based AIWolf Agents With Few-Shot Discussion Examples",
+  body: "第4回 International AIWolfDial Workshop（INLG 2026 併設）",
+  keywords: "https://aclanthology.org/volumes/2026.aiwolfdial-1/",
+  url: "https://aclanthology.org/volumes/2026.aiwolfdial-1/", external: true
 });
 window.SITE_SEARCH_INDEX.push({
   lang: "ja",
@@ -1327,6 +1399,22 @@ window.SITE_SEARCH_INDEX.push({
   body: "ローカルオーガナイザー",
   keywords: "第3回 International AIWolfDial Workshop（INLG 2025 併設）",
   url: "https://www.aclweb.org/portal/content/aiwolf-shared-task-and-3rd-international-workshop-ai-werewolf-and-dialog-system-0", external: true
+});
+window.SITE_SEARCH_INDEX.push({
+  lang: "ja", type: "News",
+  title: "AIWolfDial 2026論文集がACL Anthologyに公開されました",
+  body: "議論例のfew-shotによる人狼エージェントの改善を発表した論文が、ACL Anthologyに掲載されました。",
+  keywords: "2026年12月22日",
+  url: "https://aclanthology.org/volumes/2026.aiwolfdial-1/",
+  external: true
+});
+window.SITE_SEARCH_INDEX.push({
+  lang: "ja", type: "News",
+  title: "優秀ポスター賞の受賞が情報学部サイトに掲載されました",
+  body: "人工知能学会 合同研究会2026での優秀ポスター賞受賞が、静岡大学 情報学部のサイトで紹介されました。",
+  keywords: "2026年12月21日",
+  url: "https://www.inf.shizuoka.ac.jp/news/6146/",
+  external: true
 });
 window.SITE_SEARCH_INDEX.push({
   lang: "ja", type: "News",

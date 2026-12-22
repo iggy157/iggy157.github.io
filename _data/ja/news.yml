@@ -2,6 +2,20 @@
 # 新しいものを上に足す。date は表示用、link は任意（external: true で別タブ）。
 
 items:
+  - date: "2026年12月22日"
+    title: "AIWolfDial 2026論文集がACL Anthologyに公開されました"
+    body: "議論例のfew-shotによる人狼エージェントの改善を発表した論文が、ACL Anthologyに掲載されました。"
+    link: "https://aclanthology.org/volumes/2026.aiwolfdial-1/"
+    link_label: "論文集を読む"
+    external: true
+
+  - date: "2026年12月21日"
+    title: "優秀ポスター賞の受賞が情報学部サイトに掲載されました"
+    body: "人工知能学会 合同研究会2026での優秀ポスター賞受賞が、静岡大学 情報学部のサイトで紹介されました。"
+    link: "https://www.inf.shizuoka.ac.jp/news/6146/"
+    link_label: "記事を読む"
+    external: true
+
   - date: "2026年12月6日"
     title: "優秀ポスター賞を受賞しました"
     body: "人工知能学会 合同研究会2026の研究会横断ポスターセッションで、優秀ポスター賞をいただきました。"

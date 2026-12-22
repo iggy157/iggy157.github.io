@@ -74,6 +74,9 @@ events:
         meta: "人工知能学会 合同研究会2026，2026年12月6日"
         body: |-
           合同研究会2026の研究会横断ポスターセッションで，優秀ポスター賞を受賞しました．
+        links:
+          - label: "静岡大学 情報学部の受賞記事"
+            url: "https://www.inf.shizuoka.ac.jp/news/6146/"
 
   - slug: "inlg2026-aiwolfdial"
     photo:
@@ -109,6 +112,8 @@ events:
           - **限界** — 狂人の例5本すべてに偽の占い師COを入れましたが，実際に偽COをしたのは 14.7% でした．例で示した戦略が，必要な場面で選ばれるとは限りません．
         slides: "/assets/slides/inlg2026-aiwolfdial-few-shot-discussion-examples.pdf"
         links:
+          - label: "論文集（ACL Anthology）"
+            url: "https://aclanthology.org/volumes/2026.aiwolfdial-1/"
           - label: "Slides"
             url: "/assets/slides/inlg2026-aiwolfdial-few-shot-discussion-examples.pdf"
 

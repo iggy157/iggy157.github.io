@@ -93,6 +93,9 @@ events:
         body: |-
           Received the Excellent Poster Award at the cross-SIG poster
           session of the JSAI Joint Research Meeting 2026.
+        links:
+          - label: "Shizuoka University award article (Japanese)"
+            url: "https://www.inf.shizuoka.ac.jp/news/6146/"
 
   - slug: "inlg2026-aiwolfdial"
     photo:
@@ -151,6 +154,8 @@ events:
             demonstrated strategy is not necessarily chosen when it is needed.
         slides: "/assets/slides/inlg2026-aiwolfdial-few-shot-discussion-examples.pdf"
         links:
+          - label: "Proceedings (ACL Anthology)"
+            url: "https://aclanthology.org/volumes/2026.aiwolfdial-1/"
           - label: "Slides"
             url: "/assets/slides/inlg2026-aiwolfdial-few-shot-discussion-examples.pdf"
 
