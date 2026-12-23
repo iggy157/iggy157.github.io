@@ -550,6 +550,18 @@ body.is-offline .status-icon.net {
   pointer-events: none;
 }
 
+/* iPhone のホームバー（ロック画面下部の白いバー） */
+.lock-home-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 140px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(28, 28, 30, 0.55);
+  transform: translateX(-50%);
+}
+
 .portfolio-pages {
   position: relative;
   height: 100vh;

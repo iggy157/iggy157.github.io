@@ -139,6 +139,11 @@ langButtons.forEach((btn) => {
   let offsetX = 0;
   let dragging = false;
   let suppressClick = false;
+  let pullCandidate = false;
+  let pulling = false;
+  let pullVelocity = 0;
+  let pullLastY = 0;
+  let pullLastT = 0;
 
   function setPage(next, animate = true) {
     page = Math.max(0, Math.min(pageCount - 1, next));
@@ -155,27 +160,76 @@ langButtons.forEach((btn) => {
     });
   }
 
-  function unlock() {
-    if (unlocked) return;
-    unlocked = true;
-    lockScreen.classList.add('is-unlocked');
-    root.focus({ preventScroll: true });
+  // ===== ロック画面（iPhone 風: 上スワイプで開き、上端から引き下げて戻す）=====
+  // progress: 0 = ロック中、1 = 開ききった状態。ドラッグ中は指に追従し、
+  // ホーム画面は少し縮んだ状態から等倍に戻る（iPhone の解除アニメーション風）。
+  function setLockProgress(progress, animate) {
+    const height = window.innerHeight;
+    lockScreen.style.transition = animate ? '' : 'none';
+    root.style.transition = animate ? 'transform 0.55s cubic-bezier(0.32, 0.72, 0, 1), filter 0.55s ease' : 'none';
+    lockScreen.style.transform = `translateY(${-progress * height}px)`;
+    root.style.transform = `scale(${0.94 + 0.06 * progress})`;
+    root.style.filter = `brightness(${0.82 + 0.18 * progress})`;
   }
 
-  // ロック画面: 上スワイプで開く（マウスはクリックでも開く）
-  let lockStartY = null;
+  function settleLock(open) {
+    unlocked = open;
+    lockScreen.classList.toggle('is-unlocked', open);
+    // インライン指定を消して CSS の遷移（translateY(-100%) / 0）へ戻す
+    lockScreen.style.transition = '';
+    lockScreen.style.transform = '';
+    root.style.transition = 'transform 0.55s cubic-bezier(0.32, 0.72, 0, 1), filter 0.55s ease';
+    root.style.transform = open ? '' : 'scale(0.94)';
+    root.style.filter = open ? '' : 'brightness(0.82)';
+    if (open) root.focus({ preventScroll: true });
+  }
+
+  function unlock() {
+    if (unlocked) return;
+    settleLock(true);
+  }
+
+  function lock() {
+    if (!unlocked) return;
+    settleLock(false);
+  }
+
+  // ロック画面: ドラッグで持ち上げて開く（マウスはクリックでも開く）
+  let lockDrag = null;
   lockScreen.addEventListener('pointerdown', (event) => {
-    lockStartY = event.clientY;
+    lockDrag = { startY: event.clientY, lastY: event.clientY, lastT: performance.now(), velocity: 0, moved: false };
   });
-  lockScreen.addEventListener('pointerup', (event) => {
-    if (event.pointerType === 'mouse') {
-      unlock();
-    } else if (lockStartY !== null && lockStartY - event.clientY > 36) {
-      unlock();
+  lockScreen.addEventListener('pointermove', (event) => {
+    if (!lockDrag || unlocked) return;
+    const dy = event.clientY - lockDrag.startY;
+    if (Math.abs(dy) > 4) lockDrag.moved = true;
+    const now = performance.now();
+    if (now > lockDrag.lastT) {
+      lockDrag.velocity = (event.clientY - lockDrag.lastY) / (now - lockDrag.lastT);
+      lockDrag.lastY = event.clientY;
+      lockDrag.lastT = now;
     }
-    lockStartY = null;
+    // 下方向は抵抗をかけて少しだけ引ける
+    const progress = dy < 0
+      ? Math.min(1, -dy / window.innerHeight)
+      : Math.max(-0.04, dy / window.innerHeight * 0.3);
+    setLockProgress(progress, false);
   });
-  lockScreen.addEventListener('pointercancel', () => { lockStartY = null; });
+  function finishLockDrag(event) {
+    if (!lockDrag) return;
+    const dy = event.clientY - lockDrag.startY;
+    const flickUp = lockDrag.velocity < -0.45;
+    const draggedUp = -dy > window.innerHeight * 0.22;
+    const clicked = event.pointerType === 'mouse' && !lockDrag.moved;
+    lockDrag = null;
+    if (clicked || flickUp || draggedUp) {
+      settleLock(true);
+    } else {
+      settleLock(false);
+    }
+  }
+  lockScreen.addEventListener('pointerup', finishLockDrag);
+  lockScreen.addEventListener('pointercancel', () => { lockDrag = null; settleLock(false); });
 
   root.tabIndex = -1;
   root.addEventListener('pointerdown', (event) => {
@@ -186,12 +240,33 @@ langButtons.forEach((btn) => {
     startY = event.clientY;
     offsetX = 0;
     dragging = false;
+    // 上端（ステータスバー付近）からの引き下げでロック画面を戻せる
+    pullCandidate = event.clientY <= 84;
+    pulling = false;
+    pullVelocity = 0;
+    pullLastY = event.clientY;
+    pullLastT = performance.now();
   });
 
   root.addEventListener('pointermove', (event) => {
     if (!unlocked || startX === null) return;
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
+    if (pullCandidate && !dragging && dy > 8 && dy > Math.abs(dx)) {
+      pulling = true;
+    }
+    if (pulling) {
+      const now = performance.now();
+      if (now > pullLastT) {
+        pullVelocity = (event.clientY - pullLastY) / (now - pullLastT);
+        pullLastY = event.clientY;
+        pullLastT = now;
+      }
+      // ロック画面の下端が指の位置そのものについてくる
+      const progress = Math.max(0, Math.min(1, 1 - event.clientY / window.innerHeight));
+      setLockProgress(progress, false);
+      return;
+    }
     if (!dragging && Math.abs(dx) < 8) return;
     if (!dragging && Math.abs(dy) > Math.abs(dx)) {
       // 縦スクロールを優先して横ドラッグはやめる
@@ -211,8 +286,24 @@ langButtons.forEach((btn) => {
     track.style.transform = `translateX(${position}px)`;
   });
 
-  function finishDrag() {
+  function finishDrag(event) {
     if (startX === null) return;
+    if (pulling) {
+      const dy = (event ? event.clientY : startY) - startY;
+      pulling = false;
+      pullCandidate = false;
+      startX = null;
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 350);
+      // 勢いでは決めず、指を離した位置だけで決める（画面の45%より下ならロック）
+      const releaseY = event ? event.clientY : startY;
+      if (releaseY > window.innerHeight * 0.45) {
+        settleLock(false);
+      } else {
+        settleLock(true);
+      }
+      return;
+    }
     if (dragging && Math.abs(offsetX) > 10) {
       suppressClick = true;
       // ドラッグ直後のクリックだけを止める（次のタップまで持ち越さない）
@@ -228,6 +319,9 @@ langButtons.forEach((btn) => {
     dragging = false;
   }
 
+  root.addEventListener('touchmove', (event) => {
+    if (pulling) event.preventDefault();
+  }, { passive: false });
   root.addEventListener('pointerup', finishDrag);
   root.addEventListener('pointercancel', finishDrag);
   // ドラッグ直後のクリックでアイコンやリンクが開かないようにする
@@ -249,7 +343,10 @@ langButtons.forEach((btn) => {
       }
       return;
     }
-    if (event.key === 'ArrowRight') {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      lock();
+    } else if (event.key === 'ArrowRight') {
       event.preventDefault();
       setPage(page + 1);
     } else if (event.key === 'ArrowLeft') {
