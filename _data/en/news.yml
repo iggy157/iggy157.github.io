@@ -2,6 +2,12 @@
 # Add new items at the top. date is for display; link is optional.
 
 items:
+  - date: "December 28, 2026"
+    title: "Our paper was cited for the first time"
+    body: "Our AIWolfDial 2025 paper on Werewolf agents integrating a BDI model and personality was cited in a paper by Tanaka et al. (University of Electro-Communications) at AIWolfDial 2026."
+    link: "/publications/inlg2025-aiwolfdial/"
+    link_label: "Paper page"
+
   - date: "December 22, 2026"
     title: "AIWolfDial 2026 proceedings published on ACL Anthology"
     body: "Our paper on improving Werewolf agents with few-shot discussion examples is now in the ACL Anthology."

@@ -2,6 +2,12 @@
 # 新しいものを上に足す。date は表示用、link は任意（external: true で別タブ）。
 
 items:
+  - date: "2026年12月28日"
+    title: "論文が初めて引用されました"
+    body: "AIWolfDial 2025で発表したBDIと性格を統合した人狼エージェントの論文が、電気通信大学のTanakaほかによるAIWolfDial 2026の論文で引用されました。"
+    link: "/publications/inlg2025-aiwolfdial/"
+    link_label: "論文のページへ"
+
   - date: "2026年12月22日"
     title: "AIWolfDial 2026論文集がACL Anthologyに公開されました"
     body: "議論例のfew-shotによる人狼エージェントの改善を発表した論文が、ACL Anthologyに掲載されました。"
