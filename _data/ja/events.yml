@@ -77,6 +77,12 @@ events:
         links:
           - label: "静岡大学 情報学部の受賞記事"
             url: "https://www.inf.shizuoka.ac.jp/news/6146/"
+          - label: "人工知能学会 合同研究会2026 公式ページ（優秀ポスター賞）"
+            url: "https://www.ai-gakkai.or.jp/sigais2026/programatglance/poster-session/"
+          - label: "静岡大学 グリーン科学技術研究所の受賞記事"
+            url: "https://www.green.shizuoka.ac.jp/information/20261223-2/"
+          - label: "Instagramの受賞投稿"
+            url: "https://www.instagram.com/p/DhWj-p_hO81/"
 
   - slug: "inlg2026-aiwolfdial"
     photo:

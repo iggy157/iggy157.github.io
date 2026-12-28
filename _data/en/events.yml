@@ -96,6 +96,12 @@ events:
         links:
           - label: "Shizuoka University award article (Japanese)"
             url: "https://www.inf.shizuoka.ac.jp/news/6146/"
+          - label: "SIGAIs 2026 official page (Best Poster Award, Japanese)"
+            url: "https://www.ai-gakkai.or.jp/sigais2026/programatglance/poster-session/"
+          - label: "Shizuoka University Green Institute award article (Japanese)"
+            url: "https://www.green.shizuoka.ac.jp/information/20261223-2/"
+          - label: "Instagram award post (Japanese)"
+            url: "https://www.instagram.com/p/DhWj-p_hO81/"
 
   - slug: "inlg2026-aiwolfdial"
     photo:
