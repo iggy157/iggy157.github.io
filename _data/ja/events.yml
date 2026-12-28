@@ -68,6 +68,8 @@ events:
             url: "https://iggy157.github.io/persona-length-content-bench/"
           - label: "データ（Hugging Face）"
             url: "https://huggingface.co/datasets/iggy157/persona-length-content-bench"
+          - label: "発表資料（口頭・ポスター、Google Drive）"
+            url: "https://drive.google.com/drive/folders/1ag7iqM2QyG1OgmRKD9r31T4MTnx19Zzk"
 
       - kind: "表彰"
         title: "優秀ポスター賞（研究会横断ポスターセッション）"
