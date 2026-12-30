@@ -274,7 +274,7 @@
     - name: 洋服
       sub: Fashion
       url: "https://my-items.iggy157.workers.dev/"
-      image: /assets/img/hobby/love/fashion.jpg
+      image: /assets/img/hobby/love/fashion.png
       keywords: clothes closet
 
 
